@@ -1,5 +1,5 @@
 ## Yield today
-Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der Energieertrag (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der dailyEnergyYield (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
+Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der "heutiger Energieertrag" (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der dailyEnergyYield (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
 Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie für die Berechnung berücksichtigt.
 ```
 Daily Input Yield = Daily Energy Yield + Battery Day Charge - Battery Day Discharge 
