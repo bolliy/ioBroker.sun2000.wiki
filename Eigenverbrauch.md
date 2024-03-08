@@ -1,12 +1,12 @@
 Den **Eigenverbrauch** würde ich so berechnen:
 
-Self-consumption today = **sun2000.0.collected.dailyEnergyYield** - **sun2000.0.collected.gridExportToday**
+**Self-consumption today** = **sun2000.0.collected.dailyEnergyYield** - **sun2000.0.collected.gridExportToday**
 
-Self-consumption = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.positiveActiveEnergy
+**Self-consumption** = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.positiveActiveEnergy
 
-Huawei rechnet den Eigeverbrauch etwas anders:
+Huawei rechnet den Eigenverbrauch etwas anders:
 
-elf-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity
+Self-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity
 
 Self-consumption = sun2000.0.collected.accumulatedEnergyYield + sun2000.0.collected.totalCharge - sun2000.0.inverter.0.battery.totalDischarge - sun2000.0.meter.positiveActiveEnergy
 
