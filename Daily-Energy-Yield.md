@@ -1,5 +1,6 @@
-## Yield today
-Der vom Inverter zu Verfügung gestellte Wert "Daily Energy Yield" (Reg: 32114) beschreibt die Energie, die aus dem Wechselrichter in Richtung Hausnetz ausgeliefert wurde. Es ist nicht der PV Ertrag, wie man vielleicht vermuten könnte. Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie für die Berechnung berücksichtigt.
+## Energieertrag (Yield today)
+Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der Energieertrag (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der dailyEnergyYield (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
+Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie für die Berechnung berücksichtigt.
 ```
 Daily Input Yield = Daily Energy Yield + Battery Day Charge - Battery Day Discharge 
 ``` 
@@ -15,5 +16,14 @@ Der Datenpunkt **dailyInputYield** ist also der Versuch den "Yield today" (heuti
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 
 ```
+
+Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
+Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) den SolarErtrag aufzusummieren und im State **dailySolarYield** zu speichern. Es versteht sich von selbst, dass das Riemannsches Integral einen ganzen Sonnentag benötigt um den korrekten dailySolarYield anzeigen zu können.
+
+
+Links:
+https://community.home-assistant.io/t/integration-solar-inverter-huawei-2000l/132350/1432
+
+https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield
 
 
