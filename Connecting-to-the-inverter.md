@@ -11,6 +11,6 @@ It is important to assign a static IP to the inverter in your router, as changin
 ### Modbus TCP port connection via the SDongle
 
 Enable unrestricted Modbus TCP mode in the dongle communication settings in the inverter.
-(Modbus tcp guide [SDongleA-05](https://github.com/wlcrs/huawei_solar/files/9150658/sdonglea-05-modbus-tcp-guide.pdf)
+(Modbus tcp guide [SDongleA-05](https://github.com/wlcrs/huawei_solar/files/9150658/sdonglea-05-modbus-tcp-guide.pdf))
 
 If the SDongle cannot connect to the Huawei FusionSolar cloud (e.g. due to a service or network outage), it will periodically restart to reconnect. This will also break the connection to that adapter.
