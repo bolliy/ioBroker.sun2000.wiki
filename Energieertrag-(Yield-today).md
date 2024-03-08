@@ -18,7 +18,7 @@ sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (su
 ```
 
 Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
-Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) den SolarErtrag aufzusummieren und im State **dailySolarYield** zu speichern. Es versteht sich von selbst, dass das Riemannsches Integral einen ganzen Sonnentag benötigt um den korrekten dailySolarYield anzeigen zu können.
+Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) den SolarErtrag aufzusummieren und im State **dailySolarYield** zu speichern. Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten dailySolarYield anzeigen zu können.
 
 
 Links:
