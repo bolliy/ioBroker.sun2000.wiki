@@ -1,16 +1,23 @@
 ## Den **Eigenverbrauch** würde ich so berechnen:
+`
+Self-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday
+`
 
-**Self-consumption today** = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday
-
-**Self-consumption** = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.positiveActiveEnergy
+`
+Self-consumption = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.positiveActiveEnergy
+`
 
 Also die Energie aus den Wechselrichtern abzüglich der ins öffentliche Netz eingespeisten Energie.
 
 ## **Huawei** ermittelt den Eigenverbrauch etwas anders:
 
-**Self-consumption today** = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity - sun2000.0.collected.gridExportToday
+`
+Self-consumption today = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity - sun2000.0.collected.gridExportToday
+`
 
-**Self-consumption** = sun2000.0.collected.accumulatedEnergyYield + sun2000.0.collected.totalCharge - sun2000.0.inverter.0.battery.totalDischarge - sun2000.0.meter.positiveActiveEnergy
+`
+Self-consumption = sun2000.0.collected.accumulatedEnergyYield + sun2000.0.collected.totalCharge - sun2000.0.inverter.0.battery.totalDischarge - sun2000.0.meter.positiveActiveEnergy
+`
 
 [Siehe hier in Dokumentation](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/calculation.md)
 
