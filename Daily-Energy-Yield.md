@@ -1,4 +1,4 @@
-## Daily Energy Yield 
+## Yield today
 Der vom Inverter zu Verfügung gestellte Wert "Daily Energy Yield" (Reg: 32114) beschreibt die Energie, die aus dem Wechselrichter in Richtung Hausnetz ausgeliefert wurde. Es ist nicht der PV Ertrag, wie man vielleicht vermuten könnte. Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie für die Berechnung berücksichtigt.
 ```
 Daily Input Yield = Daily Energy Yield + Battery Day Charge - Battery Day Discharge 
