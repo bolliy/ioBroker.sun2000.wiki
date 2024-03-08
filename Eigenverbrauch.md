@@ -1,4 +1,4 @@
-Den **Eigenverbrauch** würde ich so berechnen:
+# Den **Eigenverbrauch** würde ich so berechnen:
 
 **Self-consumption today** = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday
 
@@ -6,7 +6,7 @@ Den **Eigenverbrauch** würde ich so berechnen:
 
 Also die Energie aus den Wechselrichtern abzüglich der ins öffentliche Netz eingespeisten Energie.
 
-Huawei rechnet den Eigenverbrauch etwas anders:
+# **Huawei** rechnet den Eigenverbrauch etwas anders:
 
 Self-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity
 
