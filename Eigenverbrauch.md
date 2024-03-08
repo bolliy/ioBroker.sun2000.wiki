@@ -1,11 +1,13 @@
 Den **Eigenverbrauch** würde ich so berechnen:
 
 Self-consumption today = **sun2000.0.collected.dailyEnergyYield** - **sun2000.0.collected.gridExportToday**
+
 Self-consumption = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.positiveActiveEnergy
 
 Huawei rechnet den Eigeverbrauch etwas anders:
 
-elf-consumption today = **sun2000.0.collected.dailyEnergyYield** - **sun2000.0.collected.gridExportToday** + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity
+elf-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity
+
 Self-consumption = sun2000.0.collected.accumulatedEnergyYield + sun2000.0.collected.totalCharge - sun2000.0.inverter.0.battery.totalDischarge - sun2000.0.meter.positiveActiveEnergy
 
 [Siehe hier in Dokumentation](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/calculation.md)
