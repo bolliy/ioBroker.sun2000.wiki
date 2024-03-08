@@ -9,7 +9,7 @@ Self-consumption = sun2000.0.collected.accumulatedEnergyYield - sun2000.0.meter.
 
 Also die Energie aus den Wechselrichtern abzüglich der ins öffentliche Netz eingespeisten Energie.
 
-## **Huawei** ermittelt den Eigenverbrauch etwas anders:
+## **Huawei** ermittelt den Eigenverbrauch in der FusionSolar App/Portal etwas anders:
 
 `
 Self-consumption today = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity - sun2000.0.collected.gridExportToday
