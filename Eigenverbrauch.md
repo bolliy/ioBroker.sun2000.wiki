@@ -1,4 +1,4 @@
-**Eigenverbrauch für den heutigen Tag** würde ich so berechnen:
+**Eigenverbrauch** würde ich so berechnen:
 
 Self-consumption today = **sun2000.0.collected.dailyEnergyYield** - **sun2000.0.collected.gridExportToday**
 
