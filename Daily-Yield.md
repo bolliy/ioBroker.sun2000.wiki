@@ -1,0 +1,1 @@
+Der vom Inverter zu Verfügung gestellte Wert "Daily Yield" beschreibt die Energie, die aus dem Wechselrichter in Richtung Hausnetz ausgeliefert wurde. Es ist nicht den PV Ertrag, wie man vielleicht vermuten könnte. 
