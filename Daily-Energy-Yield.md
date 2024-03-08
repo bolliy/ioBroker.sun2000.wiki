@@ -7,6 +7,11 @@ Daily Input Yield = Daily Energy Yield - Battery Day Discharge + Battery Day Cha
 ```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.currentDayDischargeCapacity + sun2000.0.collected.currentDayChargeCapacity
 ```
-Der Wert dailyInputYield ist also der Versuch den "Yield today" (heutiger Energieertrag) aus der FusionSolar App bzw. dem Portal nachzuempfinden. 
+Der Wert dailyInputYield ist also der Versuch den "Yield today" (heutiger Energieertrag) aus der FusionSolar App bzw. dem Portal nachzuempfinden. Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust von 3%.
+
+```
+sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield - (sun2000.0.collected.currentDayDischargeCapacity + sun2000.0.collected.currentDayChargeCapacity) * 0.97
+
+```
 
 
