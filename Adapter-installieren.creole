@@ -4,7 +4,7 @@ Vorzugsweise den Adapter über das ioBroker Repository **stable** installieren, 
 * **npm**: Beta-Version. Also die Version, die gerade im Forum [[https://forum.iobroker.net/topic/71768/test-adapter-sun2000-v0-1-x-huawei-wechselrichter|hier]] getestet wird.
 * **ioBroker Repro**: stable - wenn die Beta-Version für gut befunden wurde.
 
-Bitte nur über gitHub installieren, sofern man explizit dazu aufgefordert wird!
+**Hinweis**: Bitte nur über gitHub installieren, sofern man explizit dazu aufgefordert wird!
 
 Die NPM Installation erfolgt über den **Expertenmodus**. Danach auf die „**Krakenkatze**“ klicken und dann „**VON NPM**“ den Adapter installieren.
 
