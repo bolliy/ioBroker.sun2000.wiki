@@ -1,6 +1,6 @@
 Vorzugsweise den Adapter über das **ioBroker Repository stable** installieren, damit eine getestete Version in ioBroker eingespielt wird.
 
-* **gitHub**: Entwickler-Version, also was gerade programmiert wird. Könnte ggf. abstürzen!
+* **gitHub**: Entwickler-Version, also was gerade programmiert wird. Adapter könnte ggf. abstürzen!
 * **npm**: Beta-Version. Also die Version, die gerade im Forum [[https://forum.iobroker.net/topic/71768/test-adapter-sun2000-v0-1-x-huawei-wechselrichter|hier]] getestet wird.
 * **ioBroker Repro**: stable - wenn die Beta-Version für gut befunden wurde.
 
