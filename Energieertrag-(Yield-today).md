@@ -22,6 +22,7 @@ Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWit
 
 
 Links:
+
 https://community.home-assistant.io/t/integration-solar-inverter-huawei-2000l/132350/1432
 
 https://github.com/wlcrs/huawei_solar/wiki/Daily-Solar-Yield
