@@ -3,6 +3,7 @@ der sun2000 Adapter verfügt über 3 Intervalle (high, mediun und low). Die Real
 Und dann gibt es noch statische Datenpunkte (States) zb. im info Pfad, die werden nur einmal gelesen.
 
 Verarbeitungsintervalle:
+
 **high**: Im engestellten Intervall werden auschließlich Echtzeitdaten wie PV Leistung, Inverterleistung, Ladeleistung und Zählerstände bedient.
 **medium **(30 Sek): Stringdaten, weitere Zählerdaten usw.
 **low** (60 Sek): die restlichen veränderbaren Informationen
