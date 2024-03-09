@@ -1,6 +1,6 @@
-Bitte den Adapter über **npm** installieren, damit keine unfertige Version in ioBroker eingespielt wird.
+Vorzugsweise den Adapter über **npm** installieren, damit keine unfertige Version in ioBroker eingespielt wird.
 
-Bitte nur über gitHub installieren, sofern du explizit dazu aufgefordert wirst!
+Bitte nur über gitHub installieren, sofern man explizit dazu aufgefordert wird!
 
 * **gitHub**: Entwickler-Version, also was gerade programmiert wird. Könnte ggf. abstürzen!
 * **npm**: Beta-Version. Also die Version, die getestet wird.
