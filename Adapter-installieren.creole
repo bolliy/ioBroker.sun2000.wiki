@@ -5,3 +5,6 @@ Bitte nur über gitHub installieren, sofern man explizit dazu aufgefordert wird!
 * **gitHub**: Entwickler-Version, also was gerade programmiert wird. Könnte ggf. abstürzen!
 * **npm**: Beta-Version. Also die Version, die getestet wird.
 * **ioBroker Repro**: stable - wenn die Beta-Version für gut befunden wurde.
+
+Die NPM Installation erfolgt über den **Expertenmodus**. Danach auf die „**Krakenkatze**“ klicken und dann „**VON NPM**“ den Adapter installieren.
+
