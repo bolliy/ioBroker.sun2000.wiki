@@ -1,4 +1,4 @@
-Das ist die Energie, die durch die Nutzung von elektrischen Geräten im Haus genutzt wurde. 
+Das ist die Energie, die durch die Nutzung von elektrischen Geräten im Haus verbraucht wurde. 
 Bezogen auf die Nutzung des Adapters ergibt sich folgender Zusammenhang: 
 
 `
