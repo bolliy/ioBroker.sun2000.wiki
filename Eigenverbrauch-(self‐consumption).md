@@ -1,3 +1,5 @@
+Als Eigenverbrauch wird der produzierte Strom bezeichnet, der selbst genutzt und im Gebäude verbraucht wurde. Auch Strom, der in einem Stromspeicher später oder über eine Wallbox genutzt wird, zählt zum Eigenverbrauch. Dies schließt den eingespeisten und den aus dem Netz bezogenen Storm aus. 
+
 ## Den **Eigenverbrauch** würde ich so berechnen:
 `
 Self-consumption today = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday
