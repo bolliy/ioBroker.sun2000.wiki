@@ -1,5 +1,5 @@
 ## Yield today
-Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der "heutiger Energieertrag" (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der dailyEnergyYield (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
+Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der "heutiger Energieertrag" (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der `dailyEnergyYield` (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
 Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie bei der Berechnung berücksichtigt.
 ```
 Daily Input Yield = Daily Energy Yield + Battery Day Charge - Battery Day Discharge 
@@ -18,7 +18,7 @@ sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (su
 ```
 
 Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
-Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung aufzusummieren und im State **dailySolarYield** zu speichern. Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten dailySolarYield anzeigen zu können.
+Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State **dailySolarYield** zu speichern. Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
 
 Links:
