@@ -10,13 +10,15 @@ Daily Input Yield = Daily Energy Yield + Battery Day Charge - Battery Day Discha
 ```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity -sun2000.0.collected.currentDayChargeCapacity
 ```
+
+## dailyInputYield
 Der Datenpunkt **dailyInputYield** ist also der Versuch den "Yield today" (heutiger Energieertrag) aus der FusionSolar App bzw. dem Portal nachzuempfinden. Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust von 3%.
 
 ```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 
 ```
-
+## dailySolarYield
 Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
 Deshalb habe ich mich entschlossen, über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State **dailySolarYield** zu speichern. Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
