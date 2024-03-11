@@ -1,5 +1,5 @@
-Das ist die Energie, die durch die Nutzung von elektrischen Geräten im Haus verbraucht wurde. 
-Bezogen auf die Nutzung des Adapters ergibt sich folgender Zusammenhang: 
+Der Hausverbrauch ist die Energie, die durch die Nutzung von elektrischen Geräten im Haus verbraucht wurde. 
+Bezogen auf die Nutzung des Adapters sun2000 ergibt sich folgender Zusammenhang: 
 
 `
 sun2000.0.collected.consumptionToday = sun2000.0.collected.dailyEnergyYield - sun2000.0.collected.gridExportToday + sun2000.0.collected.gridImportToday
