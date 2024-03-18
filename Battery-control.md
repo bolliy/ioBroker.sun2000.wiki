@@ -11,7 +11,7 @@ Für die kommende neue Testversion v1.0.0 möchte ich anhand einiger Beispiele d
 ## Laden der Batterie über dynamische Stromtarife
 Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
 
-Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der `workingModeSettings` auf `2` eingestellt war, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen werden kann. Aktiviert wir dieser TOU-Zeitplan erst durch den `workingModeSettings`:`5`. 
+Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der `workingModeSettings` auf `2` eingestellt war, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen werden kann. Aktiviert wir dieser TOU-Zeitplan erst durch den `workingModeSettings`:`5`. 
 
 `sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : true
 
