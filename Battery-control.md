@@ -11,6 +11,12 @@ Für die kommende neue Testversion v1.0.0 möchte ich anhand einiger Beispiele d
 ## Laden der Batterie über dynamische Stromtarife
 Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
 
+Zuerst wird über den Konfigurationstab "Battery control" die Checkbox `Create default TOU settings` aktiviert. Sofern der `workingModeSettings` auf den Wert `2` eingestellt ist, wird ein einfacher TOU (Time of use) Zeitplan erstellt. Dierser Zeitplan sieht vor, dass zu jeder Tageszeit Energie aus dem öffentlichen Netz geladen wird. Dieser TOU-Zeitplan wird durch den `workingModeSettings` = 5 aktiv. 
+
+
+
+``
+
 
 
 
