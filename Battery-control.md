@@ -9,6 +9,10 @@ Für die kommende neue Testversion v1.0.0 möchte ich anhand einiger Beispiele d
 `sun2000.0.inverter.0.control.battery.workingModeSettings` : 2 (Maximise self consumption)
 
 ## Laden der Batterie über dynamische Stromtarife
+Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
+
+
+
 
 
 
