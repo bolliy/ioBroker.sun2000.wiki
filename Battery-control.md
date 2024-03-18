@@ -2,7 +2,7 @@
 Für die kommende neue Testversion v1.0.0 möchte ich anhand einiger Beispiele die Möglichkeiten der Anwendung aufzeigen.
 
 ## Laden der Batterie ac-seitig
-Überschüssige Energie aus einem ac-seitig angeschlossenem Stromerzeugers (z.B. eine zusätzliche kleine PV-Anlage ohne Speicher) soll in der LUNA2000 gespeichert werden.
+Überschüssige Energie aus einem ac-seitig angeschlossenen Stromerzeugers (z.B. eine zusätzliche kleine PV-Anlage ohne Speicher) soll in der LUNA2000 gespeichert werden.
 
 `sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : true
 
