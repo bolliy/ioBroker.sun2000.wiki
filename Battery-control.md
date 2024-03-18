@@ -1,5 +1,5 @@
 # Beispiel Szenarien
-Für die neue Testversion v1.0.0 möchte ich hier einigen Beispielen die Möglichkeiten der Anwendung aufzeigen.
+Für die kommende neue Testversion v1.0.0 möchte ich anhand einiger Beispiele die Möglichkeiten der Anwendung aufzeigen.
 
 ## AC-seitiges Laden der Batterie
 Überschüssige Energie aus einem AC-seitig angeschlossenen Stromerzeugers (z.B. eine zusätzliche kleine PV-Anlage ohne Speicher) soll ebenfalls in der LUNA2000 gespeichert werden.
