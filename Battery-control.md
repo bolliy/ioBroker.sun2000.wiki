@@ -13,9 +13,11 @@ Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Stro
 
 Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der `workingModeSettings` auf den Wert `2` eingestellt ist, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern übertragen. Der Zeitplan sieht vor, dass zu jeder Tageszeit Energie aus dem öffentlichen Netz geladen werden kann. Aktiviert wir dieser TOU-Zeitplan erst durch den `workingModeSettings` `5`. 
 
+`sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : true
+
+`sun2000.0.inverter.0.control.battery.workingModeSettings` : 5
 
 
-``
 
 
 
