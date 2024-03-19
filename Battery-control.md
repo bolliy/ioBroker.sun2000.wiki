@@ -15,13 +15,20 @@ Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create d
 
 `sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : true
 
-`sun2000.0.inverter.0.control.battery.workingModeSettings` : 5
+`sun2000.0.inverter.0.control.battery.workingModeSettings` : 5 (TOU)
 
 Zusätzlich können die Ladeleistung aus dem Netz und die Ladekapazitätzgrenze eingestellt werden.
 
 `sun2000.0.inverter.0.control.battery.powerOfChargeFromGrid` : 5000 (Ladeleistung aus dem Netz mit 5kW)
 
 `sun2000.0.inverter.0.control.battery.gridChargeCutoffSOC` : 50 (Ladung aus dem Netz wird bei SOC 50% beendet)
+
+Soll der Ladevorgang aus dem Netz wieder beendet werden, müssen folgende Befehle abgesetzt werden.
+
+`sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : false
+
+`sun2000.0.inverter.0.control.battery.workingModeSettings` : 2 (Maximise self consumption)
+
 
 ## Speicherlade-/entladeleistung begrenzen
 Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als die des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnotige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
