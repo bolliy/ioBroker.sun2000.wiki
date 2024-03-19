@@ -17,7 +17,7 @@ Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create d
 
 `sun2000.0.inverter.0.control.battery.workingModeSettings` : 5
 
-Zusätzlich können die Ladeleistung aus dem Netz und die Kapazitätzgrenze eingestellt werden.
+Zusätzlich können die Ladeleistung aus dem Netz und die Ladekapazitätzgrenze eingestellt werden.
 
 `sun2000.0.inverter.0.control.battery.powerOfChargeFromGrid` : 5000 (Ladeleistung aus dem Netz mit 5kW)
 
