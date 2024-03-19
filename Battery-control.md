@@ -30,7 +30,7 @@ Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspe
 
 ## Verarbeitung der Sollwerte durch den Adapter
 
-Durch eine Anwendung (VIS, blockly, js ...) wird ein **Sollwert** in einen Datenpunkt geschrieben. Dieser bleibt so lange unbestätigt, bis dieser vom Adapter bestätigt wird. Durch das setzen eines Sollwertes, wird im Adapter eine Weiterverarbeitung (Event) auslöst. 
+Durch eine Anwendung (VIS, blockly, js ...) wird ein **Sollwert** in einen Datenpunkt geschrieben. Dieser bleibt so lange unbestätigt, bis dieser vom Adapter bestätigt wird. Durch das Setzen eines Sollwertes, wird im Adapter eine Weiterverarbeitung (Event) auslöst. 
 Beispiel: Du möchtest mit einem Script die Entladeleistung auf 500W begrenzen und sendest den Befehl `500` an den Datenpunkt `maximumDischargePower`. Der sun2000 Adapter, der die Wechselrichter verwaltet, empfängt den Befehl und versucht den Sollwert an den WR zu weiterzuleiten. Hat der WR die Änderung angenommen, bestätigt der Adapter den Befehl `maximumDischargePower` mit dem „Ack“-Flag (acknowledge). Vom Absetzen des Befehls (also das Schreiben des Sollwertes) bis zum Bestätigen des Sollwertes vergehen einige Sekunden. Sollte der Sollwert nicht nach 1 Minute bestätigt worden sein, kann ein Blick ins Log Aufschluß über die Ursache geben.   
 
 
