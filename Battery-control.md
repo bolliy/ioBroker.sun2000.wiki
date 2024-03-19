@@ -1,14 +1,14 @@
 # Beispiel Szenarien
 Für die kommende neue Testversion v0.6.0 möchte ich anhand einiger Beispiele die neuen Möglichkeiten aufzeigen.
 
-## Laden der Batterie ac-seitig
+## Laden des Speichers ac-seitig
 Überschüssige Energie aus einem ac-seitig angeschlossenen Stromerzeugers (z.B. eine zusätzliche kleine PV-Anlage ohne Speicher) soll in der LUNA2000 gespeichert werden.
 
 `sun2000.0.inverter.0.control.battery.chargeFromGridFunction` : true
 
 `sun2000.0.inverter.0.control.battery.workingModeSettings` : 2 (Maximise self consumption)
 
-## Laden der Batterie über dynamische Stromtarife
+## Laden des Speichers über dynamische Stromtarife
 Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
 
 Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der `workingModeSettings` auf `2` eingestellt war, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen werden kann. Aktiviert wir dieser TOU-Zeitplan erst durch den `workingModeSettings`:`5`. 
