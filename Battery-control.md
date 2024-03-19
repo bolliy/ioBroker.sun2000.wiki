@@ -23,6 +23,10 @@ Zusätzlich können die Ladeleistung aus dem Netz und die Ladekapazitätzgrenze 
 
 `sun2000.0.inverter.0.control.battery.gridChargeCutoffSOC` : 50 (Ladung aus dem Netz wird bei SOC 50% beendet)
 
+## Speicherentladeleistung begrenzen
+Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. 
+
+`sun2000.0.inverter.0.control.battery.maximumDischargePower` : 500 (begrenzt die Entladeleistung auf 500W)
 
 
 
