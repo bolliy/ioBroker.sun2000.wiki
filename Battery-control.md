@@ -21,7 +21,7 @@ Zusätzlich können die Ladeleistung aus dem Netz und die Kapazitätzgrenze eing
 
 `sun2000.0.inverter.0.control.battery.powerOfChargeFromGrid` : 5000 (Ladeleistung aus dem Netz mit 5kW)
 
-`sun2000.0.inverter.0.control.battery.gridChargeCutoffSOC` : 50 (bei SOC 50% wird die Ladung aus dem Netz beendet)
+`sun2000.0.inverter.0.control.battery.gridChargeCutoffSOC` : 50 (Ladung aus dem Netz wird bei SOC 50% beendet)
 
 
 
