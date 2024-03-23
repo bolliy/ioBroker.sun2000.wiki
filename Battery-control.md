@@ -21,7 +21,7 @@ Zuerst muss über den Konfigurationstab "Battery control" die Checkbox `Create d
 
 Zusätzlich können die Ladeleistung aus dem Netz und die Ladekapazitätzgrenze eingestellt werden.
 
-`sun2000.0.inverter.x.control.battery.powerOfChargeFromGrid` : 5000 (Ladeleistung aus dem Netz mit 5kW)
+`sun2000.0.inverter.x.control.battery.powerOfChargeFromGrid` : 2500 (Ladeleistung aus dem Netz mit 2,5kW)
 
 `sun2000.0.inverter.x.control.battery.gridChargeCutoffSOC` : 50 (Ladung aus dem Netz wird bei SOC 50% beendet)
 
@@ -37,7 +37,7 @@ Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspe
 
 `sun2000.0.inverter.x.control.battery.maximumDischargePower` : 500 (begrenzt die Entladeleistung auf 500W)
 
-`sun2000.0.inverter.x.control.battery.maximumChargePower` : 4000 (bgrenzt die Ladeleistung auf 4kW - max. 5kW)
+`sun2000.0.inverter.x.control.battery.maximumChargePower` : 4000 (begrenzt die Ladeleistung auf 4kW)
 
 ## Einstellung der Speicherladegrenzen (SOC)
 Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den Wintermonaten prozentual sehr groß. Deshalb wurde folgender Wunsch aus der Community herangetragen: "Steuerung des min SOC abends um ca. 22:00 Uhr den SOC z.B. auf 20% setzen, so dass bei geringem Hausverbrauch nicht mehr entladen wird und das System in den Ruhemodus geht. Morgens um ca. 06:30, wenn wir aufstehen, min SOC auf 5% runter, so dass die Batterie bei etwas höherem Hausverbrauch effizienter entlädt, als das nachts der Fall wäre." 
