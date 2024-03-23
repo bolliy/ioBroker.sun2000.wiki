@@ -42,9 +42,9 @@ Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspe
 ## Einstellung der Speicherladegrenzen (SOC)
 Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den Wintermonaten prozentual sehr groß. Deshalb wurde folgender Wunsch aus der Community herangetragen: "Steuerung des min SOC abends um ca. 22:00 Uhr den SOC z.B. auf 20% setzen, so dass bei geringem Hausverbrauch nicht mehr entladen wird und das System in den Ruhemodus geht. Morgens um ca. 06:30, wenn wir aufstehen, min SOC auf 5% runter, so dass die Batterie bei etwas höherem Hausverbrauch effizienter entlädt, als das nachts der Fall wäre." 
 
-`sun2000.0.inverter.x.control.battery.chargingCutoffCapacity` : 90 (Aufladung der Batterie wird bei SOC 90% begrenzen)
+`sun2000.0.inverter.x.control.battery.chargingCutoffCapacity` : 90 (Aufladung der Batterie auf SOC 90% begrenzen)
 
-`sun2000.0.inverter.x.control.battery.dischargeCutoffCapacity` : 10 (Entladung der Batterie wird bei SOC 10% begrenzen)
+`sun2000.0.inverter.x.control.battery.dischargeCutoffCapacity` : 10 (Entladung der Batterie auf SOC 10% begrenzen)
 
 ## Verarbeitung der Sollwerte durch den Adapter
 
