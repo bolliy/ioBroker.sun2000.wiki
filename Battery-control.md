@@ -49,7 +49,8 @@ Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den W
 ## Verarbeitung der Sollwerte durch den Adapter
 
 Erst wenn der Adapter auf "grün" (Verbunden mit Gerät oder Dienst) umgeschaltet hat, wird mit der Verabeitung der Sollwerte begonnen.  
-Durch eine Anwendung (VIS, blockly, js etc.) wird ein **Sollwert** in einen Datenpunkt geschrieben. Dieser bleibt so lange unbestätigt, bis dieser vom Adapter bestätigt wird. Durch das Setzen eines Sollwertes, wird im Adapter eine Weiterverarbeitung (Event) auslöst. 
+Durch eine Anwendung (VIS, blockly, js etc.) wird ein **Sollwert** in einen Datenpunkt geschrieben. Dieser bleibt so lange unbestätigt, bis dieser vom Adapter bestätigt wird. Durch das Setzen eines Sollwertes, wird im Adapter eine Weiterverarbeitung (Event) auslöst.
+ 
 Beispiel: Du möchtest mit einem Script die Entladeleistung auf 500W begrenzen und sendest den Befehl `500` an den Datenpunkt `maximumDischargePower`. Der sun2000 Adapter, der die Wechselrichter verwaltet, empfängt den Befehl und versucht den Sollwert an den WR zu weiterzuleiten. Hat der WR die Änderung angenommen, bestätigt der Adapter den Befehl `maximumDischargePower` mit dem „Ack“-Flag (acknowledge) [Eingehende Eklärung](https://www.machs-smart.de/datenpunkte-steuern-aktualisieren-ack-bestaetigt/).
 
 Vom Absetzen des Befehls (also das Schreiben des Sollwertes) bis zum Bestätigen des Sollwertes vergehen einige Sekunden. Sollte der Sollwert nach 1 Minute nicht bestätigt worden sein, kann ein Blick ins Log Aufschluß über die Ursache geben.   
