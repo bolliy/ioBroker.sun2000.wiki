@@ -3,3 +3,24 @@ Der Überschuss ist selbsterzeugten PV-Strom, den ich nicht verbrauche und statt
 Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den Eigenverbrauch zu optimieren. Ich bestimme also selbst was mit dem erzeugten Strom passiert. Dadurch wird weniger Strom aus dem öffentlichen Netz bezogen und die Solaranlage wird hierdurch nachhaltiger und wirtschaftlicher.
 
 ## Überschussleistung (surplus power)
+
+`surplus power = sun2000.0.meter.activePower`
+
+## Heutige Überschussenergie (surplus energy today)
+
+`suplus energy today = sun2000.0.collected.gridExportToday - sun2000.0.collected.gridImportToday`
+
+Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. Denn vielleicht wäre es sinnvoll die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht, entfallen die Verluste aus der Speicherung der Energie. So könnte man den Beriff des nutzbaren Überschusses formulieren.
+
+## Nutzbare Überschussleistung (usable surplus power)
+
+`usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower`
+
+
+
+  
+
+
+
+
+
