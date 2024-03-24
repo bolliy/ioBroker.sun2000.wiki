@@ -28,4 +28,10 @@ In sogenannten Repositories wird die Verfügbarkeit eines Adapters gelistet. Im 
 Die Aktualisierung des beta-Repository findet 2x täglich automatisiert statt (02:00 und 14:00 Uhr UTC). 
 Nach spätestens 12 Stunden wird die letzte auf npm zur Verfügung stehende Version (mit latest Tag) ins beta Repository aufgenommen.
 
+## Umstellen auf das Beta-Repository
+
+Um einen Beta-Adapter einrichten zu können, müssen in der Systemeinstellungen von IO-Broker das Installations-Repository auf beta umstellen 
+Zu den entsprechenden gelangt man über den **Expertenmodus**. Nach der Umstellung des Repositorys erscheint dann bei der Adaptersuche ein Warnhinweis. 
+
+
 
