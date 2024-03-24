@@ -25,7 +25,7 @@ In sogenannten Repositories wird die Verfügbarkeit eines Adapters gelistet. Im 
 
     beta (auch latest genannt) - wird täglich aktualisiert und hier bereitgestellt: https://download.iobroker.net/sources-dist-latest.json
 
-Die Aktualisierung des beta-Repository findet 2x täglich automatisch statt (02:00 und 14:00 Uhr UTC). 
+Die Aktualisierung des beta-Repository findet 2x täglich automatisiert statt (02:00 und 14:00 Uhr UTC). 
 Nach spätestens 12 Stunden wird die letzte auf npm zur Verfügung stehende Version (mit latest Tag) ins beta Repository aufgenommen.
 
 
