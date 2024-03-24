@@ -27,7 +27,7 @@ if (sun2000.0.collected.SOC <= 50) {
 }
 `
 
-Erst über einem Füllstand des Hausspeichers von 50% kann die Ladeleistung und die Einspeiseleistung als nutzbare Überschussleistung verwendet werden.   
+Erst über einem Füllstand des Hausspeichers von 50% wird die Ladeleistung und die Einspeiseleistung als nutzbare Überschussleistung betrachtet.   
 
 
 
