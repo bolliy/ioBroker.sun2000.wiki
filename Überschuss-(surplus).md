@@ -20,12 +20,13 @@ Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht.
 Diese Formulierung hätte aber zum Nachteil, dass u.U. am Ende des Tages der Hausspeicher nicht ausreichend gefüllt ist. Denn eigentlich möchte man auch über Nacht mit Strom aus dem Speicher versorgt werden. Bei der nächsten Betrachtung wird der Füllstand des Hauspeichers (SOC) berücksichtigt.
 
 `
-if (sun2000.0.collected.SOC < 50) {
+if (sun2000.0.collected.SOC <= 50) {
   usable surplus power = sun2000.0.meter.activePower;
 } else {
   usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
 }
 `
+Erst über einem Füllstand des Hausspeichers von 50% kann die Ladeleistung und die Einspeiseleistung als nutzbare Überschussleistung verwendet werden.   
 
 
 
