@@ -21,7 +21,7 @@ Die NPM Installation erfolgt über den **Expertenmodus**. Danach auf die „**Kr
 
 In sogenannten Repositories wird die Verfügbarkeit eines Adapters gelistet. Im Standard werden zwei verschiedene Adapter-Listen (Repositories) vom ioBroker-Team angeboten:
 
-    stable (früher auch default genannt) - wird täglich aktualisiert und hier bereitgestellt: https://download.iobroker.net/sources-dist.json
+    stable (früher auch default genannt) - und hier bereitgestellt: https://download.iobroker.net/sources-dist.json
 
     beta (auch latest genannt) - wird täglich aktualisiert und hier bereitgestellt: https://download.iobroker.net/sources-dist-latest.json
 
