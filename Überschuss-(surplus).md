@@ -26,6 +26,7 @@ if (sun2000.0.collected.SOC <= 50) {
   usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
 }
 `
+
 Erst über einem Füllstand des Hausspeichers von 50% kann die Ladeleistung und die Einspeiseleistung als nutzbare Überschussleistung verwendet werden.   
 
 
