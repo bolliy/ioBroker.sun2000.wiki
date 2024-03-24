@@ -1,6 +1,6 @@
 Vorzugsweise den Adapter über das [[ioBroker Repository stable|https://www.iobroker.net/#de/adapters]] installieren, damit eine getestete Version in ioBroker eingespielt wird.
 
-Installationsquellen:
+## Installationsquellen:
 * **gitHub**: Entwickler-Version, also was gerade programmiert wird. Adapter könnte ggf. abstürzen!
 * **npm**: Beta-Version. Also die Version, die gerade im [[Forum|https://forum.iobroker.net/topic/71768/test-adapter-sun2000-v0-1-x-huawei-wechselrichter]] getestet wird.
 * **ioBroker Repository stable** - wenn die Beta-Version für gut befunden wurde.
@@ -16,4 +16,16 @@ Die NPM Installation erfolgt über den **Expertenmodus**. Danach auf die „**Kr
 [[https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/images/cat.png|Krakenkatze]]
 
 [[https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/images/npm.png|npm]]
+
+## Repositories
+
+In sogenannten Repositories wird die Verfügbarkeit eines Adapters gelistet. Im Standard werden zwei verschiedene Adapter-Listen (Repositories) vom ioBroker-Team angeboten:
+
+    stable (früher auch default genannt) - wird täglich aktualisiert und hier bereitgestellt: https://download.iobroker.net/sources-dist.json
+
+    beta (auch latest genannt) - wird täglich aktualisiert und hier bereitgestellt: https://download.iobroker.net/sources-dist-latest.json
+
+Die Aktualisierung des beta-Repository findet 2x täglich automatisch statt (02:00 und 14:00 Uhr UTC). 
+Nach spätestens 12 Stunden wird die letzte auf npm zur Verfügung stehende Version (mit latest Tag) ins beta Repository aufgenommen.
+
 
