@@ -21,7 +21,6 @@ Diese Formulierung hätte aber zum Nachteil, dass u.U. am Ende des Tages der Hau
 
 `
 if (sun2000.0.collected.SOC <= 50) {
-
   usable surplus power = sun2000.0.meter.activePower;
 } else {
   usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
