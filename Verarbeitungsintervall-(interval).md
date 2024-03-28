@@ -3,8 +3,7 @@ Der sun2000 Adapter verfügt über 3 Verarbeitungszeitintervalle (high, mediun u
 
 Und dann gibt es noch statische Datenpunkte (States) zb. im info Pfad, die werden nur einmal gelesen.
 
-* **high**: Im engestellten Intervall werden auschließlich Echtzeitdaten wie PV Leistung, Inverterleistung, Ladeleistung und Zählerstände bedient.
-`battery.chargeDischargePower` `activePower` `inputPower` `meter.activePower`
+* **high**: Im engestellten Intervall werden auschließlich Echtzeitdaten wie PV Leistung `inputPower`, Inverterleistung `activePower`, Ladeleistung `battery.chargeDischargePower` und Netzeinspeisung `meter.activePower` bedient.
 * **medium** (30 Sek): Stringdaten, weitere Zählerdaten usw.
 * **low** (60 Sek): die restlichen veränderbaren Informationen
 * **static**: ist eigentlich kein Intervall, da dieser einmalig ausgeführt wird. Z.B. Bezeichnung und Model des Inverters
