@@ -30,8 +30,8 @@ Nach spätestens 12 Stunden wird die letzte auf npm zur Verfügung stehende Vers
 
 ## Umstellen auf das Beta-Repository
 
-Um einen Beta-Adapter einrichten zu können, müssen in der Systemeinstellungen von IO-Broker das Installations-Repository auf beta umstellen 
-Zu den entsprechenden gelangt man über den **Expertenmodus**. Nach der Umstellung des Repositorys erscheint dann bei der Adaptersuche ein Warnhinweis. 
+Um einen Beta-Adapter einrichten zu können, müssen in der Systemeinstellungen von IO-Broker das Installations-Repository auf beta umgestellt werden. 
+Zu den Repositories gelangt man über den **Expertenmodus**. Nach der Umstellung des Repository erscheint dann bei der Adaptersuche ein Warnhinweis. 
 
 
 
