@@ -1,6 +1,6 @@
 **Update von node**
 
-Durch Änderungen am js-controller werden die zukünftigen stable Versionen vom sun2000 Adapter nur noch **node 18.x** und höher unterstützt! 
+Durch Änderungen am js-controller werden die zukünftigen stable Versionen vom sun2000 Adapter nur noch **node 18.x** und höher unterstützen! 
 
 Wer also noch iobroker mit node 16.x betreibt, sollte bald handeln.
 Das node-update wurde nun unter iobroker deutlich vereinfacht. 
