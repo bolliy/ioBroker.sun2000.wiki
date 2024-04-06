@@ -10,8 +10,5 @@ https://forum.iobroker.net/topic/71768/test-adapter-sun2000-v0-1-x-huawei-wechse
 Use Huawei Modbus TCP (in german) 
 https://www.youtube.com/watch?v=hwQlEj3xjMw
 
-Please help me to improve the adapter. I can find out your usage behavior via the survey. The data is collected confidentially and anonymously.
-https://forms.gle/JkMY6mrTuEzUz87A9
-
 
 
