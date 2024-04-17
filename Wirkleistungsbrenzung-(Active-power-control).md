@@ -1,1 +1,0 @@
-## Wikleistungsbrenzung (Active power control)
