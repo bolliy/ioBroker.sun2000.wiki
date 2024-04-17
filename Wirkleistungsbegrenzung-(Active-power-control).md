@@ -1,1 +1,0 @@
-## Wirkleistungsbegrenzung (Active power control)
