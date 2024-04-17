@@ -21,6 +21,8 @@ Du kannst deine Batterie für eine bestimmte Dauer oder auf einen bestimmten SoC
 
 ## Erzwungenes Entladen (Forcible Discharge)
 
+Du kannst deine Batterie für eine bestimmte Dauer oder bis zu einem bestimmten SoC-Wert der Batterie zwangsweise entladen. Dadurch wird der Wechselrichter ggf. gezwungen Strom ins Netz einzuspeisen.
+
 ### Erzwungenes Entladen bis zur SoC Grenze (Forcible Discharge to a SoC level) 
 
 `sun2000.0.inverter.0.control.battery.forcibleDischargePower` = 2500 (2500 W)
