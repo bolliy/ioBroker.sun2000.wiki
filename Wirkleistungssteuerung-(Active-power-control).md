@@ -16,6 +16,15 @@
 
 `sun2000.0.inverter.0.control.grid.maximumFeedGridPower_percent` = 70 (70 %)
 
+### Ohne Begrenzung (no Limit)
+
+`sun2000.0.inverter.0.control.grid.activePowerControlMode`= 0
+
+Links:
+https://photomate.zendesk.com/hc/en-gb/articles/5701625507485-Export-limitation-for-SUN2000-inverters-via-FusionSolar-App
+
+
+
 
 
 
