@@ -41,6 +41,16 @@ Du kannst deine Batterie für eine bestimmte Dauer oder bis zu einem bestimmten 
 
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 2 (Entladen)
 
+## Erzwungenes Laden und Entladeb beenden (Stop Forcible charge or discharge)
+
+Beendet den erzwungenen Lade bzw. Entladevorgang.
+
+`sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 0 (stoppen)
+
+
+
+Calling this service will cancel any running forcible charge of forcible discharge command.
+
 
 
 
