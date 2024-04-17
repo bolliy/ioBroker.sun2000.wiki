@@ -1,6 +1,6 @@
 ab v0.8.x
 
-## Einspeisebegrenzung
+## Einspeisebegrenzung (Export Limitation)
 
 ### Keine Einspeiseleistung (Zero power grid connection)
 
@@ -18,7 +18,7 @@ ab v0.8.x
 
 `sun2000.0.inverter.0.control.grid.maximumFeedGridPower_percent` = 70 (70 %)
 
-## Keine Einspeisebegrenzung (no Limit)
+## Keine Einspeisebegrenzung (no Export Limitation)
 
 `sun2000.0.inverter.0.control.grid.activePowerControlMode`= 0
 
