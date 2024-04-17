@@ -13,7 +13,7 @@ Du kannst deine Batterie für eine bestimmte Dauer oder auf einen bestimmten SoC
 
 `sun2000.0.inverter.0.control.battery.forcibleChargePower` = 2500 (2500 W)
 
-`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 2 (Dauer)
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 0 (Dauer)
 
 `sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 120 (0..1440 Minuten)
 
@@ -35,7 +35,7 @@ Du kannst deine Batterie für eine bestimmte Dauer oder bis zu einem bestimmten 
 
 `sun2000.0.inverter.0.control.battery.forcibleDischargePower` = 2500 (2500 W)
 
-`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 2 (Dauer)
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 0 (Dauer)
 
 `sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 120 (0..1440 Minuten)
 
