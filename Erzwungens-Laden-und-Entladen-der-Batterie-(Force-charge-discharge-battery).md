@@ -1,7 +1,7 @@
-# Erzwungenes Laden (Forcible Charge)
+## Erzwungenes Laden (Forcible Charge)
 Du kannst deine Batterie für eine bestimmte Dauer oder auf einen bestimmten SoC-Wert der Batterie zwangsweise aufladen. Während einer erzwungenen Ladung, wird die Solarleistung genutzt bevor der Stromverbrauch des Hauses gedeckt wird.
 
-## Erzwungenes Laden bis zur SoC Grenze (Forcible Charge to a SoC level) 
+### Erzwungenes Laden bis zur SoC Grenze (Forcible Charge to a SoC level) 
 
 `sun2000.0.inverter.0.control.battery.forcibleChargePower` = 2500 (2500 W)
 
@@ -9,7 +9,7 @@ Du kannst deine Batterie für eine bestimmte Dauer oder auf einen bestimmten SoC
 
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
-## Erzwungenes Laden für eine Dauer (Forcible Charge for duration)
+### Erzwungenes Laden für eine Dauer (Forcible Charge for duration)
 
 `sun2000.0.inverter.0.control.battery.forcibleChargePower` = 2500 (2500 W)
 
@@ -18,6 +18,28 @@ Du kannst deine Batterie für eine bestimmte Dauer oder auf einen bestimmten SoC
 `sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 120 (0..1440 Minuten)
 
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
+
+## Erzwungenes Entladen (Forcible Discharge)
+
+### Erzwungenes Entladen bis zur SoC Grenze (Forcible Discharge to a SoC level) 
+
+`sun2000.0.inverter.0.control.battery.forcibleDischargePower` = 2500 (2500 W)
+
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 1 (Energie)
+
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 2 (Entladen)
+
+### Erzwungenes Entladen für eine Dauer (Forcible Discharge for duration)
+
+`sun2000.0.inverter.0.control.battery.forcibleDischargePower` = 2500 (2500 W)
+
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 2 (Dauer)
+
+`sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 120 (0..1440 Minuten)
+
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 2 (Entladen)
+
+
 
 
 
