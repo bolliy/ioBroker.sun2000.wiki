@@ -49,8 +49,6 @@ Beendet den erzwungenen Lade bzw. Entladevorgang.
 
 
 
-Calling this service will cancel any running forcible charge of forcible discharge command.
-
 
 
 
