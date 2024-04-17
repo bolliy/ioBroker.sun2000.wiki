@@ -1,5 +1,7 @@
+seit v0.6.x
+
 # Beispiel Szenarien
-Für die kommende neue Testversion v0.6.0 möchte ich anhand einiger Beispiele die neuen Möglichkeiten aufzeigen.
+Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
 
 Über den Pfad `sun2000.0.inverter.x.control.battery` gelangt man zu den Einstellwerten (Sollwerte). Das `x` steht für den index des Wechselrichtes (0..4).
 
