@@ -49,6 +49,10 @@ Beendet den erzwungenen Lade bzw. Entladevorgang.
 
 `sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 0 (stoppen)
 
+### Verarbeitung der Sollwerte
+
+https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
+
 
 
 
