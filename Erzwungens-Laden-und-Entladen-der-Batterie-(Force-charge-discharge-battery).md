@@ -7,6 +7,8 @@ Die Batterie kann für eine bestimmte Dauer oder auf einen bestimmten SoC-Wert z
 
 `sun2000.0.inverter.0.control.battery.forcibleChargePower` = 2500 (2500 W)
 
+`sun2000.0.inverter.0.control.battery.targetSOC` = 90 (90 %) 
+
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 1 (Energie)
 
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
@@ -28,6 +30,8 @@ Die Batterie kann für eine bestimmte Dauer oder bis zu einem bestimmten SoC-Wer
 ### Erzwungenes Entladen bis zur SoC Grenze (Forcible Discharge to a SoC level) 
 
 `sun2000.0.inverter.0.control.battery.forcibleDischargePower` = 2500 (2500 W)
+
+`sun2000.0.inverter.0.control.battery.targetSOC` = 10 (10 %) 
 
 `sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode` = 1 (Energie)
 
