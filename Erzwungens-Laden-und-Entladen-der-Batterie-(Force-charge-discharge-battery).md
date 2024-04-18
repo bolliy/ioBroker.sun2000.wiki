@@ -47,7 +47,7 @@ Die Batterie kann für eine bestimmte Dauer oder bis zu einem bestimmten SoC-Wer
 
 Beendet den erzwungenen Lade bzw. Entladevorgang.
 
-`sun2000.0.inverter.0.control.battery.forcedChargingAndDischargingPeriod` = 0 (stoppen)
+`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` = 0 (stoppen)
 
 ### Verarbeitung der Sollwerte
 
