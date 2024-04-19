@@ -57,6 +57,9 @@ Beendet den erzwungenen Lade bzw. Entladevorgang.
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
 
+## Links:
+https://photomate.zendesk.com/hc/en-gb/articles/4907714793629-How-to-enable-force-charge-discharge-battery
+
 
 
 
