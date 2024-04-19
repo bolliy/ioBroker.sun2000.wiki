@@ -22,7 +22,7 @@ ab v0.8.x
 
 `sun2000.0.inverter.0.control.grid.activePowerControlMode`= 0
 
-### Verarbeitung der Sollwerte
+## Verarbeitung der Sollwerte
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
 
