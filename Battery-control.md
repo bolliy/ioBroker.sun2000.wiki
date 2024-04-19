@@ -48,9 +48,16 @@ Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den W
 
 `sun2000.0.inverter.x.control.battery.dischargeCutoffCapacity` : 10 (Entladung der Batterie auf SOC 10% begrenzen)
 
+## Erzwungenes Laden und Entladen der Batterie (Force charge discharge battery)
+
+https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)
+
 ## Verarbeitung der Sollwerte durch den Adapter
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
+
+Links:
+https://photomate.zendesk.com/hc/en-gb/articles/4907714793629-How-to-enable-force-charge-discharge-battery
 
 
 
