@@ -30,6 +30,8 @@ https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
 ## Links:
 https://photomate.zendesk.com/hc/en-gb/articles/5701625507485-Export-limitation-for-SUN2000-inverters-via-FusionSolar-App
 
+https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolarV4%2Fsolar-version2%2Feurope%2Fch-de%2Fservice-support%2Fdownload%2Fnew-pdf%2FAnleitung-Netz-Schutzfunktionen_20240208.pdf
+
 
 
 
