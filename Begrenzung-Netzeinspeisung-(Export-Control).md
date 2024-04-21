@@ -4,6 +4,8 @@ ab v0.8.x
 Über die Funktion Export control kan die Netzeinspeisung begrenzt oder unterbunden werden.
 Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Verfügung.
 
+Über den Pfad sun2000.0.inverter.0.control.grid gelangt man zu den Einstellwerten (Sollwerte).
+
 ### Keine Einspeiseleistung (Zero power grid connection)
 
 `sun2000.0.inverter.0.control.grid.activePowerControlMode`= 5 
