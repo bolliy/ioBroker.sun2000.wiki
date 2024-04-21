@@ -1,6 +1,8 @@
 ab v0.8.x
 
 ## Einspeisebegrenzung (Export Limitation)
+Über die Funktion Export control kan die Netzeinspeisung begrenzt oder unterbunden werden.
+Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Verfügung.
 
 ### Keine Einspeiseleistung (Zero power grid connection)
 
