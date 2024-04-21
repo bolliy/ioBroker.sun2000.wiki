@@ -11,21 +11,21 @@ Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den
 
 `suplus energy today = sun2000.0.collected.gridExportToday - sun2000.0.collected.gridImportToday`
 
-Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. So wäre es sinnvoll die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht wird, entfallen die Verluste aus der Speicherung der Energie. So könnte man den Beriff des nutzbaren Überschusses formulieren.
-
 ## Nutzbare Überschussleistung (usable surplus power)
+
+Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. So wäre es sinnvoll die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht wird, entfallen die Verluste aus der Speicherung der Energie. So könnte man den Beriff des nutzbaren Überschusses formulieren.
 
 `usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower`
 
 Diese Formulierung hätte aber zum Nachteil, dass u.U. am Ende des Tages der Hausspeicher nicht ausreichend gefüllt ist. Denn eigentlich möchte man auch über Nacht mit Strom aus dem Speicher versorgt werden. Bei der nächsten Betrachtung wird der Füllstand des Hauspeichers (SOC) berücksichtigt.
 
-`
+```
 if (sun2000.0.collected.SOC <= 50) {
   usable surplus power = sun2000.0.meter.activePower;
 } else {
   usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
 }
-`
+```
 
 Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als nutzbare Überschussleistung betrachtet.   
 
