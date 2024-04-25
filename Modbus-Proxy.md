@@ -4,7 +4,7 @@ Enables the connection of multiple clients to a single Modbus interface of the s
 
 Third party device such as wallbox, energy manager etc. can receive data even if the modbus interface of inverter is already in use. In addition you can mirror the sun2000 data to another IoBroker instance.
 
-The setting is made via the Modbus Proxy tab:
+The setting is made via the configuration and the **Modbus-Proxy** tab:
 
 * `active`: activate the mobus-proxy service (default: false)
 * `ip address`: Modbus-proxy IP address (usually: 0.0.0.0)
