@@ -21,7 +21,7 @@ By default, the function for connecting to a third-party management system via M
 * `port`: 502 
 * `modbusIds`: 0 
 
-### SDongle settings
+#### SDongle settings
 * `SDongle active`: false
 
 ### Smart logger
