@@ -1,20 +1,37 @@
 
-The Huawei SmartLogger is a data logger required for monitoring and managing Huawei high-performance inverters. It is also possible to connect several inverters in parallel in the same system and monitor them together.
+The Huawei SmartLogger is a data logger required for monitoring and managing Huawei inverters. It is also possible to connect several inverters in parallel in the same system and monitor them together.
 
 ## sun2000 ioBroker Adapter connected smartlogger via Modbus TCP/IP
 
 By default, the function for connecting to a third-party management system via Modbus TCP is deactivated on the smartlogger. 
 
-### How to enable Modbus TCP on Smartlogger
+## How to enable Modbus TCP on Smartlogger
 
-* Log in to WebUI of smartlogger: Choose Settings/Modbus TCP
+* Log in to WebUI of smartlogger: Choose `Settings/Modbus TCP`
 
-* Link settings: set this parameter to Enable(Unlimited)
+* `Link settings`: set this parameter to Enable (Unlimited)
 
-* SmartLogger address: Set this parameter to the communication address of the SmartLogger
+* `SmartLogger address`: Set this parameter to the communication address of the SmartLogger
 
-### How to configure the sun2000 Adapter
+## How to configure the sun2000 Adapter
 
+### Main settings
+#### sun2000 settings
+* `address`: smartLogger IP address
+* `port`: 502 
+* `modbusIds`: 0 
 
-For more information of [SmartLogger3000 User Manual](https://support.huawei.com/enterprise/en/doc/EDOC1100108365)
+### SDongle settings
+* `SDongle active`: false
+
+### Smart logger
+#### SmartLogger settings
+
+* `SmartLogger active` : true
+* `The Meter modbus ID` : modbus ID of Smart Power Sensor (usually: 11)
+
+## Links
+[SmartLogger3000 User Manual](https://support.huawei.com/enterprise/en/doc/EDOC1100108365)
+
+[Smartlogger connected with third-party via Modbus TCP/IP and Modbus RTU](https://forum.huawei.com/enterprise/en/smartlogger-connected-with-third-party-via-modbus-tcp-ip-and-modbus-rtu/thread/693517963187077120-667213884974575616)
 
