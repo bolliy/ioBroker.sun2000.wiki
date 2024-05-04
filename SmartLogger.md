@@ -15,6 +15,8 @@ By default, the function for connecting to a third-party management system via M
 
 ## How to configure the sun2000 Adapter
 
+The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
+
 ### Main settings
 #### sun2000 settings
 * `address`: smartLogger IP address
