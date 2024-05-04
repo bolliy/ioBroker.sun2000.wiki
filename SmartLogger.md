@@ -17,7 +17,7 @@ By default, the function for connecting to a third-party management system via M
 
 The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
 
-tab:### Main settings
+### tab: Main settings
 #### sun2000 settings
 * `address`: smartLogger IP address
 * `port`: 502 
@@ -26,7 +26,7 @@ tab:### Main settings
 #### SDongle settings
 * `SDongle active`: false
 
-tab:### Smart logger
+### tab: Smart logger
 #### SmartLogger settings
 
 * `SmartLogger active` : true
