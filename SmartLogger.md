@@ -1,6 +1,8 @@
 
 The Huawei SmartLogger is a data logger required for monitoring and managing Huawei inverters. It is also possible to connect several inverters in parallel in the same system and monitor them together.
 
+The adapter saves the recorded data in the same way as when reading the inverter directly. In addition, some status values ​​are stored in the path `sun2000.0.slogger`
+
 ## sun2000 ioBroker Adapter connected smartlogger via Modbus TCP/IP
 
 By default, the function for connecting to a third-party management system via Modbus TCP is deactivated on the smartlogger. 
