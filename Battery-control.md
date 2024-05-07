@@ -15,7 +15,7 @@ Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
 ## Laden des Speichers über dynamische Stromtarife
 Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
 
-Zuerst muss über den Konfigurationstab "**Battery control**" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der "workingModeSettings" auf "2" eingestellt war, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen wird. Aktiviert wird dieser TOU-Zeitplan erst durch den "workingModeSettings" : "5". 
+Zuerst muss über den Konfigurationstab "**Battery control**" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der "workingModeSettings" auf "2" eingestellt ist, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen wird. Aktiviert wird dieser TOU-Zeitplan erst durch den "workingModeSettings" : "5". 
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
@@ -35,7 +35,7 @@ Soll der Ladevorgang aus dem Netz wieder beendet werden, müssen folgende Befehl
 
 
 ## Speicherlade-/entladeleistung begrenzen
-Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als die des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnotige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
+Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als die des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnötige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
 
 `sun2000.0.inverter.x.control.battery.maximumDischargePower` : 500 (begrenzt die Entladeleistung auf 500W)
 
