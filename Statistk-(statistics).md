@@ -5,4 +5,4 @@ Mit beiden Adaptern ist super einfach Tages-, Monats- und Jahreswerte zu bestimm
 Also bedient euch dem einen oder anderen Adapter um umfangreiche Statistiken zu erstellen! 
 Sie sind recht einfach in der Handhabung und gut an die eigenen Bedürfnisse anzupassen.
 
-In diesem Zusammehang ist der Energiefluss Adapter [ioBroker.energiefluss-erweitert](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert) erwähnenswert - der ist einfach richtig gut! Über ein html-iFrame kann der in jede Visualisierung eingebunden werden.
+In diesem Zusammehang ist der Energiefluss Adapter [ioBroker.energiefluss-erweitert](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert) erwähnenswert - der ist einfach richtig gut! Über ein html-iFrame kann dieser in jede Visualisierung eingebunden werden.
