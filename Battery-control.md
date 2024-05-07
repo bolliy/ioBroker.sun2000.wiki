@@ -35,7 +35,7 @@ Soll der Ladevorgang aus dem Netz wieder beendet werden, müssen folgende Befehl
 
 
 ## Speicherlade-/entladeleistung begrenzen
-Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als die des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnötige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
+Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als der des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnötige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
 
 `sun2000.0.inverter.x.control.battery.maximumDischargePower` : 500 (begrenzt die Entladeleistung auf 500W)
 
