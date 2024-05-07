@@ -4,3 +4,5 @@ Den ioBroker.sourceanalytix Adapter gibt es nur im Beta Repository.
 Mit beiden Adaptern ist super einfach Tages-, Monats- und Jahreswerte zu bestimmen. Wobei der ioBroker.statistics sich eher auf Zählwerte von Strom oder Gas konzentriert. Um z.B. die Hausverbrauchswerte aufzubereiten, muss das Zählwerk `sun2000.0.collected.consumptionSum` bemüht werden. Über den Delta-Verbrauch im Objekt-Tab `statistics.0.temp.sumDelta.sun2000.0.collected.consumptionSum` gelangt man dann an die gewünschten Werte .
 Also bedient euch dem einen oder anderen Adapter um umfangreiche Statistiken zu erstellen! 
 Sie sind recht einfach in der Handhabung und gut an die eigenen Bedürfnisse anzupassen.
+
+In diesem Zusammehang ist der Energiefluss Adapter [ioBroker.energiefluss-erweitert](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert) unbedingt erwähnenswert - der ist einfach richtig gut! Über ein html-iFrame kann der in jede Visualisierung eingebunden werden.
