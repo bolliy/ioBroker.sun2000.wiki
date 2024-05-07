@@ -13,7 +13,7 @@ Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den
 
 ## Nutzbare Überschussleistung (usable surplus power)
 
-Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. So wäre es sinnvoll die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht wird, entfallen die Verluste aus der Speicherung der Energie. So könnte man den Beriff des nutzbaren Überschusses formulieren.
+Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. So wäre es sinnvoll, die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht wird, entfallen die Verluste aus der Speicherung der Energie. So könnte man den Beriff des nutzbaren Überschusses formulieren.
 
 `usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower`
 
