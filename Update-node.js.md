@@ -7,7 +7,7 @@ Das node-update wurde nun unter iobroker deutlich vereinfacht.
 
 **Bitte unbedingt vorher ein Backup erstellen.**
 
-Hierfür eignet sich am besten der Adapter Backit-up, dieser bietet euch die Möglichkeit den kompletten ioBroker zu sichern inklusive euren Skripten, Adapter usw.
+Hierfür eignet sich am besten der Adapter Backit-up, dieser bietet euch die Möglichkeit den kompletten ioBroker zu sichern inklusive euren Skripten, Adaptern usw.
 
 Consolen-Befehle:
 ```
