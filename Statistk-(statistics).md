@@ -1,8 +1,8 @@
 Ich wurde schon mehrmals auf die Bereitstellung von **Statistik-Daten** angesprochen. Nun ist der sun2000 Adapter hauptsächlich für das Auslesen bzw. Schreiben von Registerdaten zuständig. Darüber hinaus gibt es bereits ioBroker Adapter, die auf das Aufbereiten von Statitiken spezialisiert sind.
 So habe ich mal versucht mit dem iobroker Adapter [**ioBroker.statistics**](https://github.com/iobroker-community-adapters/ioBroker.statistics) und [**ioBroker.sourceanalytix**](https://github.com/DrozmotiX/ioBroker.sourceanalytix) die Daten aus dem sun2000 Adapter aufzubereiten.
 Den ioBroker.sourceanalytix Adapter gibt es nur im Beta Repository.  
-Mit beiden Adaptern ist super einfach Tages-, Monats- und Jahreswerte zu bestimmen. Wobei der ioBroker.statistics sich eher auf Zählwerte von Strom oder Gas konzentriert. Um z.B. die Hausverbrauchswerte aufzubereiten, muss das Zählwerk `sun2000.0.collected.consumptionSum` bemüht werden. Über den Delta-Verbrauch im Objekt-Tab `statistics.0.temp.sumDelta.sun2000.0.collected.consumptionSum` gelangt man dann an die gewünschten Werte .
-Also bedient euch dem einen oder anderen Adapter um umfangreiche Statistiken zu erstellen! 
+Mit beiden Adaptern ist super einfach, Tages-, Monats- und Jahreswerte zu bestimmen. Wobei der ioBroker.statistics sich eher auf Zählwerte von Strom oder Gas konzentriert. Um z.B. die Hausverbrauchswerte aufzubereiten muss das Zählwerk `sun2000.0.collected.consumptionSum` bemüht werden. Über den Delta-Verbrauch im Objekt-Tab `statistics.0.temp.sumDelta.sun2000.0.collected.consumptionSum` gelangt man dann an die gewünschten Werte.
+Also bedient euch des einen oder anderen Adapters um umfangreiche Statistiken zu erstellen! 
 Sie sind recht einfach in der Handhabung und gut an die eigenen Bedürfnisse anzupassen.
 
 In diesem Zusammehang ist der Energiefluss Adapter [ioBroker.energiefluss-erweitert](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert) erwähnenswert - der ist einfach richtig gut! Über ein html-iFrame kann dieser in jede Visualisierung eingebunden werden.
