@@ -1,4 +1,3 @@
-ab v0.8.x
 
 ## Einspeisebegrenzung (Export Limitation)
 Über die Funktion Export control kann die Netzeinspeisung begrenzt oder unterbunden werden.
