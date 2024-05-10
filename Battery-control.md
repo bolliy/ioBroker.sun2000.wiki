@@ -1,4 +1,3 @@
-seit v0.6.x
 
 # Beispiel Szenarien
 Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
