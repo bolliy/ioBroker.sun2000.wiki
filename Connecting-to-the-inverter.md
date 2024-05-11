@@ -4,7 +4,7 @@ Depending on your inverter model, the presence of a dongle and the firmware vers
 
 ### Via the IP with which the inverter is directly connected to your home network
 
-With the firmware version for the SUN2000L published at the beginning of 2023, it is again possible to establish a connection to the inverter via IP. Apparently this option does not exist for the SUN2000MA.
+With the firmware version for the SUN2000L published at the beginning of 2023, it is again possible to establish a connection to the inverter via IP. Apparently this option does not exist for the SUN2000MA. This connection option does not allow query of slave inverters.
 
 It is important to assign a static IP to the inverter in your router, as changing the IP is not supported by the adapter.
 
