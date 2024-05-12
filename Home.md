@@ -6,7 +6,7 @@ This adapter is designed to make the information and functions provided by Huawe
 
 If you are just starting, the [connecting to the inverter](https://github.com/bolliy/ioBroker.sun2000/wiki/Connecting-to-the-inverter) must be established first.
 
-The adapter can then be [configured](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md). If a connection to the inverter is established, the adapter writes the register data in the object path `sun2000.0.inverter`. A summary of all data is provided in the path `sun2000.0.collected`. The basis for [calculating](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/calculation.md) the derived data points can be seen in the diagram.
+The adapter can then be [configured](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md). If a connection to the inverter is established, the adapter writes the register data in the object path `sun2000.0.inverter`. A summary of all data is provided in the path `sun2000.0.collected`. The basis for [calculating](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/calculation.md) the derived data points discribe by the diagram.
 
 You certainly want to visualize your energy production and consumption. Get inspired with [example visualizations](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/vis.md).
 
