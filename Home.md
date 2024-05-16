@@ -10,5 +10,13 @@ The adapter can then be [configured](https://github.com/bolliy/ioBroker.sun2000/
 
 You certainly want to visualize your energy production and consumption. Get inspired with [example visualizations](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/vis.md).
 
+## Energy Control
+
+Some countries have introduced regulations to restrict the sale of electricity to the grid. If you want to adjust the grid performance of your inverter, you can use the Active Power Control services of this integration.
+
+
+
+
+
 
 
