@@ -12,7 +12,7 @@ You certainly want to visualize your energy production and consumption. Get insp
 
 ## Energy Control
 
-Some countries have introduced regulations to restrict the sale of electricity to the grid. If you want to adjust the grid performance of your inverter, you can use the Export Control of this integration.
+Some countries have introduced regulations to restrict the sale of electricity to the grid. If you want to adjust the grid performance of your inverter, you can use the [Export Control](https://github.com/bolliy/ioBroker.sun2000/wiki/Begrenzung-Netzeinspeisung-(Export-Control)) of this integration.
 
 
 
