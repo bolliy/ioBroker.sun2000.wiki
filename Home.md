@@ -14,6 +14,12 @@ You certainly want to visualize your energy production and consumption. Get insp
 
 Some countries have introduced regulations to restrict the sale of electricity to the grid. If you want to adjust the grid performance of your inverter, you can use the [Export Control](https://github.com/bolliy/ioBroker.sun2000/wiki/Begrenzung-Netzeinspeisung-(Export-Control)) of this adapter.
 
+If your installation contains a battery, you should be interested in further information:
+
+* [`Battery charge control`](https://github.com/bolliy/ioBroker.sun2000/wiki/Battery-control): The battery charging mode of Huawei LUNA2000 batteries can be controlled. Here you can activate and deactivate the battery charging mode to "charging from grid”. In addition, the charging capacity and charging power can be adjusted.
+* [`Force charge discharge battery`](https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)): Forced charge/discharge is usually used to test the battery connected to an inverter. Normally it is not recommended to perform forced charging/discharging. 
+
+
 
 
 
