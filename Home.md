@@ -24,10 +24,9 @@ If your installation contains a battery, you should be interested in further inf
 * [`modbus-proxy`](https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy): Third party device such as wallbox, energy manager etc. can receive data even if the modbus interface of inverter is already in use. In addition you can mirror the sun2000 data to another IoBroker instance.
 * [`SmartLogger`](https://github.com/bolliy/ioBroker.sun2000/wiki/SmartLogger) integration: Monitors and manages the PV power system. The adapter saves the collected data in the same way as it does when read out the inverter directly.
 
-For further information, please feel free to take a look at the wiki pages
+##
 
-
-
+For further information, please feel free to take a look at the other wiki pages.
 
 
 
