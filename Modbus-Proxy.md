@@ -11,7 +11,7 @@ The setting is made via the [configuration](https://github.com/bolliy/ioBroker.s
 * `TCP port`: Modbus-proxy TCP port (usually: 502)
 * `advanced log`: Communication of register as JSON string
 
-The IP address of the ioBroker host is entered in the configuration of te third-party device. The port address must correspond to the value of the Modbus proxy.
+The IP address of the ioBroker host is entered in the configuration of te third-party device. The tcp port must correspond to the value of the Modbus proxy.
 
 
 
