@@ -7,7 +7,7 @@ Third party device such as wallbox, energy manager etc. can receive data even if
 The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md) and the **Modbus-Proxy** tab:
 
 * `active`: activate the mobus-proxy service (default: false)
-* `ip address`: Modbus-proxy IP address (usually: 0.0.0.0)
+* `ip address`: Modbus-proxy listening on (usually: 0.0.0.0)
 * `TCP port`: Modbus-proxy TCP port (usually: 502)
 * `advanced log`: Communication of register as JSON string
 
