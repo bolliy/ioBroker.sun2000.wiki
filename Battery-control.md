@@ -47,6 +47,14 @@ Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den W
 
 `sun2000.0.inverter.x.control.battery.dischargeCutoffCapacity` : 10 (Entladung der Batterie auf SOC 10% begrenzen)
 
+## Einstellung der Speicherladegrenzen im Notstrombetrieb (Backup Power SOC)
+
+Legt den Notstrom-SOC fest. Im netzgekoppelten Modus entlädt sich die Batterie nicht, wenn sie in den Notstrom-SOC entladen wird. Bei einem Netzausfall werden die Lasten im Backup-Modus mit Strom versorgt. Der SOC-Parameter der Notstromversorgung hat eine höhere Priorität vor dem SOC-Parameter am Ende der Entladung. Wenn beispielsweise der SOC-Parameter am Ende der Entladung auf 10 % und der SOC-Parameter der Notstromversorgung auf 20 % eingestellt ist, stoppt die Batterie den Entladevorgang, wenn der Batterie-SOC 20 % erreicht.
+
+`sun2000.0.inverter.x.control.battery.backupPowerSOC` : 20 (Entladung der Batterie auf SOC 20% im Inselbetrieb begrenzen)
+
+Quelle: https://support.huawei.com/enterprise/en/doc/EDOC1100167258/e85f8ed5/setting-the-grid-tied-and-off-grid-ess-mode
+
 ## Erzwungenes Laden und Entladen der Batterie (Force charge discharge battery)
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)
