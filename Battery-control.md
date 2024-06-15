@@ -47,11 +47,11 @@ Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den W
 
 `sun2000.0.inverter.x.control.battery.dischargeCutoffCapacity` : 10 (Entladung der Batterie auf SOC 10% begrenzen)
 
-## Einstellung der Speicherentladegrenze im Notstrombetrieb (Backup Power SOC)
+## Einstellung der Speicherentladegrenze für den Notstrombetrieb (Backup Power SOC)
 
 Wer eine Backup Box besitzt kann bei einem Netzstromausfall die Lasten im Backup-Modus mit Strom aus der Batterie versorgen. Im netzgekoppelten Modus entlädt sich die Batterie nur bis zum "Backup Power SOC". Der "Backup Power SOC" der Notstromversorgung hat eine höhere Priorität als die "dischargeCutoffCapacity". Wenn beispielsweise der "dischargeCutoffCapacity" Wert auf 10 % und der "Backup Power SOC" der Notstromversorgung auf 20 % eingestellt ist, stoppt die Entladung der Batterie beim Erreichen des SOC von 20 % .
 
-`sun2000.0.inverter.x.control.battery.backupPowerSOC` : 20 (Entladung der Batterie auf SOC 20% im Inselbetrieb begrenzen)
+`sun2000.0.inverter.x.control.battery.backupPowerSOC` : 20 (Entladung der Batterie auf SOC 20% für den Notstrombetrieb begrenzen)
 
 Quelle: https://support.huawei.com/enterprise/en/doc/EDOC1100167258/e85f8ed5/setting-the-grid-tied-and-off-grid-ess-mode
 
