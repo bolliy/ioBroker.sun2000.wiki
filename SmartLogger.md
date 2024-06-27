@@ -23,7 +23,7 @@ The setting is made via the [configuration](https://github.com/bolliy/ioBroker.s
 #### sun2000 settings
 * `address`: smartLogger IP address
 * `port`: 502 
-* `modbusIds`: 0 
+* `modbusIds`: inverter IDs, separated with "," (max. 5 inverters)
 
 #### SDongle settings
 * `SDongle active`: false
