@@ -19,19 +19,20 @@ By default, the function for connecting to a third-party management system via M
 
 The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
 
+### tab:Main settings
+
 #### Integration
 
-* `Huawei Device Integration`: Select EMMA (default: SDongle)
+* `Huawei Device Integration`: Smart Logger (default: SDongle)
 
 #### Device Settings
-* `address`: Emma IP address
+* `address`: Smart Logger IP address
 * `port`: 502 
 * `modbusIds`: inverter modbus IDs, separated with "," (max. 5 inverters)
 
 ### tab: Integration
-#### SmartLogger settings
+#### SmartLogger Settings
 
-* `SmartLogger active` : true
 * `The Meter modbus ID` : modbus ID of Smart Power Sensor (usually: 11)
 
 ## Links
