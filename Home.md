@@ -14,7 +14,7 @@ You certainly want to visualize your energy production and consumption. Get insp
 
 * [`modbus-proxy`](https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy): Third party device such as wallbox, energy manager etc. can receive and send data even if the modbus interface of inverter is already in use. In addition you can mirror the sun2000 data to another IoBroker instance.
 * Huawei [`SmartLogger`](https://github.com/bolliy/ioBroker.sun2000/wiki/SmartLogger): Monitors and manages the PV power system. The adapter saves the collected data in the same way as it does when read out the inverter directly.
-* Emma [`SmartLogger`](https://github.com/bolliy/ioBroker.sun2000/wiki/Emma): An energy management assistant of Huawei that integrates measurement, communication and management. 
+* Emma [`Emma`](https://github.com/bolliy/ioBroker.sun2000/wiki/Emma): An energy management assistant of Huawei that integrates Monitoring, communication and management. 
 
 ## Energy Control
 
