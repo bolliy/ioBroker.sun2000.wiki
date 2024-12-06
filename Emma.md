@@ -12,13 +12,17 @@ By default, the function for connecting to a third-party management system via M
 
 * Under `Services` > `Commissioning the device` in the `Settings` > `Communication configuration`: Enable Modbus TCP connection, TLS off and set the ioBroker ip Address as client IP address
 
-
 ## How to configure the sun2000 Adapter
 
 The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
 
 ### tab: Main settings
-#### Device settings
+
+#### Integration
+
+* `Huawei Device Integration`: Select EMMA (default: SDongle)
+
+#### Device Settings
 * `address`: Emma IP address
 * `port`: 502 
 * `modbusIds`: inverter modbus IDs, separated with "," (max. 5 inverters)
