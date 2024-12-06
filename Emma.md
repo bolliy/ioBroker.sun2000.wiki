@@ -1,0 +1,28 @@
+The EMMA is a device that manages energy in a home with a PV system. It can implement unified scheduling and management of home energy.
+
+The adapter saves the recorded data in the same way as when reading the inverter directly. In addition, some status values ​​are stored in the path `sun2000.0.emma`
+
+## sun2000 ioBroker Adapter connected emma via Modbus TCP/IP
+
+By default, the function for connecting to a third-party management system via Modbus TCP is deactivated on the emma. 
+
+## How to enable Modbus TCP on Emma
+
+* Via the Fusion Solar app log in with installer access
+
+* Under `Services` > `Commissioning the device` in the `Settings` > `Communication configuration`: Enable Modbus TCP connection, TLS off and set the ioBroker ip Address as client IP address
+
+
+## How to configure the sun2000 Adapter
+
+The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
+
+### tab: Main settings
+#### sun2000 settings
+* `address`: smartLogger IP address
+* `port`: 502 
+* `modbusIds`: inverter IDs, separated with "," (max. 5 inverters)
+
+## Links
+[Emma User Manual](https://support.huawei.com/enterprise/en/doc/EDOC1100325377)
+
