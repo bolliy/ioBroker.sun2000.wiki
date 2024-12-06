@@ -4,7 +4,7 @@ Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
 
 Über den Pfad `sun2000.0.inverter.x.control.battery` gelangt man zu den Einstellwerten (Sollwerte). Das `x` steht für den index des Wechselrichtes (0..4).
 
-Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern der das Speichersystem im RUNNING Mode befindet. Ansonsten muss der [Speicher aufweckt](https://github.com/bolliy/ioBroker.sun2000/wiki/Speichersystem-aufwecken-(wake-up-Luna)) werden.  
+Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern das Speichersystem sich im RUNNING Mode befindet. Ansonsten muss der [Speicher aufweckt](https://github.com/bolliy/ioBroker.sun2000/wiki/Speichersystem-aufwecken-(wake-up-Luna)) werden.  
 
 ## Laden des Speichers ac-seitig
 Überschüssige Energie aus einem ac-seitig angeschlossenen Stromerzeugers (z.B. eine zusätzliche kleine PV-Anlage ohne Speicher) soll in der LUNA2000 gespeichert werden.
