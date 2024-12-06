@@ -2,7 +2,7 @@
 ## Erzwungenes Laden (Forcible Charge)
 Die Batterie kann für eine bestimmte Dauer oder auf einen bestimmten SoC-Wert zwangsweise aufgeladen werden. Während einer erzwungenen Ladung, wird die Solarleistung genutzt bevor der Stromverbrauch des Hauses gedeckt wird.
 
-Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern der das Speichersystem im RUNNING Mode befindet. Ansonsten muss der [Speicher aufweckt](https://github.com/bolliy/ioBroker.sun2000/wiki/Speichersystem-aufwecken-(wake-up-Luna)) werden.  
+Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sich das Speichersystem im RUNNING Mode befindet. Ansonsten muss der [Speicher aufweckt](https://github.com/bolliy/ioBroker.sun2000/wiki/Speichersystem-aufwecken-(wake-up-Luna)) werden.  
 
 Über den Pfad sun2000.0.inverter.x.control.battery gelangt man zu den Einstellwerten (Sollwerte). Das x steht für den index des Wechselrichtes (0..4).
 
