@@ -1,4 +1,4 @@
-Sofern kein Licht auf die Module fällt und der MinSOC deS Speichers erreicht ist, geht das BMS in den SLEAP_MODE.
+Sofern kein Licht auf die Solarmodule fällt und der MinSOC des Speichers erreicht ist, geht das BMS automatisch in den SLEAP_MODE.
 
 Um das Speicherssystem aufzuwecken, muss das ac-seitige Laden des Speichers aktiviert werden. 
 
