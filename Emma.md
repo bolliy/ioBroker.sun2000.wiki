@@ -11,9 +11,9 @@ By default, the function for connecting to a third-party management system via M
 * Via the Fusion Solar app log in with installer access
 
 * Under `Services` > `Commissioning the device` in the `Settings` > `Communication configuration`
-  * Modbus TCP connection: Enable 
-  * TLS: off 
-  * client IP address: ioBroker ip Address
+  * Modbus TCP connection: **Enable** 
+  * TLS: **off** 
+  * client IP address: **ioBroker ip Address**
 
 ## How to configure the sun2000 Adapter
 
