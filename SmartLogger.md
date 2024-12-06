@@ -19,16 +19,16 @@ By default, the function for connecting to a third-party management system via M
 
 The setting is made via the [configuration](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/configuration.md).
 
-### tab: Main settings
-#### sun2000 settings
-* `address`: smartLogger IP address
+#### Integration
+
+* `Huawei Device Integration`: Select EMMA (default: SDongle)
+
+#### Device Settings
+* `address`: Emma IP address
 * `port`: 502 
-* `modbusIds`: inverter IDs, separated with "," (max. 5 inverters)
+* `modbusIds`: inverter modbus IDs, separated with "," (max. 5 inverters)
 
-#### SDongle settings
-* `SDongle active`: false
-
-### tab: Smart logger
+### tab: Integration
 #### SmartLogger settings
 
 * `SmartLogger active` : true
