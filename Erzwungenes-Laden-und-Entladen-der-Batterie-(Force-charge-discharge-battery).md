@@ -16,6 +16,10 @@ Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sic
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
+Sofern zum Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
+
+`sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
+
 ### Erzwungenes Laden für eine Dauer (Forcible Charge for duration)
 
 `sun2000.0.inverter.x.control.battery.forcibleChargePower` = 2500 (2500 W)
@@ -25,6 +29,10 @@ Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sic
 `sun2000.0.inverter.x.control.battery.forcedChargingAndDischargingPeriod` = 120 (0..1440 Minuten)
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
+
+Sofern zum Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
+
+`sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
 ## Erzwungenes Entladen (Forcible Discharge)
 
