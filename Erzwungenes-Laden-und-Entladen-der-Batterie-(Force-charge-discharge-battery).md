@@ -16,7 +16,7 @@ Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sic
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
-Sofern zum Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
+Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
@@ -30,7 +30,7 @@ Sofern zum Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutz
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
-Sofern zum Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
+Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
