@@ -38,9 +38,9 @@ Soll der Ladevorgang aus dem Netz wieder beendet werden, müssen folgende Befehl
 ## Speicherlade-/entladeleistung begrenzen
 Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als der des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnötige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
 
-`sun2000.0.inverter.x.control.battery.maximumDischargePower` : 500 (begrenzt die Entladeleistung auf 500W)
+`sun2000.0.inverter.x.control.battery.maximumDischargingPower` : 500 (begrenzt die Entladeleistung auf 500W)
 
-`sun2000.0.inverter.x.control.battery.maximumChargePower` : 4000 (begrenzt die Ladeleistung auf 4kW)
+`sun2000.0.inverter.x.control.battery.maximumChargingPower` : 4000 (begrenzt die Ladeleistung auf 4kW)
 
 ## Einstellung der Speicherladegrenzen (SOC)
 Die Effizienzverluste des Speichersystems (Huawei Luna2000) sind gerade in den Wintermonaten prozentual sehr groß. Deshalb wurde folgender Wunsch aus der Community herangetragen: "Steuerung des min SOC abends um ca. 22:00 Uhr den SOC z.B. auf 20% setzen, so dass bei geringem Hausverbrauch nicht mehr entladen wird und das System in den Ruhemodus geht. Morgens um ca. 06:30, wenn wir aufstehen, min SOC auf 5% runter, so dass die Batterie bei etwas höherem Hausverbrauch effizienter entlädt, als das nachts der Fall wäre." 
