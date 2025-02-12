@@ -34,7 +34,7 @@ Soll der Ladevorgang aus dem Netz wieder beendet werden, müssen folgende Befehl
 
 `sun2000.0.inverter.x.control.battery.workingModeSettings` : 2 (Maximise self consumption)
 
-Alternativ kann ebenfalls die Funktion [Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)](https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)#erzwungenes-laden-f%C3%BCr-eine-dauer-forcible-charge-for-duration) zum Laden der Hausbatterie genutzt werden.
+Alternativ kann die Funktion [Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)](https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)#erzwungenes-laden-f%C3%BCr-eine-dauer-forcible-charge-for-duration) zum Laden der Hausbatterie genutzt werden.
 
 ## Speicherlade-/entladeleistung begrenzen
 Gerade bei der Verwendung einer Wallbox möchte man die Entladung seines Hausspeichers begrenzen. Der Hausspeicher ist i.a. kleiner ausglegt als der des E-Autos. Eine völlige Entladung des Hauspeichers über die Wallbox ist nicht sonderlich sinnvoll. Dabei würden nur unnötige Lade- und Entlade-Zyklen für den Hausspeicher entstehen.
