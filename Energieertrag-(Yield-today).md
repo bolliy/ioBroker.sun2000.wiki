@@ -18,8 +18,10 @@ Der Datenpunkt **dailyInputYield** ist also der Versuch den "Yield today" (heuti
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 
 ```
+
 > [!NOTE]
 >This calculation will yield incorrect results when charging from the grid.
+
 
 ## dailySolarYield
 Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
