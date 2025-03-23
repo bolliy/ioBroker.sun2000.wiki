@@ -1,4 +1,7 @@
  
+> [!NOTE]
+>At least firmware **V200R022C10SPC121** is recommended for the sDongle.
+
 Neben dem [Adapterlog](https://www.youtube.com/watch?v=-1PCHancttc)  wird zusätzlich im Datenpunkt „**sun2000.x.info.JSONhealth**“ ein JSON ("JavaScript Object Notation") jede Minute gespeichert, der Informationen zum Zustand des Adapters beinhaltet.  Der Eigenschaftswert von errorSumCounter gibt Auskunft, wie viele modbus-Abfragen vom Inverter seit dem Start des Adapters mit einem Fehler quittiert wurden. 
 
 `
@@ -17,9 +20,6 @@ Sofern der Anteil von „**errorSumCounter**“ über ca. 2% von „**successSum
 
 1. Überprüfe, ob auf allen Geräteeinheiten die aktuelle Firmware läuft. Ansonsten kann es zu Funktionsstörungen zwischen den Geräteeinheiten kommen. B
 Updateanleitung: https://photomate.zendesk.com/hc/en-gb/articles/5284293701149-Upgrade-firmware-of-SUN2000-Inverter-via-fusionsolar-app 
-
-> [!NOTE]
->At least firmware **V200R022C10SPC121** is recommended for the dongle.
 
 2. Die Huawei modbus Implementierung ist leider nicht multi-client-fähig. Es können also nicht mehrere modbus-clients gleichzeitig auf die modbus-Schnittstelle zugreifen.
 Deshalb bitte hierfür den modbus proxy des Adapters verwenden.
