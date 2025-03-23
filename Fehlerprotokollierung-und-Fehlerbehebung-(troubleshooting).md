@@ -1,6 +1,10 @@
  
+> [!WARNING]
+>Please do not use the SDongle firmware **V200R022C10SPC200**. It will eventually freeze and become offline.
+
 > [!NOTE]
 >At least firmware **V200R022C10SPC121** is recommended for the sDongle.
+
 
 Neben dem [Adapterlog](https://www.youtube.com/watch?v=-1PCHancttc)  wird zusätzlich im Datenpunkt „**sun2000.x.info.JSONhealth**“ ein JSON ("JavaScript Object Notation") jede Minute gespeichert, der Informationen zum Zustand des Adapters beinhaltet.  Der Eigenschaftswert von errorSumCounter gibt Auskunft, wie viele modbus-Abfragen vom Inverter seit dem Start des Adapters mit einem Fehler quittiert wurden. 
 
