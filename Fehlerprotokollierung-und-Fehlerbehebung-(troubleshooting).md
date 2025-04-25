@@ -4,7 +4,8 @@
 
 > [!NOTE]
 >At least firmware **V200R022C10SPC121** is recommended for the sDongle.
->Download the sDongle firmware https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software
+>
+>Download the latest sDongle firmware https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software
 
 
 Neben dem [Adapterlog](https://www.youtube.com/watch?v=-1PCHancttc)  wird zusätzlich im Datenpunkt „**sun2000.x.info.JSONhealth**“ ein JSON ("JavaScript Object Notation") jede Minute gespeichert, der Informationen zum Zustand des Adapters beinhaltet.  Der Eigenschaftswert von errorSumCounter gibt Auskunft, wie viele modbus-Abfragen vom Inverter seit dem Start des Adapters mit einem Fehler quittiert wurden. 
