@@ -4,6 +4,7 @@
 
 > [!NOTE]
 >At least firmware **V200R022C10SPC121** is recommended for the sDongle.
+
 >Download the firmware https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software
 
 
