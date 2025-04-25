@@ -1,5 +1,11 @@
 Welcome to the Wiki of the Huawei `sun2000 adapter` for ioBroker!
 
+> [!WARNING]
+>Please do not install the SDongle firmware **V200R022C10SPC200/201**. It will eventually freeze and become offline.
+
+> [!NOTE]
+>At least firmware **V200R022C10SPC121** is recommended for the sDongle.
+
 This adapter is designed to make the information and functions provided by Huawei solar inverters directly available in ioBroker via Modbus tcp. It was created using the information provided by Huawei [Modbus Interface Definitions](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/definitions.md)
 
 ## Getting Started
