@@ -1,6 +1,6 @@
  
 > [!WARNING]
->Please do not install the SDongle firmware **V200R022C10SPC200**. It will eventually freeze and become offline.
+>Please do not install the SDongle firmware **V200R022C10SPC200/201**. It will eventually freeze and become offline.
 
 > [!NOTE]
 >At least firmware **V200R022C10SPC121** is recommended for the sDongle.
