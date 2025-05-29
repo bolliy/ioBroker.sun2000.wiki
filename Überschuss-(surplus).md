@@ -26,8 +26,11 @@ if (sun2000.0.collected.SOC <= 50) {
   usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
 }
 ```
+Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als nutzbare Überschussleistung betrachtet.
 
-Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als nutzbare Überschussleistung betrachtet.   
+## Implementierung im sun2000 Adapter
+Letztendlich wurde im Adapter eine deutliche komplexere Umsetzung vorgenommen, die es erlaubt zusätzlich den Hausspeicher als Energiequelle einzubeziehen.
+     
 
 
 
