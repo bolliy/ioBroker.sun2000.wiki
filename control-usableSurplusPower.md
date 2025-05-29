@@ -9,7 +9,7 @@ Erlaubt die zusätzliche Nutzung der Hausbatterieleistung oberhalb des angegeben
 **bufferPower**
 siehe bufferSoc
 
-**bufferHystereses**
+**bufferHysteresis**
 Die Hysterese ist die Differenz zwischen dem bufferSoc, bei dem die Nutzung der Hausbatterie (bufferPower) zuschaltet (Einschaltpunkt) und dem bufferSoc, bei der sie wieder ausschaltet (Ausschaltpunkt). Eine größere Hysterese sorgt für weniger häufige Schaltungen, während eine kleinere Hysterese eine genauere Regelung ermöglicht.
 
 
