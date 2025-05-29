@@ -1,4 +1,4 @@
-Die Berechnung des states `usableSurplusPower` kann über die states im Pfad `sun2000.x.control.usableSurplus` beeinflusst werden.  Negative nutzbare Überschussleistungswerte gehören der Vergangenheit an. 
+Die Berechnung des states `sun2000.0.collected.usableSurplusPower` kann über die Parameter im Pfad `sun2000.x.control.usableSurplus` beeinflusst werden.  
 
 **minSoc**
 Unterhalb des minSoc (%) Wertes hat die Ladung der Hausbatterie Vorrang. Der nutzbare Überschuss wird ausschließlich durch die Netzeinspeiseleistung bestimmt. Steht unterhalb dieses Wertes mehr Erzeugungsleistung zur Verfügung als der Batteriespeicher aufnimmt, wird diese als Überschuss berücksichtigt. Ab dem minSoc Wertes wird neben der Netzeinspeiseleistung auch die Ladeleistung der Batterie als Überschussleistung gewertet.  
