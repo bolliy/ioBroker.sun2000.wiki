@@ -15,3 +15,6 @@ Die Hysterese ist die Differenz zwischen dem bufferSoc, bei dem die Nutzung der 
 
 **residualPower**
 Sofern sich der Soc der Hausbatterie zwischen minSoc und bufferSoc befindet, legt der residualPower Wert den Soll-Arbeitspunkt der Überschussberechnung (Regelung) fest. Werte größer 0 verschieben den Arbeitspunkt in Richtung Hausspeicher-Laden bzw. Netzbezug; kleiner 0 Werte in Richtung Netzbezug.
+
+**allowNegativeValue**
+Normalerweise werden usableSurplusPower Werte < 0.1 kW auf 0 gesetzt. In der Regelungstechnik sind ebenfalls negative Regelabweichungen von Belang um eine möglichst kleine Regelabweichung zu erzielen. Mit dem Setzen von allowNegativeValue = true werden negative usableSurplusPower Werte zugelassen.
