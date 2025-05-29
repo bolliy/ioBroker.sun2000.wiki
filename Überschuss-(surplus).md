@@ -29,9 +29,9 @@ if (sun2000.0.collected.SOC <= 50) {
 Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als nutzbare Überschussleistung betrachtet.
 
 ## Implementierung im sun2000 Adapter
-Letztendlich wurde im Adapter eine komplexere Implementierung vorgenommen als die obige Betrachtung. Diese erlaubt zusätzlich den Hausspeicher als Energiequelle einzubeziehen.
+Letztendlich wurde im Adapter eine komplexere Implementierung vorgenommen als die obige Betrachtung. Diese erlaubt die Einbeziehung des Hausspeichers als Energiequelle.
 
-Die Berechnung des states sun2000.0.collected.usableSurplusPower kann über die Parameter im Pfad sun2000.x.control.usableSurplus beeinflusst werden.
+Der state `sun2000.0.collected.usableSurplusPower` kann über die Parameter im Pfad `sun2000.x.control.usableSurplus` beeinflusst werden.
 
 **minSoc** 
 Unterhalb des minSoc (%) Wertes hat die Ladung der Hausbatterie Vorrang. Der nutzbare Überschuss wird ausschließlich durch die Netzeinspeiseleistung bestimmt. Steht unterhalb dieses Wertes mehr Erzeugungsleistung zur Verfügung als der Batteriespeicher aufnimmt, wird diese als Überschuss berücksichtigt. Ab dem minSoc Wertes wird neben der Netzeinspeiseleistung auch die Ladeleistung der Batterie als Überschussleistung gewertet.
