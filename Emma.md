@@ -3,7 +3,7 @@ The EMMA is a device that manages energy in a home with a PV system. It can impl
 The adapter saves the recorded data in the same way as when reading the inverter directly. In addition, some status values ​​are stored in the path `sun2000.0.emma`
 
 > [!NOTE]
-> At least version **V100R024C00SPC101** must be installed on Emma.
+> At least version **V100R024C00SPC101** must be installed on the Emma.
 >
 
 ## sun2000 ioBroker Adapter connected emma via Modbus TCP/IP
