@@ -1,7 +1,7 @@
 Welcome to the Wiki of the Huawei `sun2000 adapter` for ioBroker!
 
 > [!WARNING]
->Please do not install the SDongle firmware **V200R022C10SPC200** ore later. It will eventually freeze and become offline.
+>Please do not install the SDongle firmware **V200R022C10SPC200** or later. It will eventually freeze and become offline.
 
 > [!NOTE]
 >At least firmware **V200R022C10SPC121** is recommended for the sDongle.
