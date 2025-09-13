@@ -12,7 +12,7 @@ By default, the function for connecting to a third-party management system via M
 
 ## How to enable Modbus TCP on Emma
 
-* Via the Fusion Solar app log in with installer access
+* [Connecting to the Emma via app with installer access](https://support.huawei.com/enterprise/en/doc/EDOC1100325377/4643911f/connecting-to-the-emma-on-the-app)
 
 * Under `Services` > `Commissioning the device` in the `Settings` > `Communication configuration`
   * Modbus TCP connection: **Enable** 
