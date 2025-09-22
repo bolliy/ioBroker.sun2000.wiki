@@ -28,7 +28,7 @@ Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleist
 
 ## Nutzbare Überschussleistung (usable surplus power)
 
-Oft wird Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
+Oft wird eine Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
 
 ## Implementierung im sun2000 Adapter
 Letztendlich wurde im Adapter eine komplexere Implementierung vorgenommen als die obige Betrachtung. Diese erlaubt die Einbeziehung des Hausspeichers als Energiequelle.
