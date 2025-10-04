@@ -7,7 +7,13 @@ Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den
 
 `surplus power = sun2000.0.meter.activePower`
 
-Aber vielleicht ist diese Betrachtung für ein Energiemanagment zu kurz gedacht. So wäre es sinnvoll, die Ladeleistung der Batterie mit in die Betrachtung einzubeziehen. Für den Strom aus der PV, der sofort verbraucht wird, entfallen die Verluste aus der Speicherung der Energie. 
+## Heutige Überschussenergie (surplus energy today)
+
+`suplus energy today = sun2000.0.collected.gridExportToday - sun2000.0.collected.gridImportToday`
+
+## Nutzbare Überschussleistung (usable surplus power)
+
+Oft wird eine Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
 
 `surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower`
 
@@ -21,14 +27,6 @@ if (sun2000.0.collected.SOC <= 50) {
 }
 ```
 Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als Überschussleistung betrachtet.
-
-## Heutige Überschussenergie (surplus energy today)
-
-`suplus energy today = sun2000.0.collected.gridExportToday - sun2000.0.collected.gridImportToday`
-
-## Nutzbare Überschussleistung (usable surplus power)
-
-Oft wird eine Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
 
 ## Implementierung im sun2000 Adapter
 Letztendlich wurde im Adapter eine komplexere Implementierung vorgenommen als die obige Betrachtung. Diese erlaubt die Einbeziehung des Hausspeichers als Energiequelle.
