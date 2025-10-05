@@ -5,7 +5,7 @@ Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den
 
 ## Überschussleistung (surplus power)
 
-`surplus power = sun2000.0.meter.activePower`
+`surplus power = sun2000.0.meter.derived.feed-inPower`
 
 ## Heutige Überschussenergie (surplus energy today)
 
@@ -15,15 +15,15 @@ Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den
 
 Oft wird eine Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
 
-`usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower`
+`usable surplus power = sun2000.0.meter.derived.feed-inPower + sun2000.0.collected.chargeDischargePower`
 
 Diese Formulierung hätte aber zum Nachteil, dass u.U. am Ende des Tages der Hausspeicher nicht ausreichend gefüllt ist. Denn eigentlich möchte man auch über Nacht mit Strom aus dem Speicher versorgt werden. Bei der nächsten Betrachtung wird der Füllstand des Hauspeichers (SOC) berücksichtigt.
 
 ```
 if (sun2000.0.collected.SOC <= 50) {
-  usable surplus power = sun2000.0.meter.activePower;
+  usable surplus power = sun2000.0.meter.derived.feed-inPower;
 } else {
-  usable surplus power = sun2000.0.meter.activePower + sun2000.0.collected.chargeDischargePower;
+  usable surplus power = sun2000.0.meter.derived.feed-inPower + sun2000.0.collected.chargeDischargePower;
 }
 ```
 Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als Überschussleistung betrachtet.
