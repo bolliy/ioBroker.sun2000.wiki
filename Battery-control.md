@@ -1,3 +1,6 @@
+> [!NOTE]
+> These settings only work when using an SDongle
+>
 
 # Beispiel Szenarien
 Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
