@@ -1,3 +1,5 @@
+> [!NOTE]
+> This description is only valid when using an **SDongle**
 
 ## Erzwungenes Laden (Forcible Charge)
 Die Batterie kann für eine bestimmte Dauer oder auf einen bestimmten SoC-Wert zwangsweise aufgeladen werden. Während einer erzwungenen Ladung, wird die Solarleistung genutzt bevor der Stromverbrauch des Hauses gedeckt wird.
