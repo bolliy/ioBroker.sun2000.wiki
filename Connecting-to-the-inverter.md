@@ -1,3 +1,6 @@
+> [!NOTE]
+> This description is only valid when using an **SDongle**
+
 ## Network connection
 
 Depending on your inverter model, the presence of a dongle and the firmware version, there are one or more ways the Modbus TCP port can be accessed from your inverter.
