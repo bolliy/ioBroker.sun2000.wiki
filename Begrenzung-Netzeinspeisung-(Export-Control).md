@@ -1,4 +1,6 @@
-
+> [!NOTE]
+> These settings only work when using an SDongle
+>
 ## Einspeisebegrenzung (Export Limitation)
 Über die Funktion Export control kann die Netzeinspeisung begrenzt oder unterbunden werden.
 Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Verfügung.
