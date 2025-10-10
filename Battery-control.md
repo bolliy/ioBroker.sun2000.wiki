@@ -1,5 +1,5 @@
 > [!NOTE]
-> These settings only work when using an SDongle
+> This description is only valid when using an **SDongle**
 >
 
 # Beispiel Szenarien
