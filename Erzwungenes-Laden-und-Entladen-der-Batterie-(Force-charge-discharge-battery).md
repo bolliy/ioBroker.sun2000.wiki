@@ -16,8 +16,7 @@ Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sic
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
-Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
-(funktioniert nicht beim Einsatz einer Emma)
+Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll (funktioniert nicht beim Einsatz einer Emma):
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
@@ -31,8 +30,7 @@ Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stro
 
 `sun2000.0.inverter.x.control.battery.forcibleChargeOrDischarge` = 1 (Laden)
 
-Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll:
-(funktioniert nicht beim Einsatz einer Emma)
+Sofern zum erzwungenen Laden der Batterie neben der Solarerzeugung auch das Stromnetz genutzt werden soll (funktioniert nicht beim Einsatz einer Emma):
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
