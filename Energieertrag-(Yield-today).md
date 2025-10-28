@@ -23,7 +23,7 @@ sun2000.0.collected.dailyInputYield = dailyActiveEnergy + (sun2000.0.collected.c
 ```
 
 ## dailySolarYield
-Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
+Nach meiner Auffassung erfüllt diese Ertragsberechnung  von Huawei nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter scheint doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag). 
 Deshalb habe ich mich entschlossen über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State **dailySolarYield** zu speichern. Die Effizenzverluste des Wechselrichter werden mit 2-8% je nach Sonnenindensität im Datenpunkt sun2000.x.inverter.x.derived.inputPowerWithEfficiencyLoss berücksichtigt.  
 Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
