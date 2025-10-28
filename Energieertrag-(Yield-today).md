@@ -19,7 +19,7 @@ sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (su
 Der dailyEnergyYield aus dem Wechselrichter wird in Implementierung durch die Wirkenergy (dailyActiveEnergy) des Wechselrichtes ersetzt. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
 ```
-sun2000.0.collected.dailyInputYield = sun2000.0.inverter.[0..n].derived.dailyActiveEnergy + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
+sun2000.0.collected.dailyInputYield = sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 ```
 
 ## dailySolarYield
