@@ -24,4 +24,4 @@ Updateanleitung: https://photomate.zendesk.com/hc/en-gb/articles/5284293701149-U
 2. Die Huawei modbus Implementierung ist leider nicht multi-client-fähig. Es können also nicht mehrere modbus-clients gleichzeitig auf die modbus-Schnittstelle zugreifen.
 Deshalb bitte hierfür den modbus proxy des Adapters verwenden.
 Siehe: https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy
-3. Sofern man auf dem FusionSolar Web Portal die Batteriekonfiguration aufruft, wird der SDongle aufgefordert seine Daten dauerhaft zu aktualisieren. Dieses kann zu Timeout-Fehlermeldung im Adapter führen.
+3. Sofern man auf dem FusionSolar Web Portal die Batteriekonfiguration aufruft oder die "Echtzeitdaten"-Aktualisierung einschaltet, wird der SDongle aufgefordert seine Daten dauerhaft zu aktualisieren. Dieses kann zu Timeout-Fehlermeldung im Adapter führen.
