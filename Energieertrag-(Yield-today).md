@@ -4,9 +4,9 @@ Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batt
 
 Übertragen auf die Datenpunkte im ioBroker:
 
-```
+
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity -sun2000.0.collected.currentDayChargeCapacity
-```
+
 
 ## dailyInputYield
 Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yield today" aus der FusionSolar App bzw. dem Portal. 
