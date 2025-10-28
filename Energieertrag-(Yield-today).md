@@ -15,6 +15,7 @@ Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust 
 `
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 `
+
 Der dailyEnergyYield aus dem Wechselrichter wird in Implementierung durch die Wirkenergy (dailyActiveEnergy) des Wechselrichtes ersetzt. Der Datenpunkt sun2000.0.inverter.0.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
 ```
