@@ -4,17 +4,17 @@ Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batt
 
 Übertragen auf die Datenpunkte im ioBroker:
 
-`
+```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity -sun2000.0.collected.currentDayChargeCapacity
-`
+```
 
 ## dailyInputYield
 Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yield today" aus der FusionSolar App bzw. dem Portal. 
 Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust von 3%. 
 
-`
+```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
-`
+```
 
 Der dailyEnergyYield aus dem Wechselrichter wird im Adapter sun2000 durch die Wirkenergy (dailyActiveEnergy) des Wechselrichtes ersetzt. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
@@ -24,7 +24,11 @@ sun2000.0.collected.dailyInputYield = sun2000.0.inverter.[0..n-1].derived.dailyA
 
 ## dailySolarYield
 Nach meiner Auffassung erfüllt diese Ertragsberechnung von Huawei nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter sollte doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag) sein. 
-Deshalb habe ich mich entschlossen über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State **dailySolarYield** zu speichern. Die Effizenzverluste des Wechselrichter werden mit 2-8% je nach Sonnenindensität im Datenpunkt sun2000.x.inverter.x.derived.inputPowerWithEfficiencyLoss berücksichtigt.  
+Deshalb habe ich mich entschlossen über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State (Datenpunkt)
+
+`sun2000.0.collected.dailySolarYield`
+
+zu speichern. Die Effizenzverluste des Wechselrichter werden mit 2-8% je nach Sonnenindensität im Datenpunkt sun2000.x.inverter.x.derived.inputPowerWithEfficiencyLoss berücksichtigt.  
 Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
 
