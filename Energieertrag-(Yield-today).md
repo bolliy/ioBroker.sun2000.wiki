@@ -9,16 +9,19 @@ sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + sun
 ```
 
 ## dailyInputYield
-Der Datenpunkt **dailyInputYield** ist also der Versuch den "Yield today" (heutiger Energieertrag) aus der FusionSolar App bzw. dem Portal nachzuempfinden. Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust.
+Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yield today" aus der FusionSolar App bzw. dem Portal. 
+Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust von 3%. 
 
 ```
 sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 
 ```
+Der dailyEnergyYield aus dem Wechselrichter wird in Implementierung durch die Wirkenergy (dailyActiveEnergy) des Wechselrichtes ersetzt. Der Datenpunkt sun2000.0.inverter.0.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
-> [!NOTE]
->This calculation will yield incorrect results when charging from the grid.
+```
+sun2000.0.collected.dailyInputYield = dailyActiveEnergy + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
 
+```
 
 ## dailySolarYield
 Nach meiner Auffassung erfüllt diese Berechnung von Huawei nicht der Erwartung der NutzerInnen.
