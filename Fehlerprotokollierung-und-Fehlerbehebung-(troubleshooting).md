@@ -1,6 +1,6 @@
 
 > [!WARNING]
-Older SDongle will eventually freeze and become offline. In this case firmware **V200R022C10SPC210** is recommended for the sDongle.
+Older SDongle will eventually freeze and become offline. In this case firmware **V200R022C10SPC126** is recommended for the sDongle.
 
 > [!NOTE]
 Download the sDongle firmware https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software
