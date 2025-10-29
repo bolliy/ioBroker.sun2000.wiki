@@ -1,6 +1,6 @@
 
 > [!WARNING]
-Older SDongle will eventually freeze and become offline. In this case firmware **V200R022C10SPC300** is recommended for the sDongle.
+Older SDongle will eventually freeze and become offline. In this case firmware **V200R022C10SPC210** is recommended for the sDongle.
 
 > [!NOTE]
 Download the sDongle firmware https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software
@@ -28,3 +28,4 @@ Updateanleitung: https://photomate.zendesk.com/hc/en-gb/articles/5284293701149-U
 Deshalb bitte hierfür den modbus proxy des Adapters verwenden.
 Siehe: https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy
 3. Sofern man über FusionSolar die "Echtzeitdaten"-Aktualisierung einschaltet oder die Batteriekonfiguration aufruft, wird der SDongle aufgefordert seine Daten dauerhaft zu aktualisieren. Dieses kann zu Timeout-Fehlermeldung im Adapter führen.
+4. 
