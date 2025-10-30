@@ -35,7 +35,7 @@ sun2000.0 2025-10-10 07:18:36.085 info Identified a Huawei SUN2000-xxxx model xx
 sun2000.0 2025-10-10 07:18:34.037 info Connected Modbus TCP to x.x.x.:502
 sun2000.0 2025-10-10 07:18:28.942 info Open Connection... 
 
-1. **TOU Mode einstellen:**
+## TOU Mode einstellen
 setState("sun2000.0.emma.control.battery.ESSControlMode, **5**); 
 setState("sun2000.0.emma.control.battery.tou.maximumPowerForChargingFromGrid, 1); // 1kW
 
@@ -45,7 +45,7 @@ und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
 setState("sun2000.0.emma.control.battery.ESSControlMode, **2**);  
 den Ladevorgang beenden
 
-2. **Force-charge-discharge-battery**
+## Force-charge-discharge-battery
 setState("sun2000.0.inverter.0.control.battery.forcibleChargePower", 1000); //1 kW
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode", 1); // 0=Dauer 1=SOC
 setState("sun2000.0.inverter.0.control.battery.targetSOC", 90); //bis 90%
