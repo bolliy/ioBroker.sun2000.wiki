@@ -1,8 +1,11 @@
-# Vorabversion:
+# Beispiel Szenarien
+Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
 
-Die Zusammenhänge in FusionSolar erklärt: https://support.huawei.com/enterprise/de/doc/EDOC1100312274/10ccd671/battery-control und https://support.huawei.com/enterprise/de/doc/EDOC1100338827/91f05cd6
+Über den Pfad `sun2000.0.emma.control.battery` gelangt man zu den Einstellwerten (Sollwerte). 
 
-es gibt nach meinem jetzigen Kenntnisstand zwei Wege die Batterie(n) aus dem Netz aufzuladen:
+Die Zusammenhänge in FusionSolar werden hier erklärt: https://support.huawei.com/enterprise/de/doc/EDOC1100312274/10ccd671/battery-control und https://support.huawei.com/enterprise/de/doc/EDOC1100338827/91f05cd6
+
+Es gibt nach meinem jetzigen Kenntnisstand zwei Wege die Batterie(n) aus dem Netz aufzuladen:
 Zuerst muss **[von AC-Seite laden](https://pvvis.de/know-how-huawei-ac-laden/)** aktiviert werden, da es zur Zeit (noch) keinen entsprechendes modbus Register zum Einstellen gibt.
 
 <img width="1223" height="292" alt="499743406-f0880378-a78b-44e4-9e54-9ca91169d5e1" src="https://github.com/user-attachments/assets/d4e91dd1-80aa-430d-971b-874f98d67fb6" />
