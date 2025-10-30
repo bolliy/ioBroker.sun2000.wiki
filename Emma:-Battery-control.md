@@ -11,9 +11,9 @@ Zuerst muss **[von AC-Seite laden](https://pvvis.de/know-how-huawei-ac-laden/)**
 <img width="1223" height="292" alt="499743406-f0880378-a78b-44e4-9e54-9ca91169d5e1" src="https://github.com/user-attachments/assets/d4e91dd1-80aa-430d-971b-874f98d67fb6" />
 
 
-1. Über die Emma mittels TOU
-**oder** 
-2. Force-charge-discharge-battery
+1. Über die Emma mittels **TOU**
+   oder 
+2. **Force-charge-discharge-battery**
 https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)
 
 Beide Einstellungen gleichzeitig zu aktivieren könnte schiefgehen;)
