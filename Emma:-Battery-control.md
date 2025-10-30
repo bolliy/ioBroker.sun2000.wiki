@@ -42,7 +42,7 @@ sun2000.0 2025-10-10 07:18:34.037 info Connected Modbus TCP to x.x.x.:502
 sun2000.0 2025-10-10 07:18:28.942 info Open Connection... 
 ```
 
-## TOU Mode einstellen
+## 1. TOU Mode einstellen
 setState("sun2000.0.emma.control.battery.ESSControlMode, 5); //5: TOU (time of use)
 setState("sun2000.0.emma.control.battery.tou.maximumPowerForChargingFromGrid, 1); // 1kW
 
@@ -54,7 +54,7 @@ setState("sun2000.0.emma.control.battery.ESSControlMode, 2); //2: maximum self-c
 ```
 den Ladevorgang beenden
 
-## Force-charge-discharge-battery
+## 2. Force-charge-discharge-battery
 ```
 setState("sun2000.0.inverter.0.control.battery.forcibleChargePower", 1000); //1 kW
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode", 1); // 0=Dauer 1=SOC
