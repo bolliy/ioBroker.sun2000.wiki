@@ -33,8 +33,8 @@ Speichern und neu starten....
 Im Adapter Log sollte dieses auftauchen:
 
 ```
-sun2000.0 2025-10-10 07:19:32.735 info **emma control: service queue initialized**
-sun2000.0 2025-10-10 07:19:32.730 info **emma control: The default TOU setting are transferred**
+sun2000.0 2025-10-10 07:19:32.735 info emma control: service queue initialized
+sun2000.0 2025-10-10 07:19:32.730 info emma control: The default TOU setting are transferred
 sun2000.0 2025-10-10 07:19:31.706 info inverter control: Service queue initialized
 sun2000.0 2025-10-10 07:19:31.704 info inverter control: The default TOU setting are transferred
 sun2000.0 2025-10-10 07:18:36.085 info Identified a Huawei SUN2000-xxxx model xxx for modbus ID x
@@ -43,7 +43,7 @@ sun2000.0 2025-10-10 07:18:28.942 info Open Connection...
 ```
 
 ## TOU Mode einstellen
-setState("sun2000.0.emma.control.battery.ESSControlMode, **5**); 
+setState("sun2000.0.emma.control.battery.ESSControlMode, 5); 
 setState("sun2000.0.emma.control.battery.tou.maximumPowerForChargingFromGrid, 1); // 1kW
 
 und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
