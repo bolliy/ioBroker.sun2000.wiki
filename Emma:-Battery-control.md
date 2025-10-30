@@ -16,7 +16,7 @@ Zuerst muss **[von AC-Seite laden](https://pvvis.de/know-how-huawei-ac-laden/)**
 2. **Force-charge-discharge-battery**
 https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)
 
-Beide Einstellungen gleichzeitig zu aktivieren könnte schiefgehen;)
+Beide Möglichkeiten gleichzeitig zu verwenden könnte schiefgehen;)
 
 ## Erstmal alle Ladevorgänge beenden
 ```
