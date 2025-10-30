@@ -18,10 +18,11 @@ https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-d
 
 Beide Einstellungen gleichzeitig zu aktivieren könnte schiefgehen;)
 
-- Erstmal alle Ladevorgänge beenden:
-
+## Erstmal alle Ladevorgänge beenden
+```
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge", 0);  //stop
-setState("sun2000.0.emma.control.battery.ESSControlMode, 2);  
+setState("sun2000.0.emma.control.battery.ESSControlMode, 2);
+```
 
 danach in die Adapterkonfigurtaion unter "Energy Control" TOU aktivieren
 
@@ -47,19 +48,25 @@ setState("sun2000.0.emma.control.battery.tou.maximumPowerForChargingFromGrid, 1)
 
 und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
 
-- mit 
+mit 
+```
 setState("sun2000.0.emma.control.battery.ESSControlMode, **2**);  
+```
 den Ladevorgang beenden
 
 ## Force-charge-discharge-battery
+```
 setState("sun2000.0.inverter.0.control.battery.forcibleChargePower", 1000); //1 kW
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischargeSettingMode", 1); // 0=Dauer 1=SOC
 setState("sun2000.0.inverter.0.control.battery.targetSOC", 90); //bis 90%
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge", 1); // 0=Stop 1=Charge 2=Discharge
+```
 
 und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
 
-- mit 
+mit 
+```
 setState("sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge", 0); // 0=Stop 1=Charge 2=Discharge
+```
 kann der Ladevorgang vorzeitig (also bis der targetSOC erreicht ist) beendet werden.
 
