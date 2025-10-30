@@ -50,7 +50,7 @@ und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
 
 mit 
 ```
-setState("sun2000.0.emma.control.battery.ESSControlMode, **2**);  
+setState("sun2000.0.emma.control.battery.ESSControlMode, 2);  
 ```
 den Ladevorgang beenden
 
