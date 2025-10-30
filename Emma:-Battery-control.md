@@ -1,5 +1,5 @@
-# Beispiel Szenarien
-Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
+# Beispiel Szenarium
+Ich möchte anhand eines Beispiels die Möglichkeiten aufzeigen.
 
 Über den Pfad `sun2000.0.emma.control.battery` gelangt man zu den Einstellwerten (Sollwerte). 
 
