@@ -4,7 +4,7 @@ Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batt
 
 ## dailyInputYield
 Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yield today" aus der FusionSolar App bzw. dem Portal. 
-Korrekterweise berücksichtigt die Huawei Betrachtung noch einen Speicherverlust von 3%. 
+Korrekterweise berücksichtigt die Huawei Betrachtung noch einen Speicherverlust von ca. 3%. 
 
 ```
 sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity * 1.03
