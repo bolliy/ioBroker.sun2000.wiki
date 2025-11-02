@@ -20,7 +20,8 @@ Deshalb habe ich mich entschlossen über den InputPower (genauer: inputPowerWith
 zu speichern. Die Effizenzverluste des Wechselrichter werden mit 2-8% je nach Sonnenindensität im Datenpunkt sun2000.x.inverter.x.derived.inputPowerWithEfficiencyLoss berücksichtigt.  
 Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
-Effizenzverluste des Wechselrichters in Abhängigkeit der Eingangsleistung:
+Effizenzverluste des Wechselrichters in Abhängigkeit der Solarleistung:
+
 rot : 10% Effizenzverlust bei einer DC-Eingangsleistung von < 10% der Nennleistung des Wechselrichters
 blau:  5% Effizenzverlust bei einer DC-Eingangsleistung von < 20% der Nennleistung des Wechselrichters
 gün: ansonsten 2% Effizenzverlust
