@@ -2,25 +2,14 @@
 Der/dem einen oder anderen ist sicherlich schon aufgefallen, dass der "heutiger Energieertrag" (Yield today) aus der App und dem FusionSolar Portal nicht mit dem sun2000.0.collected.dailyEnergyYield übeinstimmt. Der `dailyEnergyYield` (Register 32114) beschreibt die Energie (AC, Wechselstrom), die aus dem Wechselrichter in Richtung Hausstromkreis für heute übertragen wurde. Also nicht - wie der Name vielleich suggeriert - der Tagesenergieertrag. 
 Sofern eine Batterie angeschlossen ist, wird das Laden und das Entladen der Batterie bei der Berechnung berücksichtigt.
 
-Übertragen auf die Datenpunkte im ioBroker:
-
-```
-sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + sun2000.0.collected.currentDayChargeCapacity -sun2000.0.collected.currentDayChargeCapacity
-```
-
 ## dailyInputYield
 Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yield today" aus der FusionSolar App bzw. dem Portal. 
-Korrekterweise berücksichtigt die Huawei Berechnung noch einen Speicherverlust von 3%. 
-
-```
-sun2000.0.collected.dailyInputYield = sun2000.0.collected.dailyEnergyYield + (sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity) * 0.97
-```
-
-Der dailyEnergyYield aus dem Wechselrichter wird im Adapter sun2000 durch die Wirkenergy (dailyActiveEnergy) des Wechselrichtes ersetzt. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
+Korrekterweise berücksichtigt die Huawei Betrachtung noch einen Speicherverlust von 3%. 
 
 ```
 sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity * 1.03
 ```
+Der Ausdruck sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) bedeutet die Wirkenergy/Tag der Wechselricher. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
 ## dailySolarYield
 Nach meiner Auffassung erfüllt diese Ertragsberechnung von Huawei nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter sollte doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag) sein. 
