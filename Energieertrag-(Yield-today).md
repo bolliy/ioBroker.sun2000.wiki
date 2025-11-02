@@ -12,7 +12,7 @@ sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.da
 Der Ausdruck `sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy)` bedeutet die Wirkenergie der Wechselricher für den heutigen Tag. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy wird über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
 ## dailySolarYield
-Nach meiner Auffassung erfüllt diese Ertragsberechnung von Huawei nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter sollte doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag) sein. 
+Nach meiner Auffassung erfüllt diese Ertragsberechnung von Huawei (dailyInputYield) nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter sollte doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag) sein. 
 Deshalb habe ich mich entschlossen über den InputPower (genauer: inputPowerWithEfficiencyLoss) mit einem sog. Riemannsches Integral (https://de.wikipedia.org/wiki/Riemannsches_Integral) die Solarleistung über die Zeitachse aufzusummieren und im State (Datenpunkt)
 
 `sun2000.0.collected.dailySolarYield`
