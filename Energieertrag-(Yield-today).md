@@ -22,10 +22,6 @@ Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert
 
 Effizenzverluste des Wechselrichters in Abhängigkeit der Solarleistung:
 
-rot : 10% Effizenzverlust bei einer DC-Eingangsleistung von < 10% der Nennleistung des Wechselrichters
-blau:  5% Effizenzverlust bei einer DC-Eingangsleistung von < 20% der Nennleistung des Wechselrichters
-gün: ansonsten 2% Effizenzverlust
-
 <img width="584" height="275" alt="161748272-9cbf0f6a-3a93-4fa4-8355-0f7d539e7566" src="https://github.com/user-attachments/assets/a0ad24e4-0e98-4905-8f0f-8a12d8255298" />
 
 
