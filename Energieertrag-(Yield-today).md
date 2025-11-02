@@ -9,7 +9,7 @@ Korrekterweise berücksichtigt die Huawei Betrachtung noch einen Speicherverlust
 ```
 sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity * 1.03
 ```
-Der Ausdruck sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) bedeutet die Wirkenergy/Tag der Wechselricher. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
+Der Ausdruck sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) bedeutet die Wirkenergie der Wechselricher für den heutigen Tag. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
 ## dailySolarYield
 Nach meiner Auffassung erfüllt diese Ertragsberechnung von Huawei nicht unbedingt der Erwartung der NutzerInnen. Viel interssanter sollte doch die Ermittlung des [Solarertrages](https://de.wikipedia.org/wiki/Solarertrag) sein. 
