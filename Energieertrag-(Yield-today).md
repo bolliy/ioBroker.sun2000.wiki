@@ -21,12 +21,9 @@ zu speichern. Die Effizenzverluste des Wechselrichter werden mit 2-8% je nach So
 Das Riemannsches Integral benötigt einen ganzen Sonnentag um den korrekten Wert anzeigen zu können.
 
 Effizenzverluste des Wechselrichters in Abhängigkeit der Eingangsleistung:
-  {{ inpower * 0.90 }}
-        {% elif inpower < (inverter_rating*0.2) %}  
-          {{ inpower * 0.95 }}
-        {% else %}
-          {{ inpower * 0.98 }}
-        {% endif %}
+rot : 10% Effizenzverlust bei einer DC-Eingangsleistung von < 10% der Nennleistung des Wechselrichters
+blau:  5% Effizenzverlust bei einer DC-Eingangsleistung von < 20% der Nennleistung des Wechselrichters
+gün: ansonsten 2% Effizenzverlust
 
 <img width="584" height="275" alt="161748272-9cbf0f6a-3a93-4fa4-8355-0f7d539e7566" src="https://github.com/user-attachments/assets/a0ad24e4-0e98-4905-8f0f-8a12d8255298" />
 
