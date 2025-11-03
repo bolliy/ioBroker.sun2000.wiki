@@ -43,8 +43,10 @@ sun2000.0 2025-10-10 07:18:28.942 info Open Connection...
 ```
 
 ## 1. TOU Mode einstellen
+```
 setState("sun2000.0.emma.control.battery.ESSControlMode, 5); //5: TOU (time of use)
 setState("sun2000.0.emma.control.battery.tou.maximumPowerForChargingFromGrid, 1); // 1kW
+```
 
 und 1-2 Minuten warten....dann sollte der Speicher aus dem Netz geladen werden.
 
