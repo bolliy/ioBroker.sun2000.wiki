@@ -31,6 +31,6 @@ Siehe: https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy
 4. Sofern ein älterer sDongle eingesetzt wird, ist folgendes zu beachten. sDongle Hardware mit der **STM32F427 CPU** können nur ohne Timeout-Fehler mit einer Firmware bis Version **V200R022C10SPC126** betrieben werden. Zur Zeit ist nur eine frühere Version V200R022C10SPC114 auf dem Huawei Portal https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software verfügbar. In diesem Fall ist ein [Downgrade](https://wattkraft-de.zendesk.com/hc/de-de/articles/18525839524114-Update-SDongle) des SDongle Firmware notwendig.
  Weitere interessante Hintergrundinformationen zum Thema sDongle findet ihr hier im evcc Forum: https://github.com/evcc-io/evcc/discussions/22534
 
-Ansonsten ist anzumerken, dass Timeout-Fehlermeldungen gerade im Winter beim vermehrten Umschalten des Betriebsstatus `sun2000.x.inverter.x.deviceStatus` normal ist.
+Ansonsten ist anzumerken, dass Timeout-Fehlermeldungen gerade im Winter beim vermehrten Umschalten des Betriebsstatus `sun2000.x.inverter.x.deviceStatus` zu erwaten sind.
 
 
