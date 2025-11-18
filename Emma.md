@@ -12,7 +12,7 @@ By default, the function for connecting to a third-party management system via M
 
 ## How to enable Modbus TCP on Emma
 
-* [Connecting to the Emma via app with installer access](https://support.huawei.com/enterprise/en/doc/EDOC1100325377/4643911f/connecting-to-the-emma-on-the-app)
+* [Connecting to the Emma via app with installer access](https://support.huawei.com/enterprise/en/doc/EDOC1100325377/c801ae67/connecting-to-the-smartassistant-on-the-app)
 
 * Under `Services` > `Commissioning the device` in the `Settings` > `Communication configuration`
   * Modbus TCP connection: **Enable** 
