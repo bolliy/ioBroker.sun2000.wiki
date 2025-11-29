@@ -46,9 +46,9 @@
 
 State | Typ | Beschreibung
 -- | -- | --
-sun2000.0.control.externalPower | writeable | Aktuelle externe Erzeugerleistung (W), vom Benutzer/Script gesetzt
-sun2000.0.collected.externalPower | read-only | Historisierbare Spiegelung der externen Leistung
-sun2000.0.collected.dailyExternalYield | read-only | Tagesertrag der externen Quelle (Wh/kWh), automatisch berechnet
+sun2000.0.control.externalPower | writeable | Aktuelle externe Erzeugerleistung (kW), vom Benutzer/Script gesetzt
+sun2000.0.collected.externalPower | read-only | Historisierbare Spiegelung der externen Leistung (kW)
+sun2000.0.collected.dailyExternalYield | read-only | Tagesertrag der externen Quelle (kWh), automatisch berechnet
 
 
 <hr>
