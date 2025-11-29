@@ -7,7 +7,7 @@ Der Datenpunkt **dailyInputYield** repräsentiert den heutigen Energieertrag "Yi
 Korrekterweise berücksichtigt die Huawei Betrachtung noch einen Speicherverlust von ca. 3%. 
 
 ```
-sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) + sun2000.0.collected.currentDayChargeCapacity - sun2000.0.collected.currentDayDischargeCapacity * 1.03
+sun2000.0.collected.dailyInputYield = sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy) + sun2000.0.collected.currentDayChargeCapacity * 0.97 - sun2000.0.collected.currentDayDischargeCapacity * 1.03
 ```
 Der Ausdruck `sum(sun2000.0.inverter.[0..n-1].derived.dailyActiveEnergy)` bedeutet die Wirkenergie der Wechselricher für den heutigen Tag. Der Datenpunkt sun2000.0.inverter.x.derived.dailyActiveEnergy wird über ein sog. Riemannsches Integral aus dem Datenpunkt sun2000.0.inverter.0.activePower ermittelt. 
 
