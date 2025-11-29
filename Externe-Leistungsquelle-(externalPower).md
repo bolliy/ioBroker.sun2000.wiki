@@ -72,10 +72,10 @@ Die externe Leistung wird:</p>
 <hr>
 <h2>Energiefluss-Diagramm (Platzhalter)</h2>
 <p>Falls du das generierte Diagramm verwenden möchtest:</p>
-<pre><code>[PV Huawei] --&gt; [Wechselrichter] --&gt; [Netzfluss / houseConsumption]
-         \
-          (externe Leistung)
-             --&gt; externalPower --&gt; dailyExternalYield
+<pre><code>[PV Module] --&gt; [Huawei Wechselrichter] --&gt; [Netzfluss / houseConsumption]
+                                        /
+                                 (externe Leistung)
+                         --&gt; externalPower --&gt; dailyExternalYield
 </code></pre>
 <p>(Füge hier dein Bild ein, z. B. <code>externalPower_diagram.png</code>.)</p>
 <hr>
