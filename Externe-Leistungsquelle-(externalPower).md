@@ -197,8 +197,6 @@ Die externe Leistung wird:</p>
 <h1>Häufige Fehler &amp; Hinweise</h1>
 <h3>❗ Wert wird nicht übernommen</h3>
 <p>Du verwendest den falschen Blockly-Baustein → nutze „write state“.</p>
-<h3>❗ dailyExternalYield ist zu niedrig</h3>
-<p>Intervall zu groß → Abfragefrequenz erhöhen.</p>
 <h3>❗ negative Werte</h3>
 <p>Immer vorher filtern (<code>if &lt;0 → 0</code>).</p>
 <hr>
