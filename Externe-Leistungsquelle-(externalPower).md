@@ -71,13 +71,11 @@ Die externe Leistung wird:</p>
 </ol>
 <hr>
 <h2>Energiefluss-Diagramm (Platzhalter)</h2>
-<p>Falls du das generierte Diagramm verwenden möchtest:</p>
 <pre><code>[PV Module] --&gt; [Huawei Wechselrichter] --&gt; [Netzfluss / houseConsumption]
                                         /
                                  (externe Leistung)
                          --&gt; externalPower --&gt; dailyExternalYield
 </code></pre>
-<p>(Füge hier dein Bild ein, z. B. <code>externalPower_diagram.png</code>.)</p>
 <hr>
 <h1><code>sun2000.0.control.externalPower</code></h1>
 <h2>Bedeutung</h2>
