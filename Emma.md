@@ -32,7 +32,7 @@ The setting is made via the [configuration](https://github.com/bolliy/ioBroker.s
 #### Device Settings
 * `address`: Emma IP address
 * `port`: 502 
-* `modbusIds`: inverter modbus IDs, separated with "," (max. 5 inverters)
+* `modbusIds`: 0 (inverters are automatically detected) or input of the inverter Modbus IDs, separated by "," (max. 5 inverters)
 
 ## Links
 [Emma User Manual](https://support.huawei.com/enterprise/en/doc/EDOC1100325377)
