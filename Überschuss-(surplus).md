@@ -18,15 +18,6 @@ exactly the right time — maximising self-consumption and reducing your electri
 | `collected.surplus.Power` | Solar power currently being fed into the grid |
 | `collected.surplus.usablePower` | Power available for immediate use, including battery contribution |
 
-For reference, the underlying calculations are:
-
-```
-surplus power        = meter.derived.feed-inPower
-
-surplus energy today = collected.gridExportToday
-                     - collected.gridImportToday
-```
-
 ## Usable surplus and the home battery
 
 When a home battery is installed, the adapter can factor in battery power as an additional
