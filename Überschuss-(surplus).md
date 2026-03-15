@@ -1,64 +1,60 @@
-## Überschuss (surplus)
-Der Überschuss ist selbsterzeugter PV-Strom, den ich nicht verbrauche und stattdessen ins öffentliche Netz eingespeise. Neben einem Stromspeicher macht es also Sinn, die lokalen Verbräuche so zu steuern, dass der selbst erzeugte Strom möglichst viel des Stromverbrauchs im eigenen Haushalt abdeckt.
+```markdown
+## Surplus Power Control
 
-Durch eine gezielte Steuerung (z.B. Energiemanagementsystem) ist es möglich den Eigenverbrauch zu optimieren. Ich bestimme also selbst was mit dem erzeugten Strom passiert. Dadurch wird weniger Strom aus dem öffentlichen Netz bezogen und die Solaranlage wird hierdurch nachhaltiger und wirtschaftlicher.
+The sun2000 adapter calculates how much of your self-generated solar energy is available
+to power devices in your home — instead of sending it to the grid.
 
-## Überschussleistung (surplus power)
+## The idea
 
-`surplus power = sun2000.0.meter.derived.feed-inPower`
+Any solar power you don't use yourself gets exported to the grid. By knowing how much
+surplus is available at any moment, a smart home system (e.g. ioBroker automations) can
+switch on high-consumption devices like washing machines, dishwashers or EV chargers at
+exactly the right time — maximising self-consumption and reducing your electricity bill.
 
-## Heutige Überschussenergie (surplus energy today)
+## Key states
 
-`suplus energy today = sun2000.0.collected.gridExportToday - sun2000.0.collected.gridImportToday`
+| State | What it tells you |
+|---|---|
+| `collected.surplus.Power` | Solar power currently being fed into the grid |
+| `collected.surplus.usablePower` | Power available for immediate use, including battery contribution |
 
-## Nutzbare Überschussleistung (usable surplus power)
-
-Oft wird eine Photovoltaikanlage mit einer Hausbatterie kombiniert. Die Batterie speichert überschüssige Solarenergie und stellt sie bei Bedarf wieder zur Verfügung. Gerade im Sommer kann ein Teil des Hausspeicherernergie zur Unterstützung der Überschussleistung verwendet werden. 
-
-`usable surplus power = sun2000.0.meter.derived.feed-inPower + sun2000.0.collected.chargeDischargePower`
-
-Diese Formulierung hätte aber zum Nachteil, dass u.U. am Ende des Tages der Hausspeicher nicht ausreichend gefüllt ist. Denn eigentlich möchte man auch über Nacht mit Strom aus dem Speicher versorgt werden. Bei der nächsten Betrachtung wird der Füllstand des Hauspeichers (SOC) berücksichtigt.
+For reference, the underlying calculations are:
 
 ```
-if (sun2000.0.collected.SOC <= 50) {
-  usable surplus power = sun2000.0.meter.derived.feed-inPower;
-} else {
-  usable surplus power = sun2000.0.meter.derived.feed-inPower + sun2000.0.collected.chargeDischargePower;
-}
+surplus power        = meter.derived.feed-inPower
+
+surplus energy today = collected.gridExportToday
+                     - collected.gridImportToday
 ```
-Erst über einem Füllstand des Hausspeichers von 50% wird die Speicherladeleistung und die Netzeinspeiseleistung als Überschussleistung betrachtet.
 
-## Implementierung im sun2000 Adapter
-Letztendlich wurde im Adapter eine komplexere Implementierung vorgenommen als die obige Betrachtung. Diese erlaubt die Einbeziehung des Hausspeichers als Energiequelle.
+## Usable surplus and the home battery
 
-Die states `sun2000.0.collected.surplus.Power` und `sun2000.0.collected.surplus.usablePower` können über die Parameter im Pfad `sun2000.x.control.usableSurplus` beeinflusst werden.
+When a home battery is installed, the adapter can factor in battery power as an additional
+source of usable surplus — particularly useful on sunny afternoons when the battery is
+well charged. The key difference to plain `surplus.Power`:
 
-**minSoc** 
-Unterhalb des minSoc (%) Wertes hat die Ladung der Hausbatterie Vorrang. Der nutzbare Überschuss wird ausschließlich durch die Netzeinspeiseleistung bestimmt. Steht unterhalb dieses Wertes mehr Erzeugungsleistung zur Verfügung als der Batteriespeicher aufnimmt, wird diese als Überschuss berücksichtigt. Ab dem minSoc Wertes wird neben der Netzeinspeiseleistung auch die Ladeleistung der Batterie als Überschussleistung gewertet.
+- **`surplus.Power`** — grid export only
+- **`surplus.usablePower`** — grid export + battery contribution, depending on SOC
 
-**bufferSoc** 
-Erlaubt die zusätzliche Nutzung der Hausbatterieleistung oberhalb des angegebenen bufferSoc (%) Wertes mit dem angegebenem bufferPower (W) Wert.   
-Diese nutzbare Überschussleistung wird im state `sun2000.0.collected.surplus.usablePower` gespeichert.
- 
-**bufferPower** 
-siehe bufferSoc
+The battery is only used as a surplus source once it is sufficiently charged, so that
+enough energy remains available overnight.
 
-**bufferHysteresis** 
-Die Hysterese ist die Differenz zwischen dem bufferSoc, bei dem die Nutzung der Hausbatterie (bufferPower) zuschaltet (Einschaltpunkt) und dem bufferSoc, bei der sie wieder ausschaltet (Ausschaltpunkt). Eine größere Hysterese sorgt für weniger häufige Schaltungen, während eine kleinere Hysterese eine genauere Regelung ermöglicht.
+## Tuning the behaviour
 
-**residualPower** Sofern sich der Soc der Hausbatterie zwischen minSoc und bufferSoc befindet, legt der residualPower Wert den Soll-Arbeitspunkt der Überschussberechnung (Regelung) fest. Werte größer 0 verschieben den Arbeitspunkt in Richtung Hausspeicher-Laden bzw. Netzbezug; kleiner 0 Werte in Richtung Netzbezug.
+Under `control.usableSurplus` you can adjust how the battery is factored in:
 
-**allowNegativeValue** 
-Normalerweise werden usableSurplusPower Werte < 0.1 kW auf 0 gesetzt. In der Regelungstechnik sind ebenfalls negative Regelabweichungen von Belang um eine möglichst kleine Regelabweichung zu erzielen. Mit dem Setzen von allowNegativeValue = true werden negative surplus Werte zugelassen.
+| Parameter | What it does |
+|---|---|
+| `minSoc` | Below this battery charge level (%), charging the battery takes priority. Usable surplus is determined by grid export only. Above `minSoc`, battery charge power also counts as surplus. |
+| `bufferSoc` | Above this level, the battery may additionally contribute up to `bufferPower` watts to the usable surplus. |
+| `bufferPower` | How many watts the battery may contribute once `bufferSoc` is reached. |
+| `bufferHysteresis` | Prevents rapid on/off switching around the `bufferSoc` threshold. A larger value means fewer switching events; a smaller value gives more precise control. |
+| `residualPower` | Fine-tunes the operating point when SOC is between `minSoc` and `bufferSoc`. Positive values shift towards battery charging / grid import; negative values shift towards grid export. |
+| `allowNegativeValue` | By default, usable surplus values below 0.1 kW are set to 0. Set to `true` to allow negative values for more precise control logic. |
 
+## In short
 
-
-
-
-
-  
-
-
-
-
-
+Set `minSoc` to protect your overnight battery reserve, set `bufferSoc` and `bufferPower`
+to unlock the battery as a surplus source during sunny afternoons — and let your
+automations react to `usablePower` to run devices at the best possible moment.
+```
