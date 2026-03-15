@@ -1,5 +1,5 @@
 
-## Statistics (statistics)
+## Statistics 
 
 The statistics module automatically builds structured time-series datasets from the raw inverter data — hourly, daily, weekly, monthly and yearly — and stores them as JSON states in ioBroker. No configuration needed.
 
