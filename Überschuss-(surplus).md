@@ -1,4 +1,4 @@
-```markdown
+
 ## Surplus Power Control
 
 The sun2000 adapter calculates how much of your self-generated solar energy is available
@@ -57,4 +57,3 @@ Under `control.usableSurplus` you can adjust how the battery is factored in:
 Set `minSoc` to protect your overnight battery reserve, set `bufferSoc` and `bufferPower`
 to unlock the battery as a surplus source during sunny afternoons — and let your
 automations react to `usablePower` to run devices at the best possible moment.
-```
