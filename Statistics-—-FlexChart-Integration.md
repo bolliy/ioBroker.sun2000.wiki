@@ -55,14 +55,6 @@ They are replaced automatically with the current values when the chart is built.
 
 ## Template Examples
 
-### Example 1: Change series colours
-
-Only the colour of each series is overwritten — all other properties use the built-in
-defaults. Not possible with the placeholder approach; use this together with the
-built-in default (empty template `{}`), or include the full series definition in your
-custom template.
-
-
 ### Example 1: Full custom template with placeholders
 
 A completely custom chart layout using data placeholders. This example shows a
