@@ -61,99 +61,9 @@ Only the colour of each series is overwritten — all other properties use the b
 defaults. Not possible with the placeholder approach; use this together with the
 built-in default (empty template `{}`), or include the full series definition in your
 custom template.
-```json
-{
-  "series": [
-    { "name": "Solar Yield",  "itemStyle": { "color": "#FFD700" } },
-    { "name": "Grid Export",  "itemStyle": { "color": "#32CD32" } },
-    { "name": "Grid Import",  "itemStyle": { "color": "#FF4500" } },
-    { "name": "Charge",       "itemStyle": { "color": "#1E90FF" } },
-    { "name": "Discharge",    "itemStyle": { "color": "#FF8C00" } },
-    { "name": "Consumption",  "itemStyle": { "color": "#4169E1" } }
-  ]
-}
-```
 
----
 
-### Example 2: Show only Solar Yield
-
-All other series are hidden by default but can still be toggled in the legend.
-```json
-{
-  "legend": {
-    "selected": {
-      "Solar Yield":  true,
-      "Grid Export":  false,
-      "Grid Import":  false,
-      "Charge":       false,
-      "Discharge":    false,
-      "Consumption":  false
-    }
-  }
-}
-```
-
----
-
-### Example 3: Custom title and background
-```json
-{
-  "title": {
-    "text": "My PV System",
-    "textStyle": {
-      "color": "#333",
-      "fontSize": 18,
-      "fontWeight": "bold"
-    }
-  },
-  "backgroundColor": "#f9f9f9"
-}
-```
-
----
-
-### Example 4: Dark theme
-```json
-{
-  "backgroundColor": "#1a1a2e",
-  "title": {
-    "textStyle": { "color": "#eee" }
-  },
-  "legend": {
-    "textStyle": { "color": "#ccc" }
-  },
-  "tooltip": {
-    "backgroundColor": "rgba(30,30,50,0.9)",
-    "borderColor": "#555",
-    "textStyle": { "color": "#eee" }
-  },
-  "yAxis": [
-    {
-      "axisLabel": { "color": "#aaa" },
-      "nameTextStyle": { "color": "#aaa" },
-      "splitArea": {
-        "show": true,
-        "areaStyle": {
-          "color": ["rgba(255,255,255,0.02)", "rgba(255,255,255,0.05)"]
-        }
-      }
-    }
-  ],
-  "series": [
-    { "name": "Solar Yield",  "itemStyle": { "color": "#FFD700" } },
-    { "name": "Grid Export",  "itemStyle": { "color": "#00FA9A" } },
-    { "name": "Grid Import",  "itemStyle": { "color": "#FF6347" } },
-    { "name": "Charge",       "itemStyle": { "color": "#00BFFF" } },
-    { "name": "Discharge",    "itemStyle": { "color": "#FFA500" } },
-    { "name": "Consumption",  "itemStyle": { "color": "#6495ED" } }
-  ]
-}
-```
-
----
-
-### Example 5: Full custom template with placeholders
+### Example 1: Full custom template with placeholders
 
 A completely custom chart layout using data placeholders. This example shows a
 minimal bar chart with only Solar Yield, Grid Export and Grid Import — including
@@ -202,7 +112,7 @@ a custom tooltip and axis configuration.
 
 ---
 
-### Example 6: Full custom template — line chart with area fill
+### Example 2: Full custom template — line chart with area fill
 
 A line chart with smooth curves and a light area fill below each line.
 ```json
@@ -241,7 +151,7 @@ A line chart with smooth curves and a light area fill below each line.
 
 ---
 
-### Example 7: Hourly chart with day-break areas
+### Example 3: Hourly chart with day-break areas
 
 Uses the `%%dayAreas%%` placeholder to show alternating shaded day areas —
 useful when the hourly chart spans more than one day.
