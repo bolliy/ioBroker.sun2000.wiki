@@ -1,4 +1,4 @@
-```markdown
+
 ## Statistics — FlexChart Integration
 
 The adapter automatically builds an Apache ECharts configuration every hour and stores
@@ -234,4 +234,3 @@ template state to an empty object:
 ```json
 {}
 ```
-````
