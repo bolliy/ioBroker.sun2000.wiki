@@ -1,7 +1,9 @@
 
 # Statistics 
 
-The statistics module automatically builds structured time-series datasets from the raw inverter data — hourly, daily, weekly, monthly and yearly — and stores them as JSON states in ioBroker. No configuration needed.
+The statistics module automatically builds structured time-series datasets from the raw inverter data — hourly, daily, weekly, monthly and yearly — and stores them as JSON states in ioBroker. 
+Previously, this kind of analysis required setting up ioBroker.history, InfluxDB or SQL and writing custom queries manually. The statistics module handles aggregation, delta calculation and data retention fully automatically in the background. 
+No configuration needed.
 
 ## Monitored values
 
@@ -70,8 +72,6 @@ Every midnight the adapter automatically removes outdated entries:
 **Without any additional adapter** — the JSON states can be read directly in ioBroker VIS, Lovelace, jarvis or any other dashboard and displayed as charts. Blockly or JavaScript scripts can also parse the states directly, for example to send a daily solar yield push notification.
 
 **With ioBroker.flexcharts** — the adapter already has built-in support for the flexcharts adapter. Once fully enabled, simply point the flexcharts widget at the adapter, pass the desired chart type (`hourly`, `daily`, `monthly` …) and receive a ready-to-render Apache ECharts configuration — no scripting required.
-
-Previously, this kind of analysis required setting up `ioBroker.history`, `InfluxDB` or `SQL` and writing custom queries manually. The statistics module handles aggregation, delta calculation and data retention fully automatically in the background.
 
 
 # FlexCharts Integration
