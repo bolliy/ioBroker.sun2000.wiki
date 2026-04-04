@@ -1,9 +1,11 @@
+# Statistics
 
-# Statistics 
-
-The statistics module automatically builds structured time-series datasets from the raw inverter data — hourly, daily, weekly, monthly and yearly — and stores them as JSON states in ioBroker. 
-Previously, this kind of analysis required setting up ioBroker.history, InfluxDB or SQL and writing custom queries manually. The statistics module handles aggregation, delta calculation and data retention fully automatically in the background. 
-No configuration needed.
+The statistics module automatically builds structured time-series datasets from the raw
+inverter data — hourly, daily, weekly, monthly and yearly — and stores them as JSON
+states in ioBroker. Previously, this kind of analysis required setting up
+ioBroker.history, InfluxDB or SQL and writing custom queries manually. The statistics
+module handles aggregation, delta calculation and data retention fully automatically in
+the background. No configuration needed.
 
 ## Monitored values
 
@@ -25,7 +27,6 @@ The following values are collected automatically from the `collected.*` path:
 ## How aggregation works
 
 Each level is built from the one below it:
-
 ```
 Raw data (collected.*)
        ↓  every full hour
@@ -49,7 +50,6 @@ After the update the following new states appear under `sun2000.0.statistics.*`:
 | `statistics.jsonAnnual` | All years since commissioning |
 
 Each JSON entry always has this structure:
-
 ```json
 {
   "from": "2025-03-14T08:00:00.000+01:00",
@@ -69,10 +69,15 @@ Every midnight the adapter automatically removes outdated entries:
 
 ## What you can do with it
 
-**Without any additional adapter** — the JSON states can be read directly in ioBroker VIS, Lovelace, jarvis or any other dashboard and displayed as charts. Blockly or JavaScript scripts can also parse the states directly, for example to send a daily solar yield push notification.
+**Without any additional adapter** — the JSON states can be read directly in ioBroker
+VIS, Lovelace, jarvis or any other dashboard and displayed as charts. Blockly or
+JavaScript scripts can also parse the states directly, for example to send a daily solar
+yield push notification.
 
-**With ioBroker.flexcharts** — the adapter already has built-in support for the flexcharts adapter. Once fully enabled, simply point the flexcharts widget at the adapter, pass the desired chart type (`hourly`, `daily`, `monthly` …) and receive a ready-to-render Apache ECharts configuration — no scripting required.
+**With ioBroker.flexcharts** — the adapter has built-in support for the flexcharts
+adapter. Simply point it at one of the `jsonOutput.*` states — no scripting required.
 
+---
 
 # FlexCharts Integration
 
@@ -104,6 +109,20 @@ Each chart type has its own template and output state:
 
 Leave the template state empty (`{}`) to use the built-in default chart layout.
 
+## Built-in default chart
+
+The default chart includes the following features out of the box:
+
+- Solar Yield, Grid Import and Discharge shown **above** the zero line
+- Grid Export and Charge shown **below** the zero line — making energy flows immediately
+  readable at a glance
+- Battery SOC as a **dashed orange line** on a second Y-axis (0–100 %)
+- House Consumption in a **separate panel** below the main chart
+- Day-break areas with alternating shading for hourly charts spanning multiple days
+- Zoom slider covering the full available time range
+- Tooltip always showing **positive values** regardless of which side of the zero line
+  a series is on
+
 ## Displaying a chart
 
 Charts are displayed by opening the flexcharts URL in a browser or embedding it in
@@ -111,7 +130,6 @@ ioBroker VIS as an iFrame widget. The `source=state` mode is used — the chart
 configuration is read directly from the corresponding output state.
 
 The URL pattern is:
-
 ```
 http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=[state-id]
 ```
@@ -138,8 +156,8 @@ The chart updates automatically whenever the output state is refreshed by the ad
 
 ## Data placeholders
 
-When writing a custom template, use these placeholders for the series data.
-They are replaced automatically with the current values when the chart is built.
+When writing a custom template, use these placeholders for the series data. They are
+replaced automatically with the current values when the chart is built.
 
 > **Important:** Placeholders must be written as a quoted string in the template JSON —
 > e.g. `"data": "%%solarYield%%"` — so that the JSON remains valid and the replacement
@@ -149,26 +167,27 @@ They are replaced automatically with the current values when the chart is built.
 |---|---|
 | `"%%xAxisData%%"` | X-axis labels with full date and time (used for slider) |
 | `"%%xAxisDataShort%%"` | X-axis labels with time only (used for main axis in hourly) |
-| `"%%solarYield%%"` | PV solar yield |
-| `"%%consumption%%"` | House consumption |
-| `"%%gridExport%%"` | Grid export (feed-in) |
-| `"%%gridImport%%"` | Grid import |
-| `"%%chargeCapacity%%"` | Battery charged |
-| `"%%dischargeCapacity%%"` | Battery discharged |
-| `"%%dayAreas%%"` | Day-break shaded areas (hourly charts only) |
-| `"%%chartTitle%%"` | Chart title including chart type |
 | `"%%xAxisMax%%"` | Maximum X-axis index |
+| `"%%chartTitle%%"` | Chart title including chart type |
+| `"%%solarYield%%"` | PV solar yield (positive) |
+| `"%%consumption%%"` | House consumption (positive) |
+| `"%%gridExport%%"` | Grid export — positive values |
+| `"%%gridExportNeg%%"` | Grid export — negative values (for mirrored layout) |
+| `"%%gridImport%%"` | Grid import (positive) |
+| `"%%chargeCapacity%%"` | Battery charged — positive values |
+| `"%%chargeCapacityNeg%%"` | Battery charged — negative values (for mirrored layout) |
+| `"%%dischargeCapacity%%"` | Battery discharged (positive) |
+| `"%%SOC%%"` | Battery state of charge 0–100 % |
+| `"%%dayAreas%%"` | Day-break shaded areas (hourly charts only) |
+| `"%%tooltipFormatter%%"` | Built-in tooltip function — shows positive values, filters DayBreak, adds correct units (kWh / %) |
 
 ---
 
 ## Template Examples
 
-### Example 1: Full custom template with placeholders
+### Example 1: Minimal bar chart
 
-A completely custom chart layout using data placeholders. This example shows a
-minimal bar chart with only Solar Yield, Grid Export and Grid Import — including
-a custom tooltip and axis configuration.
-
+Only Solar Yield, Grid Export and Grid Import — straightforward positive values.
 ```json
 {
   "backgroundColor": "#fff",
@@ -213,17 +232,86 @@ a custom tooltip and axis configuration.
 
 ---
 
-### Example 2: Full custom template — line chart with area fill
+### Example 2: Mirrored layout with SOC
 
-A line chart with smooth curves and a light area fill below each line.
-
+Grid Export and Charge appear below the zero line. SOC is shown as a dashed line on
+a second Y-axis. The built-in `%%tooltipFormatter%%` ensures the tooltip always shows
+positive values with correct units.
 ```json
 {
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": { "top": 30, "left": "center" },
-  "tooltip": { "trigger": "axis", "axisPointer": { "type": "cross" } },
+  "tooltip": {
+    "trigger": "axis",
+    "formatter": "%%tooltipFormatter%%"
+  },
+  "grid": [{ "left": "8%", "right": "8%", "top": 80, "bottom": 60 }],
+  "xAxis": [{
+    "type": "category",
+    "data": "%%xAxisDataShort%%",
+    "boundaryGap": true,
+    "axisLabel": { "interval": 0, "fontSize": 11 }
+  }],
+  "yAxis": [
+    {
+      "name": "Energy (kWh)",
+      "nameLocation": "middle",
+      "nameGap": 50,
+      "axisLabel": { "formatter": "{value} kWh" }
+    },
+    {
+      "type": "value",
+      "min": 0,
+      "max": 100,
+      "name": "SOC (%)",
+      "nameLocation": "middle",
+      "nameGap": 40,
+      "axisLabel": { "formatter": "{value} %" },
+      "splitLine": { "show": false }
+    }
+  ],
+  "dataZoom": [
+    { "type": "inside", "start": 0, "end": 100 },
+    { "type": "slider", "bottom": 5, "start": 0, "end": 100 }
+  ],
+  "series": [
+    { "name": "Solar Yield", "type": "bar", "data": "%%solarYield%%",        "itemStyle": { "color": "#f6c94e" } },
+    { "name": "Grid Import", "type": "bar", "data": "%%gridImport%%",        "itemStyle": { "color": "#ec0000" } },
+    { "name": "Discharge",   "type": "bar", "data": "%%dischargeCapacity%%", "itemStyle": { "color": "#ed50e0" } },
+    { "name": "Grid Export", "type": "bar", "data": "%%gridExportNeg%%",     "itemStyle": { "color": "#5cb85c" } },
+    { "name": "Charge",      "type": "bar", "data": "%%chargeCapacityNeg%%", "itemStyle": { "color": "#5bc0de" } },
+    {
+      "name": "SOC",
+      "type": "line",
+      "yAxisIndex": 1,
+      "data": "%%SOC%%",
+      "itemStyle": { "color": "#ff9f40" },
+      "lineStyle": { "type": "dashed", "width": 2 },
+      "symbol": "none",
+      "smooth": true
+    }
+  ]
+}
+```
+
+---
+
+### Example 3: Line chart with area fill
+
+Smooth curves with a light area fill below each line.
+```json
+{
+  "backgroundColor": "#fff",
+  "animation": false,
+  "title": { "text": "%%chartTitle%%", "left": "center" },
+  "legend": { "top": 30, "left": "center" },
+  "tooltip": {
+    "trigger": "axis",
+    "axisPointer": { "type": "cross" },
+    "formatter": "%%tooltipFormatter%%"
+  },
   "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
@@ -253,18 +341,19 @@ A line chart with smooth curves and a light area fill below each line.
 
 ---
 
-### Example 3: Hourly chart with day-break areas
+### Example 4: Hourly chart with day-break areas
 
-Uses the `%%dayAreas%%` placeholder to show alternating shaded day areas —
-useful when the hourly chart spans more than one day.
-
+Alternating shaded day areas — useful when the hourly chart spans more than one day.
 ```json
 {
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": { "top": 30, "left": "center" },
-  "tooltip": { "trigger": "axis" },
+  "tooltip": {
+    "trigger": "axis",
+    "formatter": "%%tooltipFormatter%%"
+  },
   "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
@@ -305,7 +394,6 @@ useful when the hourly chart spans more than one day.
 
 To restore the built-in chart layout for any chart type, set the corresponding
 template state to an empty object:
-
 ```json
 {}
 ```
