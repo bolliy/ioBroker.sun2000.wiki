@@ -194,7 +194,7 @@ Only Solar Yield, Grid Export and Grid Import — straightforward positive value
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": {
-    "top": 30,
+    "top": 35,
     "left": "center",
     "data": ["Solar Yield", "Grid Export", "Grid Import"]
   },
@@ -242,7 +242,7 @@ positive values with correct units.
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 30, "left": "center" },
+  "legend": { "top": 35, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "formatter": "%%tooltipFormatter%%"
@@ -306,7 +306,7 @@ Smooth curves with a light area fill below each line.
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 30, "left": "center" },
+  "legend": { "top": 35, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "axisPointer": { "type": "cross" },
@@ -349,7 +349,7 @@ Alternating shaded day areas — useful when the hourly chart spans more than on
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 30, "left": "center" },
+  "legend": { "top": 35, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "formatter": "%%tooltipFormatter%%"
