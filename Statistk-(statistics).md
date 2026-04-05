@@ -116,7 +116,7 @@ The default chart includes the following features out of the box:
 - Solar Yield, Grid Import and Discharge shown **above** the zero line
 - Grid Export and Charge shown **below** the zero line — making energy flows immediately
   readable at a glance
-- Battery SOC as a **dashed orange line** on a second Y-axis (0–100 %)
+- Battery SOC as a **dashed orange line** on a second Y-axis (0–100 %) — hourly chart only
 - House Consumption in a **separate panel** below the main chart
 - Day-break areas with alternating shading for hourly charts spanning multiple days
 - Zoom slider covering the full available time range
@@ -163,23 +163,37 @@ replaced automatically with the current values when the chart is built.
 > e.g. `"data": "%%solarYield%%"` — so that the JSON remains valid and the replacement
 > works correctly.
 
+Every data placeholder is available in two variants — the original positive value and
+a negated variant (prefixed with `Neg`) for mirrored / below-zero layouts.
+
+### Axis and metadata placeholders
+
 | Placeholder | Content |
 |---|---|
 | `"%%xAxisData%%"` | X-axis labels with full date and time (used for slider) |
 | `"%%xAxisDataShort%%"` | X-axis labels with time only (used for main axis in hourly) |
 | `"%%xAxisMax%%"` | Maximum X-axis index |
 | `"%%chartTitle%%"` | Chart title including chart type |
-| `"%%solarYield%%"` | PV solar yield (positive) |
-| `"%%consumption%%"` | House consumption (positive) |
-| `"%%gridExport%%"` | Grid export — positive values |
-| `"%%gridExportNeg%%"` | Grid export — negative values (for mirrored layout) |
-| `"%%gridImport%%"` | Grid import (positive) |
-| `"%%chargeCapacity%%"` | Battery charged — positive values |
-| `"%%chargeCapacityNeg%%"` | Battery charged — negative values (for mirrored layout) |
-| `"%%dischargeCapacity%%"` | Battery discharged (positive) |
-| `"%%SOC%%"` | Battery state of charge 0–100 % |
 | `"%%dayAreas%%"` | Day-break shaded areas (hourly charts only) |
 | `"%%tooltipFormatter%%"` | Built-in tooltip function — shows positive values, filters DayBreak, adds correct units (kWh / %) |
+
+### Series data placeholders
+
+| Placeholder | Negated variant | Content |
+|---|---|---|
+| `"%%solarYield%%"` | `"%%solarYieldNeg%%"` | PV solar yield |
+| `"%%consumption%%"` | `"%%consumptionNeg%%"` | House consumption |
+| `"%%gridExport%%"` | `"%%gridExportNeg%%"` | Grid export (feed-in) |
+| `"%%gridImport%%"` | `"%%gridImportNeg%%"` | Grid import |
+| `"%%chargeCapacity%%"` | `"%%chargeCapacityNeg%%"` | Battery charged |
+| `"%%dischargeCapacity%%"` | `"%%dischargeCapacityNeg%%"` | Battery discharged |
+| `"%%SOC%%"` | `"%%SOCNeg%%"` | Battery state of charge (0–100 %) |
+| `"%%inputYield%%"` | `"%%inputYieldNeg%%"` | Input yield |
+| `"%%externalYield%%"` | `"%%externalYieldNeg%%"` | External yield |
+| `"%%energyYield%%"` | `"%%energyYieldNeg%%"` | Total energy yield |
+
+> New stats added to the adapter in future versions will automatically become available
+> as placeholders without any further changes.
 
 ---
 
@@ -194,7 +208,7 @@ Only Solar Yield, Grid Export and Grid Import — straightforward positive value
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": {
-    "top": 35,
+    "top": 30,
     "left": "center",
     "data": ["Solar Yield", "Grid Export", "Grid Import"]
   },
@@ -236,13 +250,13 @@ Only Solar Yield, Grid Export and Grid Import — straightforward positive value
 
 Grid Export and Charge appear below the zero line. SOC is shown as a dashed line on
 a second Y-axis. The built-in `%%tooltipFormatter%%` ensures the tooltip always shows
-positive values with correct units.
+positive values with the correct unit.
 ```json
 {
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 35, "left": "center" },
+  "legend": { "top": 30, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "formatter": "%%tooltipFormatter%%"
@@ -306,7 +320,7 @@ Smooth curves with a light area fill below each line.
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 35, "left": "center" },
+  "legend": { "top": 30, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "axisPointer": { "type": "cross" },
@@ -349,7 +363,7 @@ Alternating shaded day areas — useful when the hourly chart spans more than on
   "backgroundColor": "#fff",
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
-  "legend": { "top": 35, "left": "center" },
+  "legend": { "top": 30, "left": "center" },
   "tooltip": {
     "trigger": "axis",
     "formatter": "%%tooltipFormatter%%"
@@ -384,6 +398,48 @@ Alternating shaded day areas — useful when the hourly chart spans more than on
       "silent": true,
       "markArea": { "silent": true, "data": "%%dayAreas%%" }
     }
+  ]
+}
+```
+
+---
+
+### Example 5: Extended yield overview
+
+Uses the additional yield placeholders (`inputYield`, `externalYield`, `energyYield`)
+that are available alongside the standard series.
+```json
+{
+  "backgroundColor": "#fff",
+  "animation": false,
+  "title": { "text": "%%chartTitle%%", "left": "center" },
+  "legend": { "top": 30, "left": "center" },
+  "tooltip": {
+    "trigger": "axis",
+    "formatter": "%%tooltipFormatter%%"
+  },
+  "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
+  "xAxis": [{
+    "type": "category",
+    "data": "%%xAxisDataShort%%",
+    "boundaryGap": true,
+    "axisLabel": { "interval": 0, "fontSize": 11 }
+  }],
+  "yAxis": [{
+    "name": "Energy (kWh)",
+    "nameLocation": "middle",
+    "nameGap": 50,
+    "axisLabel": { "formatter": "{value} kWh" }
+  }],
+  "dataZoom": [
+    { "type": "inside", "start": 0, "end": 100 },
+    { "type": "slider", "bottom": 5, "start": 0, "end": 100 }
+  ],
+  "series": [
+    { "name": "Solar Yield",    "type": "bar", "data": "%%solarYield%%",    "itemStyle": { "color": "#f6c94e" } },
+    { "name": "Input Yield",    "type": "bar", "data": "%%inputYield%%",    "itemStyle": { "color": "#f0ad4e" } },
+    { "name": "External Yield", "type": "bar", "data": "%%externalYield%%", "itemStyle": { "color": "#d9534f" } },
+    { "name": "Energy Yield",   "type": "line","data": "%%energyYield%%",   "smooth": true, "itemStyle": { "color": "#5cb85c" } }
   ]
 }
 ```
