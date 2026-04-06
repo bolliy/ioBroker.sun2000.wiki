@@ -24,6 +24,15 @@ The following values are collected automatically from the `collected.*` path:
 | `collected.gridExportToday` | Grid export today |
 | `collected.gridImportToday` | Grid import today |
 
+In addition, the following values are **calculated automatically** from the measured data:
+
+| Value | Description | Formula |
+|---|---|---|
+| `selfSufficiency` | Self-sufficiency ratio | `(1 - gridImport / consumption) × 100` |
+| `selfConsumption` | Self-consumption ratio | `(1 - gridExport / solarYield) × 100` |
+
+Both ratios are clamped to 0–100 % and available in all time-series states and charts.
+
 ## How aggregation works
 
 Each level is built from the one below it:
@@ -41,22 +50,45 @@ Raw data (collected.*)
 
 After the update the following new states appear under `sun2000.0.statistics.*`:
 
-| State | Content |
-|---|---|
-| `statistics.jsonHourly` | Current and previous day, per full hour |
-| `statistics.jsonDaily` | Current year, per calendar day |
-| `statistics.jsonWeekly` | Current year, per week (Mon–Sun) |
-| `statistics.jsonMonthly` | Current year, per month |
-| `statistics.jsonAnnual` | All years since commissioning |
+| State | Content | Updated |
+|---|---|---|
+| `statistics.jsonHourly` | Current and previous day, per full hour | every hour |
+| `statistics.jsonDaily` | Current year, per calendar day | every day |
+| `statistics.jsonWeekly` | Current year, per week (Mon–Sun) | every week |
+| `statistics.jsonMonthly` | Current year, per month | every month |
+| `statistics.jsonAnnual` | All years since commissioning | every year |
+| `statistics.jsonToday` | Live summary of today's values | every hour |
 
-Each JSON entry always has this structure:
+Each JSON entry in the time-series states always has this structure:
 ```json
 {
   "from": "2025-03-14T08:00:00.000+01:00",
   "to":   "2025-03-14T09:00:00.000+01:00",
-  "solarYield":  { "value": 1.234, "total": 5.678, "unit": "kWh" },
-  "gridExport":  { "value": 0.512, "total": 3.210, "unit": "kWh" },
-  "SOC":         { "value": 72.0,  "unit": "%" }
+  "solarYield":       { "value": 1.234, "total": 5.678, "unit": "kWh" },
+  "gridExport":       { "value": 0.512, "total": 3.210, "unit": "kWh" },
+  "SOC":              { "value": 72.0,  "unit": "%" },
+  "selfSufficiency":  { "value": 89.0,  "unit": "%" },
+  "selfConsumption":  { "value": 75.3,  "unit": "%" }
+}
+```
+
+## Today summary — `statistics.jsonToday`
+
+The `statistics.jsonToday` state provides a flat, always up-to-date summary of the
+current day's energy values — useful for dashboards, push notifications or Blockly
+scripts that don't need full time-series data.
+```json
+{
+  "solarYield":       { "value": 8.42,  "unit": "kWh" },
+  "consumption":      { "value": 5.10,  "unit": "kWh" },
+  "gridExport":       { "value": 3.91,  "unit": "kWh" },
+  "gridImport":       { "value": 0.59,  "unit": "kWh" },
+  "chargeCapacity":   { "value": 2.10,  "unit": "kWh" },
+  "dischargeCapacity":{ "value": 1.30,  "unit": "kWh" },
+  "SOC":              { "value": 72.0,  "unit": "%" },
+  "selfSufficiency":  { "value": 88.4,  "unit": "%" },
+  "selfConsumption":  { "value": 53.6,  "unit": "%" },
+  "updatedAt": "2025-03-14T14:00:00.000+01:00"
 }
 ```
 
@@ -72,7 +104,7 @@ Every midnight the adapter automatically removes outdated entries:
 **Without any additional adapter** — the JSON states can be read directly in ioBroker
 VIS, Lovelace, jarvis or any other dashboard and displayed as charts. Blockly or
 JavaScript scripts can also parse the states directly, for example to send a daily solar
-yield push notification.
+yield push notification using `statistics.jsonToday`.
 
 **With ioBroker.flexcharts** — the adapter has built-in support for the flexcharts
 adapter. Simply point it at one of the `jsonOutput.*` states — no scripting required.
@@ -116,12 +148,16 @@ The default chart includes the following features out of the box:
 - Solar Yield, Grid Import and Discharge shown **above** the zero line
 - Grid Export and Charge shown **below** the zero line — making energy flows immediately
   readable at a glance
-- Battery SOC as a **dashed orange line** on a second Y-axis (0–100 %) — hourly chart only
+- Battery SOC as a **dashed line** on the right Y-axis (0–100 %) — hourly chart only
+- **Self-sufficiency** (purple) and **Self-consumption** (orange) as dashed lines on the
+  right Y-axis — all chart types
 - House Consumption in a **separate panel** below the main chart
 - Day-break areas with alternating shading for hourly charts spanning multiple days
 - Zoom slider covering the full available time range
 - Tooltip always showing **positive values** regardless of which side of the zero line
   a series is on
+- **No-data hint** when the chart has no entries yet — with a message specific to each
+  chart type explaining when the first entry will appear
 
 ## Displaying a chart
 
@@ -164,7 +200,7 @@ replaced automatically with the current values when the chart is built.
 > works correctly.
 
 Every data placeholder is available in two variants — the original positive value and
-a negated variant (prefixed with `Neg`) for mirrored / below-zero layouts.
+a negated variant (suffix `Neg`) for mirrored / below-zero layouts.
 
 ### Axis and metadata placeholders
 
@@ -191,6 +227,8 @@ a negated variant (prefixed with `Neg`) for mirrored / below-zero layouts.
 | `"%%inputYield%%"` | `"%%inputYieldNeg%%"` | Input yield |
 | `"%%externalYield%%"` | `"%%externalYieldNeg%%"` | External yield |
 | `"%%energyYield%%"` | `"%%energyYieldNeg%%"` | Total energy yield |
+| `"%%selfSufficiency%%"` | `"%%selfSufficiencyNeg%%"` | Self-sufficiency ratio 0–100 % |
+| `"%%selfConsumption%%"` | `"%%selfConsumptionNeg%%"` | Self-consumption ratio 0–100 % |
 
 > New stats added to the adapter in future versions will automatically become available
 > as placeholders without any further changes.
@@ -246,11 +284,10 @@ Only Solar Yield, Grid Export and Grid Import — straightforward positive value
 
 ---
 
-### Example 2: Mirrored layout with SOC
+### Example 2: Mirrored layout with SOC and ratios
 
-Grid Export and Charge appear below the zero line. SOC is shown as a dashed line on
-a second Y-axis. The built-in `%%tooltipFormatter%%` ensures the tooltip always shows
-positive values with the correct unit.
+Grid Export and Charge appear below the zero line. SOC, Self-sufficiency and
+Self-consumption are shown as lines on the right Y-axis.
 ```json
 {
   "backgroundColor": "#fff",
@@ -279,9 +316,9 @@ positive values with the correct unit.
       "type": "value",
       "min": 0,
       "max": 100,
-      "name": "SOC (%)",
+      "name": "Ratio / SOC (%)",
       "nameLocation": "middle",
-      "nameGap": 40,
+      "nameGap": 50,
       "axisLabel": { "formatter": "{value} %" },
       "splitLine": { "show": false }
     }
@@ -291,21 +328,17 @@ positive values with the correct unit.
     { "type": "slider", "bottom": 5, "start": 0, "end": 100 }
   ],
   "series": [
-    { "name": "Solar Yield", "type": "bar", "data": "%%solarYield%%",        "itemStyle": { "color": "#f6c94e" } },
-    { "name": "Grid Import", "type": "bar", "data": "%%gridImport%%",        "itemStyle": { "color": "#ec0000" } },
-    { "name": "Discharge",   "type": "bar", "data": "%%dischargeCapacity%%", "itemStyle": { "color": "#ed50e0" } },
-    { "name": "Grid Export", "type": "bar", "data": "%%gridExportNeg%%",     "itemStyle": { "color": "#5cb85c" } },
-    { "name": "Charge",      "type": "bar", "data": "%%chargeCapacityNeg%%", "itemStyle": { "color": "#5bc0de" } },
-    {
-      "name": "SOC",
-      "type": "line",
-      "yAxisIndex": 1,
-      "data": "%%SOC%%",
-      "itemStyle": { "color": "#ff9f40" },
-      "lineStyle": { "type": "dashed", "width": 2 },
-      "symbol": "none",
-      "smooth": true
-    }
+    { "name": "Solar Yield", "type": "bar",  "data": "%%solarYield%%",        "itemStyle": { "color": "#f6c94e" } },
+    { "name": "Grid Import", "type": "bar",  "data": "%%gridImport%%",        "itemStyle": { "color": "#ec0000" } },
+    { "name": "Discharge",   "type": "bar",  "data": "%%dischargeCapacity%%", "itemStyle": { "color": "#ed50e0" } },
+    { "name": "Grid Export", "type": "bar",  "data": "%%gridExportNeg%%",     "itemStyle": { "color": "#5cb85c" } },
+    { "name": "Charge",      "type": "bar",  "data": "%%chargeCapacityNeg%%", "itemStyle": { "color": "#5bc0de" } },
+    { "name": "SOC",              "type": "line", "yAxisIndex": 1, "data": "%%SOC%%",
+      "itemStyle": { "color": "#985e24" }, "lineStyle": { "type": "dashed", "width": 2 }, "symbol": "none", "smooth": true },
+    { "name": "Self-sufficiency", "type": "line", "yAxisIndex": 1, "data": "%%selfSufficiency%%",
+      "itemStyle": { "color": "#9c27b0" }, "lineStyle": { "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true },
+    { "name": "Self-consumption", "type": "line", "yAxisIndex": 1, "data": "%%selfConsumption%%",
+      "itemStyle": { "color": "#ff9800" }, "lineStyle": { "type": "dashed", "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true }
   ]
 }
 ```
@@ -404,10 +437,10 @@ Alternating shaded day areas — useful when the hourly chart spans more than on
 
 ---
 
-### Example 5: Extended yield overview
+### Example 5: Extended yield and ratio overview
 
-Uses the additional yield placeholders (`inputYield`, `externalYield`, `energyYield`)
-that are available alongside the standard series.
+Combines energy yields with Self-sufficiency and Self-consumption ratios on a
+second Y-axis — useful for daily, monthly or annual charts.
 ```json
 {
   "backgroundColor": "#fff",
@@ -418,28 +451,30 @@ that are available alongside the standard series.
     "trigger": "axis",
     "formatter": "%%tooltipFormatter%%"
   },
-  "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
+  "grid": [{ "left": "8%", "right": "8%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
     "data": "%%xAxisDataShort%%",
     "boundaryGap": true,
     "axisLabel": { "interval": 0, "fontSize": 11 }
   }],
-  "yAxis": [{
-    "name": "Energy (kWh)",
-    "nameLocation": "middle",
-    "nameGap": 50,
-    "axisLabel": { "formatter": "{value} kWh" }
-  }],
+  "yAxis": [
+    { "name": "Energy (kWh)", "nameLocation": "middle", "nameGap": 50, "axisLabel": { "formatter": "{value} kWh" } },
+    { "type": "value", "min": 0, "max": 100, "name": "Ratio (%)", "nameLocation": "middle", "nameGap": 50,
+      "axisLabel": { "formatter": "{value} %" }, "splitLine": { "show": false } }
+  ],
   "dataZoom": [
     { "type": "inside", "start": 0, "end": 100 },
     { "type": "slider", "bottom": 5, "start": 0, "end": 100 }
   ],
   "series": [
-    { "name": "Solar Yield",    "type": "bar", "data": "%%solarYield%%",    "itemStyle": { "color": "#f6c94e" } },
-    { "name": "Input Yield",    "type": "bar", "data": "%%inputYield%%",    "itemStyle": { "color": "#f0ad4e" } },
-    { "name": "External Yield", "type": "bar", "data": "%%externalYield%%", "itemStyle": { "color": "#d9534f" } },
-    { "name": "Energy Yield",   "type": "line","data": "%%energyYield%%",   "smooth": true, "itemStyle": { "color": "#5cb85c" } }
+    { "name": "Solar Yield",  "type": "bar",  "data": "%%solarYield%%",    "itemStyle": { "color": "#f6c94e" } },
+    { "name": "Grid Import",  "type": "bar",  "data": "%%gridImport%%",    "itemStyle": { "color": "#ec0000" } },
+    { "name": "Grid Export",  "type": "bar",  "data": "%%gridExportNeg%%", "itemStyle": { "color": "#5cb85c" } },
+    { "name": "Self-sufficiency", "type": "line", "yAxisIndex": 1, "data": "%%selfSufficiency%%",
+      "itemStyle": { "color": "#9c27b0" }, "lineStyle": { "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true },
+    { "name": "Self-consumption", "type": "line", "yAxisIndex": 1, "data": "%%selfConsumption%%",
+      "itemStyle": { "color": "#ff9800" }, "lineStyle": { "type": "dashed", "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true }
   ]
 }
 ```
