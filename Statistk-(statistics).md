@@ -29,7 +29,7 @@ In addition, the following values are **calculated automatically** from the meas
 | Value | Description | Formula |
 |---|---|---|
 | `selfSufficiency` | Self-sufficiency ratio | `(1 - gridImport / consumption) × 100` |
-| `selfConsumption` | Self-consumption ratio | `(1 - gridExport / solarYield) × 100` |
+| `selfConsumption` | Self-consumption ratio | `(1 - gridExport / (solarYield + externalYield)) × 100` |
 
 Both ratios are clamped to 0–100 % and available in all time-series states and charts.
 
@@ -46,6 +46,18 @@ Raw data (collected.*)
  jsonWeekly / jsonMonthly / jsonAnnual
 ```
 
+### Live entries
+
+Every aggregated state always contains two entries for the current period:
+
+- The **completed previous period** (yesterday, last week, last month, last year) —
+  finalized once and never changed again
+- The **running current period** (today, this week, this month, this year) — updated
+  every hour with the latest accumulated values, marked internally with `_live: true`
+
+This means charts always show up-to-date values for the current period without waiting
+for it to end.
+
 ## Statistics states
 
 After the update the following new states appear under `sun2000.0.statistics.*`:
@@ -53,24 +65,29 @@ After the update the following new states appear under `sun2000.0.statistics.*`:
 | State | Content | Updated |
 |---|---|---|
 | `statistics.jsonHourly` | Current and previous day, per full hour | every hour |
-| `statistics.jsonDaily` | Current year, per calendar day | every day |
-| `statistics.jsonWeekly` | Current year, per week (Mon–Sun) | every week |
-| `statistics.jsonMonthly` | Current year, per month | every month |
-| `statistics.jsonAnnual` | All years since commissioning | every year |
+| `statistics.jsonDaily` | Current year, per calendar day incl. live today | every hour |
+| `statistics.jsonWeekly` | Current year, per week (Mon–Sun) incl. live week | every hour |
+| `statistics.jsonMonthly` | Current year, per month incl. live month | every hour |
+| `statistics.jsonAnnual` | All years since commissioning incl. live year | every hour |
 | `statistics.jsonToday` | Live summary of today's values | every hour |
 
 Each JSON entry in the time-series states always has this structure:
 ```json
 {
-  "from": "2025-03-14T08:00:00.000+01:00",
-  "to":   "2025-03-14T09:00:00.000+01:00",
-  "solarYield":       { "value": 1.234, "total": 5.678, "unit": "kWh" },
-  "gridExport":       { "value": 0.512, "total": 3.210, "unit": "kWh" },
+  "from": "2025-03-14T00:00:00.000+01:00",
+  "to":   "2025-03-14T14:00:00.000+01:00",
+  "_live": true,
+  "solarYield":       { "value": 8.42,  "unit": "kWh" },
+  "gridExport":       { "value": 3.91,  "unit": "kWh" },
   "SOC":              { "value": 72.0,  "unit": "%" },
   "selfSufficiency":  { "value": 89.0,  "unit": "%" },
   "selfConsumption":  { "value": 75.3,  "unit": "%" }
 }
 ```
+
+The `_live` flag is only present on the running current-period entry. Finalized entries
+do not carry this flag. The `to` timestamp of a live entry always reflects the time of
+the last update.
 
 ## Today summary — `statistics.jsonToday`
 
@@ -79,15 +96,15 @@ current day's energy values — useful for dashboards, push notifications or Blo
 scripts that don't need full time-series data.
 ```json
 {
-  "solarYield":       { "value": 8.42,  "unit": "kWh" },
-  "consumption":      { "value": 5.10,  "unit": "kWh" },
-  "gridExport":       { "value": 3.91,  "unit": "kWh" },
-  "gridImport":       { "value": 0.59,  "unit": "kWh" },
-  "chargeCapacity":   { "value": 2.10,  "unit": "kWh" },
-  "dischargeCapacity":{ "value": 1.30,  "unit": "kWh" },
-  "SOC":              { "value": 72.0,  "unit": "%" },
-  "selfSufficiency":  { "value": 88.4,  "unit": "%" },
-  "selfConsumption":  { "value": 53.6,  "unit": "%" },
+  "solarYield":        { "value": 8.42,  "unit": "kWh" },
+  "consumption":       { "value": 5.10,  "unit": "kWh" },
+  "gridExport":        { "value": 3.91,  "unit": "kWh" },
+  "gridImport":        { "value": 0.59,  "unit": "kWh" },
+  "chargeCapacity":    { "value": 2.10,  "unit": "kWh" },
+  "dischargeCapacity": { "value": 1.30,  "unit": "kWh" },
+  "SOC":               { "value": 72.0,  "unit": "%" },
+  "selfSufficiency":   { "value": 88.4,  "unit": "%" },
+  "selfConsumption":   { "value": 53.6,  "unit": "%" },
   "updatedAt": "2025-03-14T14:00:00.000+01:00"
 }
 ```
@@ -134,10 +151,10 @@ Each chart type has its own template and output state:
 | Template state | Output state | Updated |
 |---|---|---|
 | `statistics.flexCharts.template.hourly` | `statistics.flexCharts.jsonOutput.hourly` | every hour |
-| `statistics.flexCharts.template.daily` | `statistics.flexCharts.jsonOutput.daily` | every day |
-| `statistics.flexCharts.template.weekly` | `statistics.flexCharts.jsonOutput.weekly` | every week |
-| `statistics.flexCharts.template.monthly` | `statistics.flexCharts.jsonOutput.monthly` | every month |
-| `statistics.flexCharts.template.annual` | `statistics.flexCharts.jsonOutput.annual` | every year |
+| `statistics.flexCharts.template.daily` | `statistics.flexCharts.jsonOutput.daily` | every hour |
+| `statistics.flexCharts.template.weekly` | `statistics.flexCharts.jsonOutput.weekly` | every hour |
+| `statistics.flexCharts.template.monthly` | `statistics.flexCharts.jsonOutput.monthly` | every hour |
+| `statistics.flexCharts.template.annual` | `statistics.flexCharts.jsonOutput.annual` | every hour |
 
 Leave the template state empty (`{}`) to use the built-in default chart layout.
 
@@ -152,6 +169,7 @@ The default chart includes the following features out of the box:
 - **Self-sufficiency** (purple) and **Self-consumption** (orange) as dashed lines on the
   right Y-axis — all chart types
 - House Consumption in a **separate panel** below the main chart
+- The running current period is always shown as the last entry in every chart
 - Day-break areas with alternating shading for hourly charts spanning multiple days
 - Zoom slider covering the full available time range
 - Tooltip always showing **positive values** regardless of which side of the zero line
@@ -439,8 +457,8 @@ Alternating shaded day areas — useful when the hourly chart spans more than on
 
 ### Example 5: Extended yield and ratio overview
 
-Combines energy yields with Self-sufficiency and Self-consumption ratios on a
-second Y-axis — useful for daily, monthly or annual charts.
+Combines energy yields with Self-sufficiency and Self-consumption on a second Y-axis —
+useful for daily, monthly or annual charts.
 ```json
 {
   "backgroundColor": "#fff",
@@ -459,8 +477,10 @@ second Y-axis — useful for daily, monthly or annual charts.
     "axisLabel": { "interval": 0, "fontSize": 11 }
   }],
   "yAxis": [
-    { "name": "Energy (kWh)", "nameLocation": "middle", "nameGap": 50, "axisLabel": { "formatter": "{value} kWh" } },
-    { "type": "value", "min": 0, "max": 100, "name": "Ratio (%)", "nameLocation": "middle", "nameGap": 50,
+    { "name": "Energy (kWh)", "nameLocation": "middle", "nameGap": 50,
+      "axisLabel": { "formatter": "{value} kWh" } },
+    { "type": "value", "min": 0, "max": 100, "name": "Ratio (%)",
+      "nameLocation": "middle", "nameGap": 50,
       "axisLabel": { "formatter": "{value} %" }, "splitLine": { "show": false } }
   ],
   "dataZoom": [
@@ -471,10 +491,12 @@ second Y-axis — useful for daily, monthly or annual charts.
     { "name": "Solar Yield",  "type": "bar",  "data": "%%solarYield%%",    "itemStyle": { "color": "#f6c94e" } },
     { "name": "Grid Import",  "type": "bar",  "data": "%%gridImport%%",    "itemStyle": { "color": "#ec0000" } },
     { "name": "Grid Export",  "type": "bar",  "data": "%%gridExportNeg%%", "itemStyle": { "color": "#5cb85c" } },
-    { "name": "Self-sufficiency", "type": "line", "yAxisIndex": 1, "data": "%%selfSufficiency%%",
-      "itemStyle": { "color": "#9c27b0" }, "lineStyle": { "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true },
-    { "name": "Self-consumption", "type": "line", "yAxisIndex": 1, "data": "%%selfConsumption%%",
-      "itemStyle": { "color": "#ff9800" }, "lineStyle": { "type": "dashed", "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true }
+    { "name": "Self-sufficiency", "type": "line", "yAxisIndex": 1,
+      "data": "%%selfSufficiency%%", "itemStyle": { "color": "#9c27b0" },
+      "lineStyle": { "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true },
+    { "name": "Self-consumption", "type": "line", "yAxisIndex": 1,
+      "data": "%%selfConsumption%%", "itemStyle": { "color": "#ff9800" },
+      "lineStyle": { "type": "dashed", "width": 2 }, "symbol": "circle", "symbolSize": 4, "smooth": true }
   ]
 }
 ```
