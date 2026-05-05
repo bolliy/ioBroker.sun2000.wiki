@@ -822,6 +822,8 @@ This corresponds to the built-in chart, which has been translated into German.
   ]
 }
 
+```
+
 ---
 
 ## Reset to built-in default
