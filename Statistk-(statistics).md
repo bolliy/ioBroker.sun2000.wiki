@@ -500,6 +500,327 @@ useful for daily, monthly or annual charts.
   ]
 }
 ```
+### Build-in (German)
+
+This corresponds to the built-in chart, which has been translated into German.
+
+```json
+
+{
+  "backgroundColor": "#fff",
+  "animation": false,
+  "title": {
+    "left": "center",
+    "text": "%%chartTitle%%"
+  },
+  "legend": {
+    "top": 35,
+    "left": "center",
+    "data": [
+      "Solarertrag",
+      "Netzeinspeisung",
+      "Netzbezug",
+      "Laden",
+      "Entladen",
+      "SOC",
+      "Eigenversorgung",
+      "Eigenverbrauch",
+      "Verbrauch"
+    ]
+  },
+  "tooltip": {
+    "trigger": "axis",
+    "axisPointer": {
+      "type": "cross"
+    },
+    "backgroundColor": "rgba(245,245,245,0.95)",
+    "borderWidth": 1,
+    "borderColor": "#ccc",
+    "padding": 10,
+    "textStyle": {
+      "color": "#000"
+    },
+    "formatter": "%%tooltipFormatter%%"
+  },
+  "axisPointer": {
+    "link": [
+      {
+        "xAxisIndex": "all"
+      }
+    ],
+    "label": {
+      "backgroundColor": "#777"
+    }
+  },
+  "toolbox": {
+    "feature": {
+      "dataZoom": {
+        "yAxisIndex": false
+      },
+      "dataView": {
+        "show": true,
+        "readOnly": false,
+        "title": "Daten"
+      },
+      "restore": {
+        "show": true,
+        "title": "Zurücksetzen"
+      },
+      "saveAsImage": {
+        "show": true,
+        "title": "Als Bild speichern"
+      }
+    }
+  },
+  "grid": [
+    {
+      "left": "8%",
+      "right": "8%",
+      "top": 80,
+      "height": "45%"
+    },
+    {
+      "left": "8%",
+      "right": "8%",
+      "top": "72%",
+      "height": "15%"
+    }
+  ],
+  "xAxis": [
+    {
+      "type": "category",
+      "data": "%%xAxisDataShort%%",
+      "scale": true,
+      "boundaryGap": false,
+      "axisLine": {
+        "onZero": false
+      },
+      "splitLine": {
+        "show": false
+      },
+      "axisPointer": {
+        "z": 100
+      },
+      "axisLabel": {
+        "interval": 0,
+        "lineHeight": 16,
+        "fontSize": 11
+      }
+    },
+    {
+      "type": "category",
+      "gridIndex": 1,
+      "data": "%%xAxisData%%",
+      "scale": true,
+      "boundaryGap": false,
+      "axisLine": {
+        "onZero": false
+      },
+      "axisTick": {
+        "show": false
+      },
+      "splitLine": {
+        "show": false
+      },
+      "axisLabel": {
+        "show": false
+      }
+    }
+  ],
+  "yAxis": [
+    {
+      "scale": false,
+      "splitArea": {
+        "show": true
+      },
+      "name": "Energie (kWh)",
+      "nameLocation": "middle",
+      "nameGap": 50,
+      "axisLabel": {
+        "formatter": "{value} kWh"
+      },
+      "splitLine": {
+        "show": true
+      },
+      "axisLine": {
+        "show": true
+      }
+    },
+    {
+      "type": "value",
+      "min": 0,
+      "max": 100,
+      "name": "SOC / Quote (%)",
+      "nameLocation": "middle",
+      "nameGap": 50,
+      "axisLabel": {
+        "formatter": "{value} %"
+      },
+      "splitLine": {
+        "show": false
+      },
+      "axisLine": {
+        "show": true
+      }
+    },
+    {
+      "scale": true,
+      "gridIndex": 1,
+      "splitNumber": 3,
+      "axisLine": {
+        "show": false
+      },
+      "axisTick": {
+        "show": false
+      },
+      "splitLine": {
+        "show": false
+      },
+      "name": "Verbrauch\n(kWh)",
+      "nameLocation": "middle",
+      "nameGap": 50,
+      "axisLabel": {
+        "formatter": "{value}"
+      }
+    }
+  ],
+  "dataZoom": [
+    {
+      "type": "inside",
+      "xAxisIndex": [
+        0,
+        1
+      ],
+      "start": 0,
+      "end": 100
+    },
+    {
+      "show": true,
+      "xAxisIndex": [
+        0,
+        1
+      ],
+      "type": "slider",
+      "bottom": 5,
+      "start": 0,
+      "end": 100
+    }
+  ],
+  "series": [
+    {
+      "name": "Solarertrag",
+      "type": "bar",
+      "data": "%%solarYield%%",
+      "itemStyle": {
+        "color": "#f6c94e"
+      },
+      "emphasis": {
+        "focus": "series"
+      }
+    },
+    {
+      "name": "Netzeinspeisung",
+      "type": "bar",
+      "data": "%%gridExportNeg%%",
+      "itemStyle": {
+        "color": "#5cb85c"
+      },
+      "emphasis": {
+        "focus": "series"
+      }
+    },
+    {
+      "name": "Netzbezug",
+      "type": "bar",
+      "data": "%%gridImport%%",
+      "itemStyle": {
+        "color": "#ec0000"
+      },
+      "emphasis": {
+        "focus": "series"
+      }
+    },
+    {
+      "name": "Laden",
+      "type": "bar",
+      "data": "%%chargeCapacityNeg%%",
+      "itemStyle": {
+        "color": "#5bc0de"
+      },
+      "emphasis": {
+        "focus": "series"
+      }
+    },
+    {
+      "name": "Entladen",
+      "type": "bar",
+      "data": "%%dischargeCapacity%%",
+      "itemStyle": {
+        "color": "#ed50e0"
+      },
+      "emphasis": {
+        "focus": "series"
+      }
+    },
+    {
+      "name": "SOC",
+      "type": "line",
+      "yAxisIndex": 1,
+      "data": "%%SOC%%",
+      "itemStyle": {
+        "color": "#985e24"
+      },
+      "lineStyle": {
+        "width": 2,
+        "type": "dashed"
+      },
+      "symbol": "none",
+      "smooth": true
+    },
+    {
+      "name": "Eigenversorgung",
+      "type": "line",
+      "yAxisIndex": 1,
+      "data": "%%selfSufficiency%%",
+      "itemStyle": {
+        "color": "#9c27b0"
+      },
+      "lineStyle": {
+        "width": 2,
+        "type": "dashed"
+      },
+      "symbol": "circle",
+      "symbolSize": 4,
+      "smooth": true
+    },
+    {
+      "name": "Eigenverbrauch",
+      "type": "line",
+      "yAxisIndex": 1,
+      "data": "%%selfConsumption%%",
+      "itemStyle": {
+        "color": "#ff9800"
+      },
+      "lineStyle": {
+        "width": 2,
+        "type": "dashed"
+      },
+      "symbol": "circle",
+      "symbolSize": 4,
+      "smooth": true
+    },
+    {
+      "name": "Verbrauch",
+      "type": "bar",
+      "data": "%%consumption%%",
+      "itemStyle": {
+        "color": "#337ab7"
+      },
+      "xAxisIndex": 1,
+      "yAxisIndex": 2
+    }
+  ]
+}
 
 ---
 
