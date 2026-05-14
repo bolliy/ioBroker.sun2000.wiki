@@ -506,7 +506,7 @@ useful for daily, monthly or annual charts.
 
 ## Template generation from built-in charts
 
-A statistics template can now be generated directly from the built-in chart configuration.
+A template can now be generated directly from the built-in chart.
 
 Add the following command to a template file:
 
