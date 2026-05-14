@@ -255,8 +255,7 @@ a negated variant (suffix `Neg`) for mirrored / below-zero layouts.
 
 ### Tooltip formatter 
 
-The tooltip formatter no longer depends on the **series** name to determine the displayed unit.
-Units are now passed explicitly using the tooltip.valueFormatter key:
+The display of the tooltip depends on the return value (object) of the function at the `tooltip.valueFormatter` key.
 
 ```json
 "series": [
@@ -283,7 +282,7 @@ This makes tooltip handling:
 * easier to customize
 * more flexible for user-defined charts
 
-The formatter now works consistently even if users rename or translate series labels.
+The formatter works consistently even if users rename or translate series labels.
 
 ---
 
