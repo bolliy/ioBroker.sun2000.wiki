@@ -253,6 +253,38 @@ a negated variant (suffix `Neg`) for mirrored / below-zero layouts.
 > New stats added to the adapter in future versions will automatically become available
 > as placeholders without any further changes.
 
+### Tooltip formatter improvements
+
+The tooltip formatter no longer depends on the **series** name to determine the displayed unit.
+Units are now passed explicitly using the tooltip.valueFormatter object:
+
+```json
+"series": [
+    {
+      "name": "Solar Yield",
+      "type": "line",
+      "data": "%%solarYield%%",
+      "itemStyle": {
+        "color": "#f6c94e"
+      },
+      "emphasis": {
+        "focus": "series"
+      },
+      "tooltip": {
+        "valueFormatter": "(value) => ({value: value, unit: 'kWh'})"
+      },
+
+
+```
+This makes tooltip handling:
+
+* independent from localized series names
+* more reliable for translated templates
+* easier to customize
+* more flexible for user-defined charts
+
+The formatter now works consistently even if users rename or translate series labels.
+
 ---
 
 ## Template Examples
