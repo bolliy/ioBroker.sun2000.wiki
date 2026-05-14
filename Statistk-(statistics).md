@@ -825,6 +825,39 @@ This corresponds to the built-in chart, which has been translated into German.
 }
 
 ```
+## Template generation from built-in charts
+
+A statistics template can now be generated directly from the built-in chart configuration.
+
+Add the following command to a template file:
+
+```json
+{
+  "command": "createTemplateFromBuiltin"
+}
+```
+When the adapter processes the command, it creates a full template based on the currently available built-in chart and writes it into the same template file.
+
+The generated template contains metadata at the beginning:
+```json
+"_meta": {
+  "generatedFrom": "builtin",
+  "generatedAt": "2026-05-14T07:50:19.625Z"
+}
+```
+This metadata allows users to identify:
+
+when the template was generated
+that the source was the built-in chart configuration
+
+After generation, users can freely customize the template, for example:
+
+* translate titles and labels
+* change colors
+* modify chart options
+* add or remove series
+
+This feature simplifies creating custom statistics templates based on existing built-in charts.
 
 ---
 
