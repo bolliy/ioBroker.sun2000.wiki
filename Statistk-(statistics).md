@@ -174,8 +174,8 @@ The default chart includes the following features out of the box:
 - The running current period is always shown as the last entry in every chart
 - Day-break areas with alternating shading for hourly charts spanning multiple days
 - Zoom slider covering the full available time range
-- Tooltip always showing **positive values** regardless of which side of the zero line
-  a series is on
+- The tooltip should display **positive values** with units. Formatting is handled 
+  via the `tooltip.valueFormatter` key.
 - **No-data hint** when the chart has no entries yet — with a message specific to each
   chart type explaining when the first entry will appear
 
@@ -253,10 +253,10 @@ a negated variant (suffix `Neg`) for mirrored / below-zero layouts.
 > New stats added to the adapter in future versions will automatically become available
 > as placeholders without any further changes.
 
-### Tooltip formatter improvements
+### Tooltip formatter 
 
 The tooltip formatter no longer depends on the **series** name to determine the displayed unit.
-Units are now passed explicitly using the tooltip.valueFormatter object:
+Units are now passed explicitly using the tooltip.valueFormatter key:
 
 ```json
 "series": [
