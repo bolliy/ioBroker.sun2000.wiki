@@ -557,8 +557,7 @@ The generated template contains metadata at the beginning:
 ```
 This metadata allows users to identify:
 
-when the template was generated
-that the source was the built-in chart configuration
+The template was generated from the built-in chart at the specified time.
 
 After generation, users can freely customize the template, for example:
 
