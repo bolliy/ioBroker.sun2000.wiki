@@ -196,7 +196,7 @@ Set it to a JSON array where each entry describes one sub-category:
 | `name` | ✅ | — | Series label shown in the chart legend |
 | `gain` | — | `1` | Divisor applied to the raw state value (e.g. `1000` to convert Wh → kWh) |
 | `color` | — | auto | Hex color for the chart series |
-| `type` | — | `deltaReset` | `deltaReset` \| `delta` \| `level` |
+| `type` | — | `delta` | `deltaReset` \| `delta` \| `level` |
 
 `targetPath` must not collide with any built-in stat name (`consumption`, `solarYield`,
 `gridExport`, etc.).
