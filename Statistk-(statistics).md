@@ -42,7 +42,7 @@ Each level is built from the one below it:
 
 ```
 Raw data (collected.*)
-       ↓  every 5 minutes
+       ↓  every n minutes
  jsonLive  (kW average per interval, 48 h retention)
        ↓  every full hour
  jsonHourly
@@ -99,7 +99,7 @@ the last update.
 
 ### Live chart — `statistics.jsonLive`
 
-The live chart stores 5-minute interval entries. Energy deltas (kWh) are converted to
+The live chart stores n-minute interval entries. Energy deltas (kWh) are converted to
 average power values (kW) using the actual interval duration:
 
 ```
@@ -173,16 +173,16 @@ Set it to a JSON array where each entry describes one sub-category:
     "sourceId": "hm-rpc.0.OEQ1234567.1.ENERGY_COUNTER",
     "targetPath": "washingMachine",
     "name": "Washing Machine",
-    "unit": "kWh",
     "gain": 1000,
     "color": "#e91e63",
-    "type": "deltaReset"
+    "type": "delta"
   },
   {
     "sourceId": "0_userdata.0.heatpump.energyToday",
     "targetPath": "heatPump",
     "name": "Heat Pump",
-    "color": "#3f51b5"
+    "color": "#3f51b5",
+    "type": "deltaReset"
   }
 ]
 ```
