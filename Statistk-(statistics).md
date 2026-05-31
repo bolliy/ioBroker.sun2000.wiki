@@ -651,8 +651,3 @@ template state to an empty object:
 ```json
 {}
 ```
-
----
-
-You think the adapter is great and would like to support my work? I am happy about a
-[donation](https://www.paypal.com/donate/?hosted_button_id=ZTX3VP9LZBDCG).
