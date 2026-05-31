@@ -44,7 +44,8 @@ Each level is built from the one below it:
 Raw data (collected.*)
        ↓  every n minutes
  jsonLive  (kW average per interval, 48 h retention)
-       ↓  every full hour
+
+Raw data (collected.*)
  jsonHourly
        ↓  daily (aggregated from hourly)
  jsonDaily
