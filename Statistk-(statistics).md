@@ -106,7 +106,7 @@ the last update.
 ### Live chart — `statistics.jsonLive`
 
 The live chart stores interval entries whose length is configurable in the adapter
-settings under the **Statistics** tab (`liveInterval`, 1–15 minutes, default 5 minutes).
+settings under the **Statistics** tab (`live chart interval`, 1–15 minutes, default 5 minutes).
 Energy deltas (kWh) are converted to average power values (kW) using the actual interval
 duration:
 
