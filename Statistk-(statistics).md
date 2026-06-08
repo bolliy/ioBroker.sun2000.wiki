@@ -205,9 +205,6 @@ The breakdown is configured via the state `statistics.dataDef.consumptionBreakdo
 (writeable, type `string`, role `json`).
 An energy meter reading in kWh is expected for the specified sourceID. Otherwise, the value must be adjusted using Gain.
 
-> **Note:** The state ID changed from `statistics.consumptionBreakdown` in older
-> versions to `statistics.dataDef.consumptionBreakdown`.
-
 Set it to a JSON array where each entry describes one sub-category:
 
 ```json
@@ -225,7 +222,7 @@ Set it to a JSON array where each entry describes one sub-category:
     "targetPath": "heatPump",
     "name": "Heat Pump",
     "color": "#3f51b5"
-	"type": "deltaReset"
+    "type": "deltaReset"
   }
 ]
 ```
@@ -472,7 +469,7 @@ Self-consumption are shown as lines on the right Y-axis.
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": { "top": 30, "left": "center" },
-  "tooltip": { "trigger": "axis", "formatter": "%%tooltipFormatter%%" },
+  "tooltip": { "trigger": "axis" },
   "grid": [{ "left": "8%", "right": "8%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
@@ -534,8 +531,7 @@ Smooth curves with a light area fill below each line.
   "legend": { "top": 30, "left": "center" },
   "tooltip": {
     "trigger": "axis",
-    "axisPointer": { "type": "cross" },
-    "formatter": "%%tooltipFormatter%%"
+    "axisPointer": { "type": "cross" }
   },
   "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
   "xAxis": [{
@@ -576,7 +572,7 @@ the live chart.
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": { "top": 30, "left": "center" },
-  "tooltip": { "trigger": "axis", "formatter": "%%tooltipFormatter%%" },
+  "tooltip": { "trigger": "axis" },
   "grid": [{ "left": "8%", "right": "4%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
@@ -618,7 +614,7 @@ useful for daily, monthly or annual charts.
   "animation": false,
   "title": { "text": "%%chartTitle%%", "left": "center" },
   "legend": { "top": 30, "left": "center" },
-  "tooltip": { "trigger": "axis", "formatter": "%%tooltipFormatter%%" },
+  "tooltip": { "trigger": "axis" },
   "grid": [{ "left": "8%", "right": "8%", "top": 80, "bottom": 60 }],
   "xAxis": [{
     "type": "category",
