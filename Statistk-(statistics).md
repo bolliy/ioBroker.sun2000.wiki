@@ -41,11 +41,16 @@ Both ratios are clamped to 0–100 % and available in all time-series states and
 Each level is built from the one below it:
 
 ```
-Raw data (collected.*)
-       ↓  every n minutes
+Modbus registers (inverter)
+       ↓  every high-refresh cycle (few seconds)
+ collected.sumDaily.*  ←  Riemann sums of instantaneous power
+       ↓  every 1–15 minutes (configurable, default 5 min)
  jsonLive  (kW average per interval, 48 h retention)
 
-Raw data (collected.*)
+Modbus registers (inverter)
+       ↓  every full hour
+ collected.*  (cumulative daily totals from inverter)
+       ↓  every full hour
  jsonHourly
        ↓  daily (aggregated from hourly)
  jsonDaily
@@ -71,7 +76,7 @@ After the update the following states appear under `sun2000.0.statistics.*`:
 
 | State | Content | Updated |
 | --- | --- | --- |
-| `statistics.jsonLive` | Rolling 48 h of 5-min average power (kW) | every 5 min |
+| `statistics.jsonLive` | Rolling 48 h of average power per interval (kW) | every 1–15 min (default 5 min) |
 | `statistics.jsonHourly` | Current and previous day, per full hour | every hour |
 | `statistics.jsonDaily` | Current year, per calendar day incl. live today | every hour |
 | `statistics.jsonWeekly` | Current year, per week (Mon–Sun) incl. live week | every hour |
@@ -100,8 +105,10 @@ the last update.
 
 ### Live chart — `statistics.jsonLive`
 
-The live chart stores n-minute interval entries. Energy deltas (kWh) are converted to
-average power values (kW) using the actual interval duration:
+The live chart stores interval entries whose length is configurable in the adapter
+settings under the **Statistics** tab (`liveInterval`, 1–15 minutes, default 5 minutes).
+Energy deltas (kWh) are converted to average power values (kW) using the actual interval
+duration:
 
 ```
 kW = ΔkWh × (3 600 000 ms / Δt ms)
@@ -109,6 +116,40 @@ kW = ΔkWh × (3 600 000 ms / Δt ms)
 
 SOC (%) and computed ratios (%) are kept as-is — no unit conversion is applied to them.
 Entries older than 48 hours are removed automatically at midnight.
+
+#### Why the live chart uses different data sources than the hourly chart
+
+The hourly and all higher-level charts read their energy values directly from the
+cumulative Modbus registers of the inverter (e.g. `battery.currentDayChargeCapacity`,
+`consumptionToday`). These registers are updated by the inverter itself, typically once
+per minute or even less frequently, and — particularly for **charge and discharge
+capacity** — the inverter often reports them in coarse steps of several hundred Wh at a
+time. At a 5-minute resolution this produces a staircase pattern that makes the live
+chart look inaccurate and choppy.
+
+To avoid this, the live chart uses **Riemann-sum based states** from the
+`collected.sumDaily.*` path instead:
+
+| Live chart source | Description |
+| --- | --- |
+| `collected.sumDaily.houseConsumption` | Riemann sum of load power (kW → kWh) |
+| `collected.sumDaily.inputPower` | Riemann sum of PV input power |
+| `collected.sumDaily.chargePower` | Riemann sum of battery charge power |
+| `collected.sumDaily.dischargePower` | Riemann sum of battery discharge power |
+| `collected.sumDaily.feed-inPower` | Riemann sum of grid feed-in power |
+| `collected.sumDaily.feed-outPower` | Riemann sum of grid feed-out power |
+| `collected.dailySolarYield` | Riemann sum of PV input power with efficiency loss |
+| `collected.dailyExternalYield` | Riemann sum of external power |
+| `collected.SOC` | Battery state of charge (direct, no Riemann sum) |
+
+These states are computed internally by the adapter on every **high-refresh cycle**
+(typically every few seconds) by numerically integrating the instantaneous power
+readings via the Riemann sum method. They therefore follow the actual power curve
+smoothly and continuously — even when the inverter's own cumulative registers have not
+yet been updated.
+
+The `collected.sumDaily.*` states reset automatically at midnight together with all
+other daily totals.
 
 ## Today summary — `statistics.jsonToday`
 
@@ -156,12 +197,13 @@ adapter. Simply point it at one of the `jsonOutput.*` states — no scripting re
 
 The consumption breakdown feature lets you split the total house consumption into
 user-defined sub-categories (e.g. washing machine, heat pump, EV charger) and display
-them as stacked bars in the lower panel of every chart.
+them as stacked bars in the lower panel of every chart. 
 
 ## Configuration
 
 The breakdown is configured via the state `statistics.dataDef.consumptionBreakdown`
 (writeable, type `string`, role `json`).
+An energy meter reading in kWh is expected for the specified sourceID. Otherwise, the value must be adjusted using Gain.
 
 > **Note:** The state ID changed from `statistics.consumptionBreakdown` in older
 > versions to `statistics.dataDef.consumptionBreakdown`.
@@ -182,8 +224,8 @@ Set it to a JSON array where each entry describes one sub-category:
     "sourceId": "0_userdata.0.heatpump.energyToday",
     "targetPath": "heatPump",
     "name": "Heat Pump",
-    "color": "#3f51b5",
-    "type": "deltaReset"
+    "color": "#3f51b5"
+	"type": "deltaReset"
   }
 ]
 ```
@@ -235,7 +277,7 @@ Each chart type has its own template and output state:
 
 | Template state | Output state | Updated |
 | --- | --- | --- |
-| `statistics.flexCharts.template.live` | `statistics.flexCharts.jsonOutput.live` | every 5 min |
+| `statistics.flexCharts.template.live` | `statistics.flexCharts.jsonOutput.live` | every 1–15 min (default 5 min) |
 | `statistics.flexCharts.template.hourly` | `statistics.flexCharts.jsonOutput.hourly` | every hour |
 | `statistics.flexCharts.template.daily` | `statistics.flexCharts.jsonOutput.daily` | every hour |
 | `statistics.flexCharts.template.weekly` | `statistics.flexCharts.jsonOutput.weekly` | every hour |
