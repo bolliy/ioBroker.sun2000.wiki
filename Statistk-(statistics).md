@@ -317,17 +317,21 @@ The URL pattern is:
 ```
 http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=[state-id]
 ```
+## Event-triggered chart refresh (SSE)
+
+Add **&sse** to any chart URL to enable automatic chart updates via [Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events). The browser keeps a persistent connection to the server and updates the chart in place whenever the source data changes — no page reload, no polling interval needed.
+
 
 ### Examples
 
 | Chart | URL |
 | --- | --- |
-| Live | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.live` |
-| Hourly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.hourly` |
-| Daily | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.daily` |
-| Weekly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.weekly` |
-| Monthly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.monthly` |
-| Annual | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.annual` |
+| Live | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.live&sse` |
+| Hourly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.hourly&sse` |
+| Daily | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.daily&sse` |
+| Weekly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.weekly&sse` |
+| Monthly | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.monthly&sse` |
+| Annual | `http://[ioBroker-ip]:8082/flexcharts/echarts.html?source=state&id=sun2000.0.statistics.flexCharts.jsonOutput.annual&sse` |
 
 Replace `[ioBroker-ip]` with the IP address or hostname of your ioBroker instance
 and `sun2000.0` with your actual adapter instance if it differs.
