@@ -1,8 +1,8 @@
 **Update von node**
 
-Vom sun2000 Adapter werden nur noch **node.js Version 20.x** und höher unterstützt! 
+Vom sun2000 Adapter werden nur noch **node.js Version 22.x** und höher unterstützt! 
 
-Wer also noch iobroker mit node 18.x betreibt, sollte bald handeln.
+Wer also noch iobroker mit node 20.x betreibt, sollte bald handeln.
 Das node-update wurde nun unter iobroker deutlich vereinfacht. 
 
 **Bitte unbedingt vorher ein Backup erstellen.**
