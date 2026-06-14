@@ -4,7 +4,7 @@
 # Statistics
 
 The statistics module automatically builds structured time-series datasets from the raw
-inverter data — live (5-min), hourly, daily, weekly, monthly and yearly — and stores
+inverter data — live (1-15 min), hourly, daily, weekly, monthly and yearly — and stores
 them as JSON states in ioBroker. Previously, this kind of analysis required setting up
 ioBroker.history, InfluxDB or SQL and writing custom queries manually. The statistics
 module handles aggregation, delta calculation and data retention fully automatically in
