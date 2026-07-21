@@ -54,12 +54,12 @@ Behind the scenes, the adapter converts this JSON into the 43-word register bloc
 
 #### Prerequisites
 
-- **A battery must be present** (`numberBatteryUnits() > 0`).
+- **A battery must be present** 
 - The device's working mode register must be set to **TOU mode (value 5)**:
   - EMMA: `battery.ESSControlMode` (reg. `40000`)
   - Inverter: `battery.workingModeSettings` (reg. `47086`)
 
-If this working mode is not already `5` and the adapter setting **"transfer default TOU"** (`adapter.settings.cb.tou`) is enabled, the adapter automatically writes a default 24/7 charging window on first initialization, so the TOU state is not left empty.
+If this working mode is not already `5` and the adapter setting **"transfer default TOU"** is enabled, the adapter automatically writes a default 24/7 charging window on first initialization, so the TOU state is not left empty.
 
 #### Initial read-back (EMMA only)
 
