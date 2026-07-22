@@ -37,6 +37,7 @@ If your installation contains a battery, you should be interested the following 
 * [`Force charge discharge battery`](https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)): Forced charge/discharge is usually used to test the battery connected to an inverter. Normally it is not recommended to perform forced charging/discharging. 
 
 * [`Time of Use Control`](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)): Update the time-of-use (TOU) periods of a battery
+* [`Surplus Power Control`](https://github.com/bolliy/ioBroker.sun2000/wiki/%C3%9Cberschuss-(surplus)): Calculate what proportion of your self-generated solar energy is available to supply the household—instead of being fed into the grid.
 
 ##
 
