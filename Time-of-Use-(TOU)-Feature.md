@@ -22,8 +22,8 @@ The state accepts a JSON array of up to **14 segments**. Each segment looks like
 ```
 
 - `start` / `end` — `HH:MM`, 24h format. `start` must be before `end`.
-- `mode` — `"charge"` or `"discharge"` (German `"laden"` / `"entladen"` are also accepted).
-- `days` — any combination of weekdays. Both English (`Mon`, `Tue`, …, `Sun`, `Monday`, …) and German (`Mo`, `Di`, …, `So`, `Montag`, …) names are accepted.
+- `mode` — `"charge"` or `"discharge"` 
+- `days` — any combination of weekdays. Both English (`Mon`, `Tue`, …, `Sun`, `Monday`, …) 
 
 Behind the scenes, the adapter converts this JSON into the 43-word register block Huawei expects (1 count word + 14 × 3 words: start-minutes, end-minutes, and a packed byte containing the charge/discharge flag + day bitmask).
 
