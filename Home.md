@@ -16,6 +16,10 @@ The adapter can then be [configured](https://github.com/bolliy/ioBroker.sun2000/
 
 You certainly want to visualize your energy production and consumption. Get inspired with [example visualizations](https://github.com/bolliy/ioBroker.sun2000/blob/main/docs/vis.md).
 
+This section describes how to integrate impressive yield or consumption [statistics](https://github.com/bolliy/ioBroker.sun2000/wiki/Statistk-(statistics))
+ data as charts into your visualization (VIS). 
+
+
 ## Device Integrations
 * Huawei [`Emma`](https://github.com/bolliy/ioBroker.sun2000/wiki/Emma): An energy management assistant that integrates Monitoring, communication and energy management.
 * Huawei [`SmartLogger`](https://github.com/bolliy/ioBroker.sun2000/wiki/SmartLogger): Monitors and manages the PV power system. The adapter saves the collected data in the same way as it does when read out the inverter directly.
