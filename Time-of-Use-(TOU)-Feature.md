@@ -27,19 +27,6 @@ The state accepts a JSON array of up to **14 segments**. Each segment looks like
 
 Behind the scenes, the adapter converts this JSON into the 43-word register block Huawei expects (1 count word + 14 × 3 words: start-minutes, end-minutes, and a packed byte containing the charge/discharge flag + day bitmask).
 
-#### Prerequisites
-
-- **A battery must be present** (`numberBatteryUnits() > 0`).
-- The device's working mode register must be set to **TOU mode (value 5)**:
-  - EMMA: `battery.ESSControlMode` (reg. `40000`)
-  - Inverter: `battery.workingModeSettings` (reg. `47086`)
-
-If this working mode is not already `5` and the adapter setting **"transfer default TOU"** (`adapter.settings.cb.tou`) is enabled, the adapter automatically writes a default 24/7 charging window on first initialization, so the TOU state is not left empty.
-
-#### Initial read-back (EMMA only)
-
-On startup, the EMMA driver reads the current TOU configuration directly from register `40004` and converts it back into the JSON representation, pre-filling the state — but only if the state is still empty (`null`, `""`, or `"[]"`), so an already pending user edit is never overwritten.
-
 #### Writing a new schedule
 
 Simply write a new JSON array (with `ack: false`) to the state. The adapter validates it and only writes to the device if the format is valid:
