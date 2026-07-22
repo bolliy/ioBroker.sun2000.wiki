@@ -1,39 +1,14 @@
 
-
 ### Time of Use (TOU) – Battery Charge/Discharge Scheduling
 
 The adapter supports Huawei's **Time of Use (TOU)** feature, which lets you define fixed time windows during which the battery should either **charge** or **discharge**. This is useful for dynamic electricity tariffs (e.g. Tibber), where you want to force charging during cheap hours and discharging during expensive ones.
 
 TOU is supported for **both** device types:
 
-|
- Device 
-|
- Modbus register 
-|
- State ID 
-|
-|
----
-|
----
-|
----
-|
-|
- EMMA 
-|
-`40004`
-|
-`emma.control.battery.tou.chargeDischargeTimeWindows`
-|
-|
- SUN2000 Inverter (with battery) 
-|
-`47255`
-|
-`sun2000.<inverterIndex>.control.battery.tou.chargeDischargeTimeWindows`
-|
+| Device | Modbus register | State ID |
+|---|---|---|
+| EMMA | `40004` | `emma.control.battery.tou.chargeDischargeTimeWindows` |
+| SUN2000 Inverter (with battery) | `47255` | `sun2000.<inverterIndex>.control.battery.tou.chargeDischargeTimeWindows` |
 
 #### JSON format
 
@@ -54,12 +29,12 @@ Behind the scenes, the adapter converts this JSON into the 43-word register bloc
 
 #### Prerequisites
 
-- **A battery must be present** 
+- **A battery must be present** (`numberBatteryUnits() > 0`).
 - The device's working mode register must be set to **TOU mode (value 5)**:
   - EMMA: `battery.ESSControlMode` (reg. `40000`)
   - Inverter: `battery.workingModeSettings` (reg. `47086`)
 
-If this working mode is not already `5` and the adapter setting **"transfer default TOU"** is enabled, the adapter automatically writes a default 24/7 charging window on first initialization, so the TOU state is not left empty.
+If this working mode is not already `5` and the adapter setting **"transfer default TOU"** (`adapter.settings.cb.tou`) is enabled, the adapter automatically writes a default 24/7 charging window on first initialization, so the TOU state is not left empty.
 
 #### Initial read-back (EMMA only)
 
