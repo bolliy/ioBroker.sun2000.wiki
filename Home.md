@@ -32,6 +32,8 @@ If your installation contains a battery, you should be interested the following 
 * [`Battery charge control`](https://github.com/bolliy/ioBroker.sun2000/wiki/Battery-control): The battery charging mode of Huawei LUNA2000 batteries can be controlled. Here you can activate and deactivate the battery charging mode to "charging from grid”. In addition, the charging capacity and charging power can be adjusted.
 * [`Force charge discharge battery`](https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)): Forced charge/discharge is usually used to test the battery connected to an inverter. Normally it is not recommended to perform forced charging/discharging. 
 
+* [Time of Use Control](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)): update the time-of-use (TOU) periods of a battery
+
 ##
 
 For further information, please feel free to take a look at the other wiki pages.
