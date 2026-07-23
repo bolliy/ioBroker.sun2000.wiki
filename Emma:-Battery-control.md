@@ -42,7 +42,7 @@ sun2000.0 2025-10-10 07:18:34.037 info Connected Modbus TCP to x.x.x.:502
 sun2000.0 2025-10-10 07:18:28.942 info Open Connection... 
 ```
 > [!NOTE]
-> Ab der Version 2.6.0 wird die Erfassung der Time of Use (TOU)-Funktion unterstützt. Damit lassen sich feste Zeitfenster definieren, in denen der Akku entweder geladen oder entladen werden soll.
+> Alternativ kann ab der Version 2.6.0 die Erfassung der Time of Use (TOU)-Funktion genutzt werden. Damit lassen sich feste Zeitfenster definieren, in denen der Akku entweder geladen oder entladen werden soll.
 >
 >https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)
 
