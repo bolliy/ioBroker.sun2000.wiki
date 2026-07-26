@@ -68,10 +68,6 @@ Quelle: https://support.huawei.com/enterprise/en/doc/EDOC1100167258/e85f8ed5/set
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-der-Batterie-(Force-charge-discharge-battery)
 
-## Verarbeitung der Sollwerte durch den Adapter
-
-https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
-
 ---
 ## Batteriesteuerung über Emma
 
@@ -118,6 +114,12 @@ Nach ca. 1–2 Minuten sollte der Speicher aus dem Netz geladen werden.
 ### Laden über TOU wieder beenden
 
 `sun2000.0.emma.control.battery.ESSControlMode` : 2 (maximaler Eigenverbrauch)
+
+---
+## Verarbeitung der Sollwerte durch den Adapter
+
+https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
+
 
 
 
