@@ -90,7 +90,7 @@ muss zunächst in der Huawei-App **"Von AC-Seite laden"** aktiviert werden — d
 gibt es aktuell (noch) kein eigenes Modbus-Register. Eine Anleitung dazu findet
 sich hier: <https://pvvis.de/know-how-huawei-ac-laden/>
 
-Ist das erledigt, steht für das Laden aus dem Netz über die Emma der **TOU-Modus
+Ist das erledigt, steht für das Laden bzw. Entladen aus bzw. in das Netz über die Emma der **TOU-Modus
 (Time of Use)** zur Verfügung.
 
 ### TOU aktivieren (Adapterkonfiguration)
