@@ -95,12 +95,6 @@ sich hier: <https://pvvis.de/know-how-huawei-ac-laden/>
 Ist das erledigt, steht für das Laden aus dem Netz über die Emma der **TOU-Modus
 (Time of Use)** zur Verfügung.
 
-### Alle laufenden Ladevorgänge zunächst stoppen
-
-`sun2000.0.inverter.0.control.battery.forcibleChargeOrDischarge` : 0 (stoppen, falls zuvor genutzt)
-
-`sun2000.0.emma.control.battery.ESSControlMode` : 2 (maximaler Eigenverbrauch)
-
 ### TOU aktivieren (Adapterkonfiguration)
 
 In der Adapterkonfiguration unter dem Reiter **"Energy Control"** die Option
@@ -109,6 +103,11 @@ Im Log sollte anschließend u. a. erscheinen:
 
 `emma control: The default TOU setting are transferred`
 `emma control: service queue initialized`
+
+> Die individuellen Lade-/Entlade-Zeitfenster des TOU-Modus lassen sich
+> darüber hinaus feingranular über
+> `sun2000.0.emma.control.battery.tou.chargeDischargeTimeWindows` konfigurieren
+> — siehe [Time of Use control (TOU)](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)).
 
 ### Laden über TOU starten
 
@@ -121,11 +120,6 @@ Nach ca. 1–2 Minuten sollte der Speicher aus dem Netz geladen werden.
 ### Laden über TOU wieder beenden
 
 `sun2000.0.emma.control.battery.ESSControlMode` : 2 (maximaler Eigenverbrauch)
-
-> Die individuellen Lade-/Entlade-Zeitfenster des TOU-Modus lassen sich
-> darüber hinaus feingranular über
-> `sun2000.0.emma.control.battery.tou.chargeDischargeTimeWindows` konfigurieren
-> — siehe [Time of Use control (TOU)](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)).
 
 
 
