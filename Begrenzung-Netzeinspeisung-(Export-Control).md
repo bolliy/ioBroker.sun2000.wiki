@@ -15,6 +15,7 @@ Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Ver
 ### Reduzierte Einspeiseleistung kW (Power limited grid connection kW)
 
 `sun2000.0.inverter.0.control.grid.activePowerControlMode` = 6
+
 `sun2000.0.inverter.0.control.grid.maximumFeedGridPower` = 2 (2 kW)
 
 ### Reduzierte Einspeiseleistung % (Power limited grid connection %)
