@@ -1,7 +1,5 @@
-> [!NOTE]
-> This description is only valid when using an **SDongle**
->
-## Batteriesteuerung über Emma
+
+## Batteriesteuerung über sDongle
 
 ## Beispiel Szenarien
 Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
