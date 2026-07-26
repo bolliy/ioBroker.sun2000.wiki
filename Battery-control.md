@@ -1,8 +1,9 @@
 > [!NOTE]
 > This description is only valid when using an **SDongle**
 >
+## Batteriesteuerung über Emma
 
-# Beispiel Szenarien
+## Beispiel Szenarien
 Ich möchte anhand einiger Beispiele die Möglichkeiten aufzeigen.
 
 Über den Pfad `sun2000.0.inverter.x.control.battery` gelangt man zu den Einstellwerten (Sollwerte). Das `x` steht für den index des Wechselrichtes (0..4).
