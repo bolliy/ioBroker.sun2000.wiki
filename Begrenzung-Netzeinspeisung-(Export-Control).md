@@ -1,8 +1,7 @@
 
-> **Hinweis**
-> Diese Beschreibung gilt für die Nutzung eines **SDongle**. Für Anlagen mit **Emma** siehe den eigenen Abschnitt weiter unten.
-
 ## Einspeisebegrenzung (Export Limitation)
+
+## Einspeisebegrenzung über sDongle
 
 Über die Funktion Export control kann die Netzeinspeisung begrenzt oder unterbunden werden.
 Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Verfügung.
