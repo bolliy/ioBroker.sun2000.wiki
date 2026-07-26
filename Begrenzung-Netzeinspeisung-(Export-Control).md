@@ -21,6 +21,7 @@ Diese Funktion steht allerdings den SmartLogger NutzerInnen (noch) nicht zur Ver
 ### Reduzierte Einspeiseleistung % (Power limited grid connection %)
 
 `sun2000.0.inverter.0.control.grid.activePowerControlMode` = 7
+
 `sun2000.0.inverter.0.control.grid.maximumFeedGridPower_percent` = 70 (70 %)
 
 ## Keine Einspeisebegrenzung (no Export Limitation)
