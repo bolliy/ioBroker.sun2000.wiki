@@ -238,6 +238,15 @@ Set it to a JSON array where each entry describes one sub-category:
 | `color` | — | auto | Hex color for the chart series |
 | `type` | — | `delta` | `deltaReset` \| `delta` \| `level` — see [Daily values](#daily-values) below for reset behavior |
 
+Reset behavior depends on the entry's `type`:
+
+- `deltaReset`: if the initial value falls significantly below the last determined
+  value (e.g., because a daily value is used instead of a cumulative counter), a
+  counter reset is assumed, and the current raw value is used as the daily value.
+- `delta`: no reset detection; the value is simply `current − baseline`, clamped to 0.
+  Use this type for true lifetime/cumulative counters.
+- `level`: unaffected, always the current value (no baseline, no delta).
+
 `targetPath` must not collide with any built-in stat name (`consumption`, `solarYield`,
 `gridExport`, etc.).
 
@@ -257,15 +266,6 @@ The baseline is captured shortly before midnight (same mechanism used for
 `collected.gridExportStart` / `collected.gridImportStart`). If an entry is added at
 runtime, its baseline is set to the current value on first use, so today's value starts
 at 0 instead of jumping to the full lifetime counter value.
-
-Reset behavior depends on the entry's `type`:
-
-- `deltaReset`: if the initial value falls significantly below the last determined
-  value (e.g., because a daily value is used instead of a cumulative counter), a
-  counter reset is assumed, and the current raw value is used as the daily value.
-- `delta`: no reset detection; the value is simply `current − baseline`, clamped to 0.
-  Use this type for true lifetime/cumulative counters.
-- `level`: unaffected, always the current value (no baseline, no delta).
 
 ## How it works in the chart
 
