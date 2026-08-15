@@ -236,10 +236,36 @@ Set it to a JSON array where each entry describes one sub-category:
 | `name` | ✅ | — | Series label shown in the chart legend |
 | `gain` | — | `1` | Divisor applied to the raw state value (e.g. `1000` to convert Wh → kWh) |
 | `color` | — | auto | Hex color for the chart series |
-| `type` | — | `delta` | `deltaReset` \| `delta` \| `level` |
+| `type` | — | `delta` | `deltaReset` \| `delta` \| `level` — see [Daily values](#daily-values) below for reset behavior |
 
 `targetPath` must not collide with any built-in stat name (`consumption`, `solarYield`,
 `gridExport`, etc.).
+
+### Daily values
+
+Each breakdown entry's daily value (used in `statistics.jsonToday` and as the basis
+for the hourly/daily/weekly/monthly/annual charts) is computed as a **delta since the
+start of the current day**, not as the raw value of `sourceId`.
+
+For this, the adapter keeps an internal day-start baseline per entry:
+
+| State | Description |
+| --- | --- |
+| `statistics.consumptionBreakdownDayStart` | Internal JSON, `{ targetPath: baselineValue, ... }` — do not edit manually |
+
+The baseline is captured shortly before midnight (same mechanism used for
+`collected.gridExportStart` / `collected.gridImportStart`). If an entry is added at
+runtime, its baseline is set to the current value on first use, so today's value starts
+at 0 instead of jumping to the full lifetime counter value.
+
+Reset behavior depends on the entry's `type`:
+
+- `deltaReset`: if the initial value falls significantly below the last determined
+  value (e.g., because a daily value is used instead of a cumulative counter), a
+  counter reset is assumed, and the current raw value is used as the daily value.
+- `delta`: no reset detection; the value is simply `current − baseline`, clamped to 0.
+  Use this type for true lifetime/cumulative counters.
+- `level`: unaffected, always the current value (no baseline, no delta).
 
 ## How it works in the chart
 
@@ -249,6 +275,33 @@ Set it to a JSON array where each entry describes one sub-category:
   breakdown values, so the stacked total always equals the measured house consumption.
 - A breakdown placeholder `"%%targetPath%%"` is available in custom templates for every
   configured entry.
+
+### The `baseValue` field
+
+Wherever a breakdown reduces the `consumption` value (see [Daily values](#daily-values)
+above), the entry also carries a `baseValue` field alongside `value`:
+
+```json
+"consumption": {
+  "value": 3.20,
+  "baseValue": 5.10,
+  "unit": "kWh"
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `baseValue` | The actual, total house consumption as measured — **before** any breakdown entries are subtracted |
+| `value` | The **remainder** after subtracting all configured breakdown values (`baseValue - sum(breakdown values)`, clamped to 0) |
+
+`baseValue` is always present as soon as `consumption` is calculated, even if no
+breakdown entries are configured — in that case `baseValue` simply equals `value`.
+
+> **Note:** `baseValue` is only available in `statistics.jsonLive`, `statistics.jsonHourly`
+> and `statistics.jsonToday`, since these are calculated directly from the raw
+> `collected.*` states. The aggregated states (`jsonDaily`, `jsonWeekly`, `jsonMonthly`,
+> `jsonAnnual`) sum up the already-reduced `value` field from their source entries and
+> therefore do **not** carry a `baseValue`.
 
 ---
 
