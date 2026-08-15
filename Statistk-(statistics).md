@@ -161,7 +161,7 @@ cycle (not just hourly).
 ```json
 {
   "solarYield":        { "value": 8.42,  "unit": "kWh" },
-  "consumption":       { "value": 5.10,  "unit": "kWh" },
+  "consumption":       { "value": 5.10,  "unit": "kWh", "baseValue": 5.10 },
   "gridExport":        { "value": 3.91,  "unit": "kWh" },
   "gridImport":        { "value": 0.59,  "unit": "kWh" },
   "chargeCapacity":    { "value": 2.10,  "unit": "kWh" },
