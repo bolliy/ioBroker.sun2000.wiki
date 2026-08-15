@@ -267,15 +267,6 @@ Reset behavior depends on the entry's `type`:
   Use this type for true lifetime/cumulative counters.
 - `level`: unaffected, always the current value (no baseline, no delta).
 
-## How it works in the chart
-
-- Each breakdown entry is rendered as a **stacked bar** in the lower consumption panel
-  (stack group `consumptionBreakdown`), alongside the `Consumption` remainder bar.
-- The `Consumption` bar automatically shows the **remainder** after subtracting all
-  breakdown values, so the stacked total always equals the measured house consumption.
-- A breakdown placeholder `"%%targetPath%%"` is available in custom templates for every
-  configured entry.
-
 ### The `baseValue` field
 
 Wherever a breakdown reduces the `consumption` value (see [Daily values](#daily-values)
@@ -302,6 +293,15 @@ breakdown entries are configured — in that case `baseValue` simply equals `val
 > `collected.*` states. The aggregated states (`jsonDaily`, `jsonWeekly`, `jsonMonthly`,
 > `jsonAnnual`) sum up the already-reduced `value` field from their source entries and
 > therefore do **not** carry a `baseValue`.
+
+## How it works in the chart
+
+- Each breakdown entry is rendered as a **stacked bar** in the lower consumption panel
+  (stack group `consumptionBreakdown`), alongside the `Consumption` remainder bar.
+- The `Consumption` bar automatically shows the **remainder** after subtracting all
+  breakdown values, so the stacked total always equals the measured house consumption.
+- A breakdown placeholder `"%%targetPath%%"` is available in custom templates for every
+  configured entry.
 
 ---
 
