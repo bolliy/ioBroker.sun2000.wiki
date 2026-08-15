@@ -288,12 +288,6 @@ above), the entry also carries a `baseValue` field alongside `value`:
 `baseValue` is always present as soon as `consumption` is calculated, even if no
 breakdown entries are configured — in that case `baseValue` simply equals `value`.
 
-> **Note:** `baseValue` is only available in `statistics.jsonLive`, `statistics.jsonHourly`
-> and `statistics.jsonToday`, since these are calculated directly from the raw
-> `collected.*` states. The aggregated states (`jsonDaily`, `jsonWeekly`, `jsonMonthly`,
-> `jsonAnnual`) sum up the already-reduced `value` field from their source entries and
-> therefore do **not** carry a `baseValue`.
-
 ## How it works in the chart
 
 - Each breakdown entry is rendered as a **stacked bar** in the lower consumption panel
