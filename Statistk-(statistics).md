@@ -288,6 +288,21 @@ above), the entry also carries a `baseValue` field alongside `value`:
 `baseValue` is always present as soon as `consumption` is calculated, even if no
 breakdown entries are configured — in that case `baseValue` simply equals `value`.
 
+> **Note:** `baseValue` was introduced in a later adapter version ( > 2.6.0 ) than `consumption`
+> itself. Aggregated states (`jsonDaily`, `jsonWeekly`, `jsonMonthly`, `jsonAnnual`)
+> are built by summing the `baseValue` of their underlying source entries
+> (`jsonHourly` → `jsonDaily` → `jsonWeekly`/`jsonMonthly` → `jsonAnnual`). Entries that
+> were already calculated **before** the update do not have a `baseValue` yet, so it
+> will be missing (`undefined`) for those historical periods. Only periods calculated
+> **after** the update carries the field. This gap closes automatically over time:
+> - `jsonHourly` / `jsonLive` — immediately, from the first calculation after the update
+> - `jsonDaily` — from the next full day after the update
+> - `jsonWeekly` / `jsonMonthly` — from the next full week / month after the update
+> - `jsonAnnual` — from the next full year after the update
+>
+> If a consumer of these states relies on `baseValue`, it should treat a missing field
+> as "unknown" rather than `0`, and fall back to `value` for older periods.
+
 ## How it works in the chart
 
 - Each breakdown entry is rendered as a **stacked bar** in the lower consumption panel
