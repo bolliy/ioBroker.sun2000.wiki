@@ -1,4 +1,3 @@
-
 ## Batteriesteuerung über sDongle
 
 ## Beispiel Szenarien
