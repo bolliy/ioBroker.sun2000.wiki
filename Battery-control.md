@@ -17,9 +17,9 @@ Alle hier vorgestellten Einstellungen können nur ausgeführt werden, sofern sic
 ## Laden des Speichers über dynamische Stromtarife
 Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Strompreise (zum Beispiel nachts, wenn die Nachfrage gering ist) kann der Nutzer Geld sparen. 
 
-Zuerst muss über den Konfigurationstab "**Battery control**" die Checkbox `Create default TOU settings` aktiviert werden. Sofern der "workingModeSettings" auf "2" eingestellt ist, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen wird.
+über den Reiter "**Battery control**" wird die Checkbox `Create default TOU settings` aktiviert. Sofern der "workingModeSettings" auf "2" eingestellt ist, wird ein einfacher TOU (Time of use) Zeitplan erstellt und zu den Wechselrichtern mit angeschlossenem Speicher übertragen. Der Zeitplan sieht vor, dass zu jeder Zeit Energie aus dem öffentlichen Netz geladen wird.
 > Die individuellen Lade-/Entlade-Zeitfenster des TOU-Modus lassen sich
-> darüber hinaus feingranular über
+> alternativ feingranular über
 > `sun2000.<index>.control.battery.tou.chargeDischargeTimeWindows` konfigurieren
 > — siehe [Time of Use control (TOU)](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)).
 Aktiviert wird dieser TOU-Zeitplan erst durch den "workingModeSettings" : "5". 
