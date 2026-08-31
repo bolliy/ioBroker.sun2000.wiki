@@ -22,7 +22,8 @@ Durch das Laden des Hausspeichers oder des Elektroautos in Zeiten niedriger Stro
 > feingranular über
 > `sun2000.<index>.control.battery.tou.chargeDischargeTimeWindows` konfigurieren
 > — siehe [Time of Use control (TOU)](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)).
-Aktiviert wird dieser TOU-Zeitplan erst durch den "workingModeSettings" : "5". 
+
+Aktiviert wird dieser TOU-Zeitplan durch den "workingModeSettings" : "5". 
 
 `sun2000.0.inverter.x.control.battery.chargeFromGridFunction` : true
 
