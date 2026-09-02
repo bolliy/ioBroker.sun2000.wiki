@@ -74,4 +74,3 @@ https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-d
 ## Verarbeitung der Sollwerte durch den Adapter
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
-
