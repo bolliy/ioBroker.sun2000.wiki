@@ -126,10 +126,3 @@ https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
 
-
-
-
-
-
-
- 
