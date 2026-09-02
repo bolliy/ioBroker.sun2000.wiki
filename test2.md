@@ -68,14 +68,6 @@ https://github.com/bolliy/ioBroker.sun2000/wiki/Erzwungenes-Laden-und-Entladen-d
 ---
 ## Batteriesteuerung über Emma
 
-> Hinweis: Dieser Abschnitt gilt für Anlagen mit einer **Emma** statt eines
-> SDongle. Der Einstiegspunkt für die Sollwerte ist hier
-> `sun2000.0.emma.control.battery` statt `sun2000.0.inverter.x.control.battery`.
->
-> Hintergrund zu den Zusammenhängen in FusionSolar:
-> <https://support.huawei.com/enterprise/de/doc/EDOC1100312274/10ccd671/battery-control>
-> und <https://support.huawei.com/enterprise/de/doc/EDOC1100338827/91f05cd6>
-
 ### Voraussetzung: Laden von der AC-Seite aktivieren
 
 Damit die Batterie überhaupt aus dem öffentlichen Netz geladen werden kann,
