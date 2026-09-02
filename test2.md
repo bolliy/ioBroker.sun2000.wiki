@@ -87,11 +87,6 @@ Im Log sollte anschließend u. a. erscheinen:
 `emma control: The default TOU setting are transferred`
 `emma control: service queue initialized`
 
-> Die individuellen Lade-/Entlade-Zeitfenster des TOU-Modus lassen sich
-> darüber hinaus feingranular über
-> `sun2000.0.emma.control.battery.tou.chargeDischargeTimeWindows` konfigurieren
-> — siehe [Time of Use control (TOU)](https://github.com/bolliy/ioBroker.sun2000/wiki/Time-of-Use-control-(TOU)).
-
 ### Laden über TOU starten
 
 `sun2000.0.emma.control.battery.ESSControlMode` : 5 (TOU – Time of Use)
