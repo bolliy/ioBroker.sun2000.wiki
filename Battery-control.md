@@ -117,11 +117,7 @@ Nach ca. 1–2 Minuten sollte der Speicher aus dem Netz geladen werden.
 `sun2000.0.emma.control.battery.ESSControlMode` : 2 (maximaler Eigenverbrauch)
 
 ---
-## Verarbeitung der Sollwerte durch den Adapter
 
-https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
-
----
 ## Verarbeitung der Sollwerte durch den Adapter
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
