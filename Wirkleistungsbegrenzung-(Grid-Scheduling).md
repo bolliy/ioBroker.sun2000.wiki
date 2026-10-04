@@ -10,8 +10,10 @@ In certain cases, grid operators may (or must) specify how much power a PV syste
 - Systems without a smart metering system or control box, where the limit is set permanently in the inverter
 - Grid connection requirements (e.g. VDE-AR-N 4105) or legal obligations (e.g. EEG in Germany)
 
-> **Important notice:** The limitation is usually based on **legal or regulatory requirements** and on the conditions of your grid operator. The value that applies to you is stated in your registration / grid connection confirmation. Changing or removing the limit without agreement may have consequences (e.g. loss of the feed-in tariff or shutdown of the system). If in doubt, ask your grid operator or installer. This is not legal advice.
->
+> [!NOTE]
+**Important notice:** The limitation is usually based on **legal or regulatory requirements** and on the conditions of your grid operator. The value that applies to you is stated in your registration / grid connection confirmation. Changing or removing the limit without agreement may have consequences (e.g. loss of the feed-in tariff or shutdown of the system). If in doubt, ask your grid operator or installer. This is not legal advice.
+
+>[!NOTE]
 > **Wichtiger Hinweis:** Die Begrenzung beruht in der Regel auf **gesetzlichen bzw. regulatorischen Vorgaben** und den Bedingungen deines Netzbetreibers. Der Wert, der bei dir gilt, steht in der Anmeldung/Netzanschlusszusage. Eine Änderung oder Aufhebung der Begrenzung ohne Absprache kann Folgen haben (z. B. Verlust der Einspeisevergütung oder Anlagenabschaltung). Im Zweifel beim Netzbetreiber oder Installateur nachfragen. Dies ist keine Rechtsberatung.
 
 Since the values are normally set **only once**, no script example is provided here.
