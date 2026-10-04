@@ -21,7 +21,7 @@ Since the values are normally set **only once**, no script example is provided h
 ## Difference to feed-in limitation
 
 - `grid.scheduling.*` : limits the **output power of the inverter**, regardless of household consumption
-- `grid.maximumFeedGridPower` / `grid.activePowerControlMode` : limits the **feed-in at the grid connection point** (household consumption is taken into account, requires a meter)
+- `grid.maximumFeedGridPower` / `grid.activePowerControlMode` : limits the [feed-in at the grid connection point](https://github.com/bolliy/ioBroker.sun2000/wiki/Begrenzung-Netzeinspeisung-(Export-Control)) (household consumption is taken into account, requires a meter)
 
 Which variant is permitted or required depends on the requirements of your grid operator.
 
