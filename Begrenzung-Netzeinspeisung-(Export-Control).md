@@ -32,8 +32,6 @@ The setpoints can be found under the path `sun2000.0.inverter.0.control.grid`.
 
 ## Export limitation via Emma
 
-*(new — added once [issue #285](https://github.com/bolliy/ioBroker.sun2000/issues/285) has been implemented; please check the changelog for the exact adapter version)*
-
 If the system uses an **Emma** instead of an SDongle, dedicated Modbus registers are available for limiting the feed-in power at the grid connection point. These were added based on the SmartHEMS Modbus reference (firmware V100R025C00SPC115).
 
 These states are accessed under the path `sun2000.0.emma.control.grid.*` (instead of `inverter.0.control.grid.*`).
