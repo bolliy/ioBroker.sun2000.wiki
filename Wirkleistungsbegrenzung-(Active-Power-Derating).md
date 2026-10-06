@@ -62,6 +62,6 @@ Notes:
 
 ---
 
-## Verarbeitung der Sollwerte durch den Adapter
+## Processing of setpoints
 
 https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
