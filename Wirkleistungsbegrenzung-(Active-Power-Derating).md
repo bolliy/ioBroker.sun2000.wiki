@@ -59,3 +59,9 @@ Notes:
 - Only **one** of the two values should be used (percentage **or** watts)
 - The states are only writable if a meter is configured for the inverter (usually the master inverter)
 - With an EMMA or SmartGuard, the power setpoint may be overridden by the respective device; the feed-in limitation is configured there via `emma.control.grid.*`
+
+---
+
+## Verarbeitung der Sollwerte durch den Adapter
+
+https://github.com/bolliy/ioBroker.sun2000/wiki/Verarbeitung-der-Sollwerte
