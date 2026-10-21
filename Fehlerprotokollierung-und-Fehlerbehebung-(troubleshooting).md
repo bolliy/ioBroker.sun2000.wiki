@@ -25,7 +25,7 @@ Folgende Meldungen sind möglich:
 | Meldung (sinngemäß) | Bedeutung | Was tun? |
 |---|---|---|
 | `Can't read data from device! Please check the adapter configuration.` | Es konnten überhaupt keine Daten gelesen werden (`errno` 101). | IP-Adresse, Port und Modbus-IDs in der Adapterkonfiguration prüfen. Modbus TCP muss am Gerät freigeschaltet sein. |
-| `Please increase the polling interval in the adapter settings so that all data is read.` | Daten werden gelesen, aber nicht alle Register im eingestellten Intervall (`errno` 102). | Abfrageintervall in den Adaptereinstellungen erhöhen. |
+| `Please increase the polling interval in the adapter settings so that all data is read.` | Daten werden gelesen, aber nicht alle Register im eingestellten Intervall (`errno` 102). | Abfrageintervall in den Adaptereinstellungen erhöhen. Typisch bei veraltetem sDongle. | |
 | `Too many timeout errors occurred during Modbus communication.` | Die Timeout-Rate lag im letzten Fenster über 1 %. | Siehe Punkte 1–4 unten. Typisch für überlastete oder veraltete sDongle. |
 | `Too many other errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 %, es sind aber keine reinen Timeouts. | Firmwarestände prüfen, Modbus-Proxy verwenden. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
 | `Error rate of the Modbus communication is back to normal.` | Die Fehlerrate ist wieder unter dem Schwellwert. | Keine Aktion nötig. |
