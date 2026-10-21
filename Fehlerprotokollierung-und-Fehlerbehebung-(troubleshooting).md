@@ -31,7 +31,7 @@ Folgende Meldungen sind möglich:
 | `Error rate of the Modbus communication is back to normal.` | Die Fehlerrate ist wieder unter dem Schwellwert. | Keine Aktion nötig. |
 
 > [!NOTE]
-> Wenn ein Wechselrichter nicht mehr erreichbar ist (z. B. nachts oder bei Störungen), werden die Meldungen dieses Geräts zur Entlastung des Logs nur noch im Log-Level *debug* ausgegeben. Der Adapter weist darauf mit einer Info-Meldung hin und meldet sich wieder, sobald das Gerät erreichbar ist.
+> Wenn ein Wechselrichter nicht mehr erreichbar ist (z. B. im Standby), werden die Meldungen dieses Geräts zur Entlastung des Logs nur noch im Log-Level *debug* ausgegeben. Der Adapter weist darauf mit einer Info-Meldung hin und meldet sich wieder, sobald das Gerät erreichbar ist.
 
 ## Datenpunkt `sun2000.x.info.JSONhealth`
 
