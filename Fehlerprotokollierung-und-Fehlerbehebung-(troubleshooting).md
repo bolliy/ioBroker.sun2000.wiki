@@ -103,7 +103,7 @@ Bei `101` und `102` enthält das JSON zusätzlich Angaben zum betroffenen Regist
 
 ## Fehlerbehebung bei hoher Fehlerrate
 
-Der Adapter meldet sich bei hoher Fehlerrate automatisch. Du kannst aber auch selbst in `JSONhealth` nachsehen: Liegt der Anteil von `currentStat.errorRate` > 2%, beachte Folgendes. Beurteile den aktuellen Zustand am besten anhand von **`currentStat`**.
+Der Adapter meldet sich bei hoher Fehlerrate automatisch. Du kannst aber auch selbst in `JSONhealth` nachsehen: Liegt der Anteil von `errorRate` > 2%, beachte Folgendes. Beurteile den aktuellen Zustand am besten anhand von **`currentStat`**.
 
 1. Überprüfe, ob auf allen Geräteeinheiten außer auf dem SDongle (siehe Pkt. 4) die aktuelle Firmware läuft. Ansonsten kann es zu Funktionsstörungen zwischen den Geräteeinheiten kommen.
 Updateanleitung: https://photomate.zendesk.com/hc/en-gb/articles/5284293701149-Upgrade-firmware-of-SUN2000-Inverter-via-fusionsolar-app
