@@ -46,7 +46,7 @@ In diesem Datenpunkt wird alle 2 Minuten ein JSON („JavaScript Object Notation
     "stat": {
       "successSumCounter": 84395,
       "errorSumCounter": 850,
-      "errorRate": 1,
+      "errorRate": 0.01,
       "ETIMEDOUT": 115
     },
     "currentStat": {
