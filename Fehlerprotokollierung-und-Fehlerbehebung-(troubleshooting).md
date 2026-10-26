@@ -92,7 +92,7 @@ Eine Fehlerrate wird erst bewertet, wenn im Fenster mindestens 20 Abfragen statt
 | `errno` | Bedeutung |
 |---|---|
 | *(nicht vorhanden)* | Keine Probleme erkannt |
-| `1` | Keine Verbindung zum Gerät. Die Details der letzten Prüfung stehen in `detail`. |
+| `1` | Keine Verbindung zum Gerät. |
 | `2` | Interner Intervalfehler (Adapter wird neu gestartet) – erkennbar an der Eigenschaft `message`. |
 | `3` | Fehlerrate der Modbus-Kommunikation zu hoch. |
 | `101` | Es können keine Daten vom Gerät gelesen werden. Adapterkonfiguration prüfen. |
