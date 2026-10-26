@@ -13,7 +13,7 @@ Der Adapter überwacht die Modbus-Kommunikation selbstständig (Watchdog) und me
 
 ## Warnungen im Adapterlog
 
-Der Watchdog wertet den Zustand alle zwei Minuten aus. Damit das Log nicht mit gleichlautenden Meldungen überflutet wird, gilt seit der aktuellen Version:
+Der Watchdog wertet den Zustand alle zwei Minuten aus. Damit das Log nicht mit gleichlautenden Meldungen überflutet wird, gilt seit der Version 2.7.4:
 
 * Eine Warnung wird **nur bei einer Änderung** ausgegeben, also wenn ein Problem neu auftritt.
 * Besteht das Problem weiter, wird die Warnung höchstens **alle 30 Minuten** wiederholt.
@@ -26,7 +26,7 @@ Folgende Meldungen sind möglich:
 |---|---|---|
 | `Can't read data from device! Please check the adapter configuration.` | Es konnten überhaupt keine Daten gelesen werden (`errno` 101). | IP-Adresse, Port und Modbus-IDs in der Adapterkonfiguration prüfen. Modbus TCP muss am Gerät freigeschaltet sein. |
 | `Please increase the polling interval in the adapter settings so that all data is read.` | Daten werden gelesen, aber nicht alle Register im eingestellten Intervall (`errno` 102). | Abfrageintervall in den Adaptereinstellungen erhöhen. Typisch für veraltete sDongle. | |
-| `Too many other errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 % (`errno` 3). | Firmwarestände aller Geräteeinheiten prüfen, ggf. Modbus-Proxy verwenden. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
+| `Too many errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 % (`errno` 3). | Firmwarestände aller Geräteeinheiten prüfen, Modbus-Proxy bei konkurrierender modbus Zugriffe. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
 | `Error rate of the Modbus communication is back to normal.` | Die Fehlerrate ist wieder unter dem Schwellwert. | Keine Aktion nötig. |
 
 > [!NOTE]
@@ -105,7 +105,7 @@ Bei `101` und `102` enthält das JSON zusätzlich Angaben zum betroffenen Regist
 
 Der Adapter meldet sich bei hoher Fehlerrate automatisch. Du kannst aber auch selbst in `JSONhealth` nachsehen: Liegt der Anteil von `errorRate` > 2%, beachte Folgendes. Beurteile den aktuellen Zustand am besten anhand von **`currentStat`**.
 
-1. Überprüfe, ob auf allen Geräteeinheiten außer auf dem SDongle (siehe Pkt. 4) die aktuelle Firmware läuft. Ansonsten kann es zu Funktionsstörungen zwischen den Geräteeinheiten kommen.
+1. Überprüfe, ob auf allen Geräteeinheiten außer auf dem Smart Dongle (siehe Pkt. 4) die aktuelle Firmware läuft. Ansonsten kann es zu Funktionsstörungen zwischen den Geräteeinheiten kommen.
 Updateanleitung: https://photomate.zendesk.com/hc/en-gb/articles/5284293701149-Upgrade-firmware-of-SUN2000-Inverter-via-fusionsolar-app
 
 2. Die Huawei modbus Implementierung ist leider nicht multi-client-fähig. Es können also nicht mehrere modbus-clients gleichzeitig auf die modbus-Schnittstelle zugreifen.
@@ -116,5 +116,7 @@ Siehe: https://github.com/bolliy/ioBroker.sun2000/wiki/Modbus-Proxy
 
 4. Sofern ein älterer sDongle eingesetzt wird, ist folgendes zu beachten. sDongle Hardware mit der **STM32F427 CPU** können nur ohne Timeout-Fehler mit einer Firmware bis Version **V200R022C10SPC126** betrieben werden. Zur Zeit ist nur eine frühere Version V200R022C10SPC114 auf dem Huawei Portal https://support.huawei.com/enterprise/en/fusionsolar/sdongle-pid-23826585/software verfügbar. In diesem Fall ist ein [Downgrade](https://wattkraft-de.zendesk.com/hc/de-de/articles/18525839524114-Update-SDongle) des SDongle Firmware notwendig.
 Weitere interessante Hintergrundinformationen zum Thema sDongle findet ihr hier im evcc Forum: https://github.com/evcc-io/evcc/discussions/22534
+
+5. Für einen fehlerfreien Modbus-Zugriff über sDongle sollte zwingend ein LAN-Kabel (TP-Kabel) verwendet werden. Der Huawei Smart Dongle besitzt nur eine sehr kleine, interne WLAN-Antenne. Da Wechselrichter meist in Umgebungen mit viel Beton, dicken Wänden oder im Außenbereich montiert sind, ist das Signalstärke zu gering. Die Verbindung über WLAN ist in der Praxis häufig die Ursache für Verbindungsabbrüche, Timeouts (Fehlercode ETIMEDOUT) und unvollständige Datenreihen bei Huawei SUN2000 Wechselrichtern.
 
 Ansonsten ist anzumerken, dass Timeout-Fehlermeldungen gerade im Winter beim vermehrten Umschalten des Betriebsstatus `sun2000.x.inverter.x.deviceStatus` zu erwarten sind.
