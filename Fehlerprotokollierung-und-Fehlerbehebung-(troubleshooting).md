@@ -67,7 +67,7 @@ In diesem Datenpunkt wird alle 2 Minuten ein JSON („JavaScript Object Notation
 |---|---|
 | `successSumCounter` | Anzahl der erfolgreichen Modbus-Abfragen seit dem Start des Adapters |
 | `errorSumCounter` | Anzahl der Abfragen, die mit einem Fehler quittiert wurden |
-| `errorRate` | Fehleranteil als Dezimalzahl (0.02 = 2 %) |
+| `errorRate` | Fehleranteil als Dezimalzahl (0.033 = 3,5 %) |
 | `ETIMEDOUT` | Anzahl der Abfragen, die in ein Timeout gelaufen sind |
 
 Die Summen verwässern bei langer Laufzeit akute Probleme: Nach mehreren Tagen fällt ein plötzlicher Anstieg der Fehler kaum noch ins Gewicht.
