@@ -26,6 +26,7 @@ Folgende Meldungen sind möglich:
 |---|---|---|
 | `Can't read data from device! Please check the adapter configuration.` | Es konnten überhaupt keine Daten gelesen werden (`errno` 101). | IP-Adresse, Port und Modbus-IDs in der Adapterkonfiguration prüfen. Modbus TCP muss am Gerät freigeschaltet sein. |
 | `Please increase the polling interval in the adapter settings so that all data is read.` | Daten werden gelesen, aber nicht alle Register im eingestellten Intervall (`errno` 102). | Abfrageintervall in den Adaptereinstellungen erhöhen. Typisch für veraltete sDongle. | |
+| `No device is reachable.` | Es ist kein Gerät mehr erreichbar. (`errno` 103). | Netzwerk prüfen |
 | `Too many errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 % (`errno` 3). | Firmwarestände aller Geräteeinheiten prüfen, internen Modbus-Proxy nutzen bei konkurrierender modbus Zugriffe. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
 | `Error rate of the Modbus communication is back to normal.` | Die Fehlerrate ist wieder unter dem Schwellwert. | Keine Aktion nötig. |
 
@@ -97,9 +98,10 @@ Eine Fehlerrate wird erst bewertet, wenn im Fenster mindestens 20 Abfragen statt
 | `3` | Fehlerrate der Modbus-Kommunikation zu hoch. |
 | `101` | Es können keine Daten vom Gerät gelesen werden. Adapterkonfiguration prüfen. |
 | `102` | Es werden Daten gelesen, aber nicht alle Register im eingestellten Intervall. |
+| `103` | Kein Gerät ist mehr erreichbar. Netzwerk prüfen. |
 
 
-Bei `101` und `102` enthält das JSON zusätzlich Angaben zum betroffenen Register (`address`, `info`, `inverter`, `modbusID`, `lastread`).
+Bei `101` und `102` enthält das JSON zusätzlich Angaben zum betroffenen Register (`address`, `modbusID`).
 
 ## Fehlerbehebung bei hoher Fehlerrate
 
