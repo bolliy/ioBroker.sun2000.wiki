@@ -29,9 +29,6 @@ Folgende Meldungen sind möglich:
 | `No device is reachable.` | Es ist kein Gerät mehr erreichbar. (`errno` 103). | Netzwerk prüfen |
 | `Too many errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 % (`errno` 3). | Firmwarestände aller Geräteeinheiten prüfen, internen Modbus-Proxy nutzen bei konkurrierender modbus Zugriffe. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
 
-> [!NOTE]
-> Wenn ein Wechselrichter nicht mehr erreichbar ist (z. B. im Standby), werden die Meldungen dieses Geräts zur Entlastung des Logs nur noch im Log-Level *debug* ausgegeben. Der Adapter weist darauf mit einer Info-Meldung hin und meldet sich wieder, sobald das Gerät erreichbar ist.
-
 ## Datenpunkt `sun2000.x.info.JSONhealth`
 
 In diesem Datenpunkt wird alle 2 Minuten ein JSON („JavaScript Object Notation“) mit Informationen zum Zustand des Adapters gespeichert. Solange keine Verbindung zum Gerät besteht, wird er bei jedem Watchdog-Zyklus aktualisiert.
