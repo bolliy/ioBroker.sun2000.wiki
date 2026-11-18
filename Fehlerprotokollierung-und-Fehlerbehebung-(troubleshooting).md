@@ -28,7 +28,6 @@ Folgende Meldungen sind möglich:
 | `Please increase the polling interval in the adapter settings so that all data is read.` | Daten werden gelesen, aber nicht alle Register im eingestellten Intervall (`errno` 102). | Abfrageintervall in den Adaptereinstellungen erhöhen. Typisch für veraltete sDongle. | |
 | `No device is reachable.` | Es ist kein Gerät mehr erreichbar. (`errno` 103). | Netzwerk prüfen |
 | `Too many errors occurred during Modbus communication.` | Die Fehlerrate liegt über 2 % (`errno` 3). | Firmwarestände aller Geräteeinheiten prüfen, internen Modbus-Proxy nutzen bei konkurrierender modbus Zugriffe. Auch falsch konfigurierte Modbus-IDs können die Ursache sein. |
-| `Error rate of the Modbus communication is back to normal.` | Die Fehlerrate ist wieder unter dem Schwellwert. | Keine Aktion nötig. |
 
 > [!NOTE]
 > Wenn ein Wechselrichter nicht mehr erreichbar ist (z. B. im Standby), werden die Meldungen dieses Geräts zur Entlastung des Logs nur noch im Log-Level *debug* ausgegeben. Der Adapter weist darauf mit einer Info-Meldung hin und meldet sich wieder, sobald das Gerät erreichbar ist.
