@@ -5,7 +5,6 @@ Sofern keine Spannung über die PV-Module am Wechselrichter anliegt, wechselt de
 Ist der Wechselrichter im Standby/shurdown-Modus können u.U. keine Daten per modbus-tcp abgefragt werden. Deshalb überprüft der sun2000 Adapter laufend den Betriebsmodus.
 Wurde ein Zustand erkannt in dem keine Daten per modbus abgefragt werden können, erfolgt jede Minute eine verdeckte Anfrage (Fehlermeldungen werden unterdrückt) an den deviceStatus (Reg: 32089). Alle Datenpunkte des Inverters verharren unverändert auf dem alten Wert. Falls an dem in standby befindlichen sun2000 WR auch noch der Smart Power Sensor ageschlossen ist aktualisieren sich die Werte im Pfad `sun2000.0.meter` ebenfalls nicht.
 
-Bitte überprüfe, ob in den Systemeinstellungen von dem ioBroker **Längengrad** und **Breitengrad** korrekt hinterlegt sind. Ansonsten funtioniert die Standby Detektierung nicht korrekt.
 
   
 
