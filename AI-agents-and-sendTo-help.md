@@ -9,7 +9,7 @@ The description is part of the adapter code, so it always matches the installed 
 In the JavaScript adapter:
 
 ```javascript
-sendTo('sun2000.0', 'help', {}, res => log(res.help));
+sendTo('sun2000.0', 'help', {}, res => console.log(res.help));
 ```
 
 Answer:
