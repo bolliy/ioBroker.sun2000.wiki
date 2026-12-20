@@ -7,7 +7,7 @@ Um das Speicherssystem aufzuwecken, muss das ac-seitige Laden des Speichers akti
 30 - 45 Minuten nach Absetzen des Befehls wacht der Inverter und das Speichersystem auf.
 
 
-### Neu Wechselrichter/Batterie per Reset aufwecken (experimentell, Feedback erwünscht)
+### Wechselrichter/Batterie per Reset aufwecken (experimentell, Feedback erwünscht)
 
 ### Hintergrund
 Bei neueren Wechselrichter Firmware-Versionen weckt das Setzen von control.battery.chargeFromGridFunction den Wechselrichter bzw. die Batterie nicht mehr aus Standby/Sleep auf. Das Laden aus dem Netz startet dann nicht.
