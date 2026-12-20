@@ -1,6 +1,6 @@
 # AI agents and `sendTo help`
 
-The adapter answers the message `help` with a description written for AI agents (e.g. ioBroker.pi-agent or an MCP server using `send_to`) and for script authors. An agent no longer has to guess the meaning of data points from object names.
+The adapter answers the message `help` with a description written for AI agents (e.g. Admin (KI-Assistent), pi-agent or an MCP server using `send_to`) and for script authors. An agent no longer has to guess the meaning of data points from object names.
 
 The description is part of the adapter code, so it always matches the installed version. No extra server or port is used; the answer travels over the normal ioBroker message bus.
 
